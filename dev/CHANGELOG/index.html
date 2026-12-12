@@ -557,8 +557,6 @@
       
         
       
-        
-      
     
     
     
@@ -2185,158 +2183,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8" >
-        
-          
-          <label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
-            
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ZK Scripts
-  
-
-    
-  </span>
-  
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_8">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    ZK Scripts
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../learn/zk/overview/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Overview
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../learn/zk/locking-and-redeeming/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Locking & Redeeming
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../learn/zk/fragments/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Fragments & Helpers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -2458,10 +2304,6 @@
   
     
     
-      
-        
-      
-        
       
         
       
@@ -2865,34 +2707,6 @@
     
   
     Fees
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../reference/Classes/FinalizedR0Script/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    FinalizedR0Script
   
 
     
@@ -3886,34 +3700,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../reference/Classes/ZkScriptBuilder/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ZkScriptBuilder
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -4472,8 +4258,6 @@
   
     
     
-      
-        
       
         
       
@@ -5091,34 +4875,6 @@
     
   
     pay_to_script_hash_signature_script
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../reference/Functions/prepare_r0_groth16_proof/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    prepare_r0_groth16_proof
   
 
     
@@ -10415,8 +10171,6 @@
       
         
       
-        
-      
     
     
     
@@ -13794,34 +13548,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../reference/Exceptions/ZkError/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ZkError
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -15708,17 +15434,17 @@
 </ul>
 <h3 id="changed">Changed<a class="headerlink" href="#changed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><code>Opcodes.OpZkPrecompile</code> is deprecated. rusty-kaspa deprecated the opcode over security concerns with the underlying proof systems: <a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">BN254 / Groth16</a> and the native RISC Zero STARK verifier (<a href="https://github.com/risc0/risc0/security/advisories/GHSA-g6qg-9j8p-7j87">GHSA-g6qg-9j8p-7j87</a>). The opcode keeps its value (<code>0xa6</code>), but avoid it in new scripts.</li>
 <li><code>maximum_standard_transaction_mass()</code> is now 500,000 grams (was 100,000), matching rusty-kaspa's wallet-core.</li>
 <li><code>calculate_transaction_mass()</code> returns the standard mass: the maximum of compute, normalized transient, and storage mass. Compute mass now includes each input's compute budget and an estimated signature script, so fees derived from it are no longer rejected with <code>RejectInsufficientComputeFee</code> on transactions with compute budgets.</li>
 <li><code>update_transaction_mass()</code> writes the storage mass to <code>tx.mass</code> (it wrote the overall mass before). The standard-mass limit check is unchanged.</li>
 <li><code>calculate_transaction_fee()</code> prices the relay (compute and transient) mass at the minimum relay fee rate; storage mass no longer increases the result.</li>
 <li><code>Generator</code>, <code>create_transactions()</code>, and <code>estimate_transactions()</code> skip UTXOs bound to a covenant and reject covenant outputs with <code>WalletGeneratorPaymentOutputCovenantNotAllowedError</code>. Use <code>create_transaction(..., version=1, compute_budget=...)</code> for covenant transactions.</li>
-<li><code>ZkScriptBuilder</code> Groth16 scripts now embed the RISC Zero 3.1 verifying key, matching rusty-kaspa's response to RISC Zero advisory <a href="https://github.com/advisories/GHSA-g6qg-9j8p-7j87">GHSA-g6qg-9j8p-7j87</a>. Receipts produced by earlier RISC Zero provers no longer verify on-chain. The vendored Groth16 fixture (<code>tests/data/zk/</code>, <code>examples/zk/data/</code>) and the image id and journal hash in <code>examples/zk/groth16_onchain.py</code> were regenerated to match.</li>
-<li><code>kaspa.experimental.silverscript.compile()</code> now rejects contracts that call <code>r0.succinct.verify()</code> (or its <code>blake2b</code>, <code>poseidon2</code>, and <code>sha256</code> variants) with <code>SilverScriptError</code>, following the same advisory. Compiled contracts report compiler version <code>0.1.2</code> (was <code>0.1.0</code>).</li>
+<li><code>kaspa.experimental.silverscript.compile()</code> now rejects contracts that call <code>r0.succinct.verify()</code> (or its <code>blake2b</code>, <code>poseidon2</code>, and <code>sha256</code> variants) with <code>SilverScriptError</code>, following RISC Zero advisory GHSA-g6qg-9j8p-7j87. Compiled contracts report compiler version <code>0.1.2</code> (was <code>0.1.0</code>).</li>
 </ul>
 <h3 id="breaking-changes">Breaking Changes<a class="headerlink" href="#breaking-changes" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The RISC Zero succinct (STARK) ZK script surface is removed: <code>ZkScriptBuilder.commit_to_succinct()</code>, <code>finalize_with_succinct_proof()</code>, <code>push_r0_succinct_witness()</code>, <code>append_r0_succinct_verifier()</code>, <code>append_r0_succinct_verifier_with_fixed_journal()</code>, the <code>hash_fn_id</code> argument, <code>prepare_r0_succinct_witness()</code>, and <code>R0SuccinctWitnessParts</code>. rusty-kaspa removed the path from its ZK SDK in response to RISC Zero advisory GHSA-g6qg-9j8p-7j87 (see <a href="https://medium.com/@michaelsuttonil/what-the-risc-zero-advisory-means-for-kaspas-zk-covenants-e8cb067ea65b">what the advisory means for Kaspa's ZK covenants</a>). Groth16 receipts are unaffected.</li>
+<li>The ZK script bindings are removed: <code>ZkScriptBuilder</code>, <code>FinalizedR0Script</code>, <code>R0SuccinctWitnessParts</code>, <code>prepare_r0_groth16_proof()</code>, <code>prepare_r0_succinct_witness()</code>, and the <code>ZkError</code> exception. rusty-kaspa removed its ZK SDK (see Changed). The <code>examples/zk</code> example and the ZK guide are removed with them.</li>
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15727,7 +15453,7 @@
 <h3 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h3>
 <p><em>Internal SDK changes — not visible through the Python package API.</em></p>
 <ul>
-<li>Bumped the pinned <code>rusty-kaspa</code> dependency for the core <code>kaspa</code> module from <code>01b532e8</code> (v2.1.0) to <code>68bd2e91</code>. <code>risc0-zkvm</code> moved from <code>3.0.4</code> to <code>3.1.0</code> with it.</li>
+<li>Bumped the pinned <code>rusty-kaspa</code> dependency for the core <code>kaspa</code> module from <code>01b532e8</code> (v2.1.0) to <code>eb30fc43</code>.</li>
 <li>Bumped the pinned <code>silverscript-lang</code>, <code>silverscript-abi</code>, and <code>debugger-session</code> dependencies from <code>3ed9733</code> (SilverScript v1.0.0) to <code>7eb0463</code> (SilverScript v1.0.2). <code>debugger-session</code> is now named <code>silverscript-debugger-session</code> upstream.</li>
 <li><code>crates/silverscript</code> now takes <code>kaspa-consensus-core</code> (2.1.0) and <code>kaspa-txscript</code> (2.2.0) from crates.io, matching SilverScript's own dependencies, instead of pinning a rusty-kaspa git revision.</li>
 <li><code>crates/silverscript</code> is now its own Cargo workspace with its own <code>Cargo.lock</code>, so its rusty-kaspa dependencies (which follow SilverScript's) no longer share a lockfile with the core crate's.</li>
@@ -15745,7 +15471,7 @@
 <li><code>SilverScriptError</code> exception.</li>
 </ul>
 </li>
-<li><strong>ZK script bindings</strong> for locking a UTXO behind on-chain verification of a RISC Zero proof through the <code>OpZkPrecompile</code> opcode. Mirrors the WASM SDK. See the <a href="../learn/zk/overview/">ZK guide</a>.<ul>
+<li><strong>ZK script bindings</strong> for locking a UTXO behind on-chain verification of a RISC Zero proof through the <code>OpZkPrecompile</code> opcode. Mirrors the WASM SDK.<ul>
 <li><code>ZkScriptBuilder</code> with <code>new_r0()</code>, <code>commit_to_groth16()</code> / <code>commit_to_succinct()</code>, and <code>finalize_with_groth16_proof()</code> / <code>finalize_with_succinct_proof()</code>.</li>
 <li>Fragment methods for composing scripts by hand: <code>add_data()</code>, <code>push_r0_groth16_proof()</code>, <code>push_r0_succinct_witness()</code>, <code>append_r0_groth16_verifier()</code>, <code>append_r0_succinct_verifier()</code>, their <code>*_with_fixed_journal</code> variants, and <code>append_r0_groth16_verifier_dynamic_image_id()</code>.</li>
 <li><code>FinalizedR0Script</code> (<code>sig_script</code>, <code>redeem_script</code>) and <code>R0SuccinctWitnessParts</code> (<code>claim</code>, <code>control_index</code>, <code>control_digests</code>, <code>seal</code>).</li>
