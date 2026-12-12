@@ -20,7 +20,6 @@ This SDK provides features across the following categories:
 - Wallet SDK — Bindings for wallet-related primitives such as key management, derivation, and transactions.
 - Managed Wallet — A fully managed interface for the Rusty Kaspa Wallet API bundled into one Python class.
 - SilverScript — Experimental SilverScript contract compilation, locking scripts, and unlocking scripts.
-- ZK Scripts — Experimental builder that turns RISC Zero zero-knowledge proofs into Kaspa locking and unlocking scripts, verified on-chain.
 
 This package strives to mirror the [Kaspa WASM32 SDK](https://kaspa.aspectron.org/docs/) from a feature and API perspective, while respecting Python conventions.
 

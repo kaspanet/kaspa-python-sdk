@@ -7,6 +7,11 @@ crate::wrap_c_enum_for_py!(
     ///
     /// These opcodes are used in ScriptBuilder to construct locking and
     /// unlocking scripts for Kaspa transactions.
+    ///
+    /// `OpZkPrecompile` is deprecated. Avoid using it in new scripts:
+    /// rusty-kaspa deprecated the opcode over security concerns with the
+    /// underlying proof systems (BN254 / Groth16 and the native RISC Zero
+    /// STARK verifier).
     PyOpcodes, "Opcodes", Opcodes, {
     OpFalse = 0x00,
 
@@ -198,8 +203,9 @@ crate::wrap_c_enum_for_py!(
     OpMax = 0xa4,
     OpWithin = 0xa5,
 
-    // Undefined opcodes
+    // ZK precompile opcodes (deprecated)
     OpZkPrecompile = 0xa6,
+
     OpBlake2bWithKey = 0xa7,
 
     // Crypto opcodes

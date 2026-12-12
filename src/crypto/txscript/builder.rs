@@ -353,8 +353,7 @@ impl PyScriptBuilder {
 // Builds script engine flags from the Python-facing kwargs, mirroring the WASM
 // SDK's `ScriptBuilderOptions { flags: { sigopScriptUnits } }`.
 // `sigop_script_units` falls back to the native engine default when omitted.
-// Shared with the zk-sdk builder (`PyZkScriptBuilder::new_r0`).
-pub(crate) fn build_engine_flags(sigop_script_units: Option<u64>) -> EngineFlags {
+fn build_engine_flags(sigop_script_units: Option<u64>) -> EngineFlags {
     let mut flags = EngineFlags::default();
     if let Some(units) = sigop_script_units {
         flags.sigop_script_units = ScriptUnits(units);
@@ -366,9 +365,8 @@ pub(crate) fn build_engine_flags(sigop_script_units: Option<u64>) -> EngineFlags
 // mirroring the WASM SDK's deprecated `covenantsEnabled` option: upstream removed
 // the flag, and covenant opcodes and their script limits are always enabled.
 // Either value is accepted and ignored; passing one emits a DeprecationWarning
-// so the argument can be removed in a future major version. Shared with the
-// zk-sdk builder (`PyZkScriptBuilder::new_r0`).
-pub(crate) fn warn_if_covenants_enabled_passed(
+// so the argument can be removed in a future major version.
+fn warn_if_covenants_enabled_passed(
     py: Python<'_>,
     covenants_enabled: Option<bool>,
 ) -> PyResult<()> {
