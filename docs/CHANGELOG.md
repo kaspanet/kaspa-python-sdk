@@ -13,16 +13,16 @@ search:
 - `WalletGeneratorPaymentOutputCovenantNotAllowedError` exception.
 
 ### Changed
+- `Opcodes.OpZkPrecompile` is deprecated. rusty-kaspa deprecated the opcode over security concerns with the underlying proof systems: [BN254 / Groth16](https://blog.ethereum.org/2026/12/06/bn254-security-warning) and the native RISC Zero STARK verifier ([GHSA-g6qg-9j8p-7j87](https://github.com/risc0/risc0/security/advisories/GHSA-g6qg-9j8p-7j87)). The opcode keeps its value (`0xa6`), but avoid it in new scripts.
 - `maximum_standard_transaction_mass()` is now 500,000 grams (was 100,000), matching rusty-kaspa's wallet-core.
 - `calculate_transaction_mass()` returns the standard mass: the maximum of compute, normalized transient, and storage mass. Compute mass now includes each input's compute budget and an estimated signature script, so fees derived from it are no longer rejected with `RejectInsufficientComputeFee` on transactions with compute budgets.
 - `update_transaction_mass()` writes the storage mass to `tx.mass` (it wrote the overall mass before). The standard-mass limit check is unchanged.
 - `calculate_transaction_fee()` prices the relay (compute and transient) mass at the minimum relay fee rate; storage mass no longer increases the result.
 - `Generator`, `create_transactions()`, and `estimate_transactions()` skip UTXOs bound to a covenant and reject covenant outputs with `WalletGeneratorPaymentOutputCovenantNotAllowedError`. Use `create_transaction(..., version=1, compute_budget=...)` for covenant transactions.
-- `ZkScriptBuilder` Groth16 scripts now embed the RISC Zero 3.1 verifying key, matching rusty-kaspa's response to RISC Zero advisory [GHSA-g6qg-9j8p-7j87](https://github.com/advisories/GHSA-g6qg-9j8p-7j87). Receipts produced by earlier RISC Zero provers no longer verify on-chain. The vendored Groth16 fixture (`tests/data/zk/`, `examples/zk/data/`) and the image id and journal hash in `examples/zk/groth16_onchain.py` were regenerated to match.
-- `kaspa.experimental.silverscript.compile()` now rejects contracts that call `r0.succinct.verify()` (or its `blake2b`, `poseidon2`, and `sha256` variants) with `SilverScriptError`, following the same advisory. Compiled contracts report compiler version `0.1.2` (was `0.1.0`).
+- `kaspa.experimental.silverscript.compile()` now rejects contracts that call `r0.succinct.verify()` (or its `blake2b`, `poseidon2`, and `sha256` variants) with `SilverScriptError`, following RISC Zero advisory GHSA-g6qg-9j8p-7j87. Compiled contracts report compiler version `0.1.2` (was `0.1.0`).
 
 ### Breaking Changes
-- The RISC Zero succinct (STARK) ZK script surface is removed: `ZkScriptBuilder.commit_to_succinct()`, `finalize_with_succinct_proof()`, `push_r0_succinct_witness()`, `append_r0_succinct_verifier()`, `append_r0_succinct_verifier_with_fixed_journal()`, the `hash_fn_id` argument, `prepare_r0_succinct_witness()`, and `R0SuccinctWitnessParts`. rusty-kaspa removed the path from its ZK SDK in response to RISC Zero advisory GHSA-g6qg-9j8p-7j87 (see [what the advisory means for Kaspa's ZK covenants](https://medium.com/@michaelsuttonil/what-the-risc-zero-advisory-means-for-kaspas-zk-covenants-e8cb067ea65b)). Groth16 receipts are unaffected.
+- The ZK script bindings are removed: `ZkScriptBuilder`, `FinalizedR0Script`, `R0SuccinctWitnessParts`, `prepare_r0_groth16_proof()`, `prepare_r0_succinct_witness()`, and the `ZkError` exception. rusty-kaspa removed its ZK SDK (see Changed). The `examples/zk` example and the ZK guide are removed with them.
 
 ### Fixed
 - The `RpcUtxoEntry` type stub now declares `scriptPublicKey` as a version-prefixed hex string, which is what RPC responses carry. It declared a `{version, script}` dict.
@@ -30,7 +30,7 @@ search:
 ### Development
 *Internal SDK changes — not visible through the Python package API.*
 
-- Bumped the pinned `rusty-kaspa` dependency for the core `kaspa` module from `01b532e8` (v2.1.0) to `68bd2e91`. `risc0-zkvm` moved from `3.0.4` to `3.1.0` with it.
+- Bumped the pinned `rusty-kaspa` dependency for the core `kaspa` module from `01b532e8` (v2.1.0) to `eb30fc43`.
 - Bumped the pinned `silverscript-lang`, `silverscript-abi`, and `debugger-session` dependencies from `3ed9733` (SilverScript v1.0.0) to `7eb0463` (SilverScript v1.0.2). `debugger-session` is now named `silverscript-debugger-session` upstream.
 - `crates/silverscript` now takes `kaspa-consensus-core` (2.1.0) and `kaspa-txscript` (2.2.0) from crates.io, matching SilverScript's own dependencies, instead of pinning a rusty-kaspa git revision.
 - `crates/silverscript` is now its own Cargo workspace with its own `Cargo.lock`, so its rusty-kaspa dependencies (which follow SilverScript's) no longer share a lockfile with the core crate's.
@@ -46,7 +46,7 @@ search:
     - `entry(name)` looks up one entrypoint's `EntryAbi` (`name`, `params`, `dispatch_tag`). It raises `SilverScriptError` for a name the contract does not declare.
     - `debug_call()` runs an entrypoint through SilverScript's source-level debug engine, with no node needed. It returns a `DebugCallResult`, with a `FailureReport` when the call fails. With `trace=True` the result also carries a per-statement `TraceStep` trace. The `tx` argument describes the surrounding transaction, so covenant transitions can be debugged too.
     - `SilverScriptError` exception.
-- **ZK script bindings** for locking a UTXO behind on-chain verification of a RISC Zero proof through the `OpZkPrecompile` opcode. Mirrors the WASM SDK. See the [ZK guide](learn/zk/overview.md).
+- **ZK script bindings** for locking a UTXO behind on-chain verification of a RISC Zero proof through the `OpZkPrecompile` opcode. Mirrors the WASM SDK.
     - `ZkScriptBuilder` with `new_r0()`, `commit_to_groth16()` / `commit_to_succinct()`, and `finalize_with_groth16_proof()` / `finalize_with_succinct_proof()`.
     - Fragment methods for composing scripts by hand: `add_data()`, `push_r0_groth16_proof()`, `push_r0_succinct_witness()`, `append_r0_groth16_verifier()`, `append_r0_succinct_verifier()`, their `*_with_fixed_journal` variants, and `append_r0_groth16_verifier_dynamic_image_id()`.
     - `FinalizedR0Script` (`sig_script`, `redeem_script`) and `R0SuccinctWitnessParts` (`claim`, `control_index`, `control_digests`, `seal`).
