@@ -35,8 +35,8 @@ pyo3 = { version = "0.27.1" }
 pyo3-stub-gen = "0.17.2"
 self_cell = "1"
 serde_json = "1.0.149"
-silverscript-lang = { git = "https://github.com/kaspanet/silverscript.git", rev = "7eb04634bfbae5350c1808efc7e34c4efa7f93af" }
-silverscript-abi = { git = "https://github.com/kaspanet/silverscript.git", rev = "7eb04634bfbae5350c1808efc7e34c4efa7f93af" }
-silverscript-debugger-session = { git = "https://github.com/kaspanet/silverscript.git", rev = "7eb04634bfbae5350c1808efc7e34c4efa7f93af" }
-kaspa-consensus-core = "2.1.0"
-kaspa-txscript = "2.2.0"
+silverscript-lang = { git = "https://github.com/kaspanet/silverscript.git", rev = "b510a7b6925628e0e04351b63230b11ea0edaf86" }
+silverscript-abi = { git = "https://github.com/kaspanet/silverscript.git", rev = "b510a7b6925628e0e04351b63230b11ea0edaf86" }
+silverscript-debugger-session = { git = "https://github.com/kaspanet/silverscript.git", rev = "b510a7b6925628e0e04351b63230b11ea0edaf86" }
+kaspa-consensus-core = "2.3.0"
+kaspa-txscript = "2.3.0"
