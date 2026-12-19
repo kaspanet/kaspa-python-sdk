@@ -72,6 +72,76 @@ class TestGetUtxosByCovenantIdsWiring:
             _client().get_utxos_by_covenant_ids({"covenantIds": ["a" * 64]})
 
 
+# A `scriptPublicKey` dict whose `version` or `script` has the wrong type.
+# rusty-kaspa before v2.3.0 panicked on these while deserializing the request,
+# which reached Python as an uncatchable `pyo3_runtime.PanicException`.
+MALFORMED_SCRIPT_PUBLIC_KEYS = [
+    {"version": "0", "script": "51"},
+    {"version": 0, "script": 51},
+]
+
+
+class TestMalformedScriptPublicKey:
+    """A malformed scriptPublicKey in a request dict is an error, not a panic."""
+
+    @pytest.mark.parametrize("script_public_key", MALFORMED_SCRIPT_PUBLIC_KEYS)
+    def test_get_utxos_by_covenant_ids_rejected_synchronously(self, script_public_key):
+        with pytest.raises(Exception) as exc_info:
+            _client().get_utxos_by_covenant_ids(
+                {"covenantIds": ["a" * 64], "scriptPublicKeys": [script_public_key]}
+            )
+        assert "no running event loop" not in str(exc_info.value)
+
+    @pytest.mark.parametrize("script_public_key", MALFORMED_SCRIPT_PUBLIC_KEYS)
+    def test_get_utxos_by_covenant_ids_cursor_rejected_synchronously(self, script_public_key):
+        with pytest.raises(Exception) as exc_info:
+            _client().get_utxos_by_covenant_ids({
+                "covenantIds": ["a" * 64],
+                "scriptPublicKeys": [],
+                "cursor": {
+                    "startCovenantId": "a" * 64,
+                    "startDaaScore": 0,
+                    "startScriptPublicKey": script_public_key,
+                    "startOutpoint": {"transactionId": "a" * 64, "index": 0},
+                },
+            })
+        assert "no running event loop" not in str(exc_info.value)
+
+    @pytest.mark.parametrize("script_public_key", MALFORMED_SCRIPT_PUBLIC_KEYS)
+    def test_submit_block_rejected_synchronously(self, script_public_key):
+        with pytest.raises(Exception) as exc_info:
+            _client().submit_block({
+                "block": {
+                    "header": {
+                        "version": 1,
+                        "parentsByLevel": [],
+                        "hashMerkleRoot": "a" * 64,
+                        "acceptedIdMerkleRoot": "a" * 64,
+                        "utxoCommitment": "a" * 64,
+                        "timestamp": 0,
+                        "bits": 0,
+                        "nonce": 0,
+                        "daaScore": 0,
+                        "blueWork": "00",
+                        "blueScore": 0,
+                        "pruningPoint": "a" * 64,
+                    },
+                    "transactions": [{
+                        "version": 0,
+                        "inputs": [],
+                        "outputs": [{"value": 1, "scriptPublicKey": script_public_key}],
+                        "lockTime": 0,
+                        "subnetworkId": "00" * 20,
+                        "gas": 0,
+                        "payload": "",
+                        "mass": 0,
+                    }],
+                },
+                "allowNonDaaBlocks": False,
+            })
+        assert "no running event loop" not in str(exc_info.value)
+
+
 class TestGetTransactionsByAcceptingBlockWiring:
     """get_transactions_by_accepting_block is exposed and validates its request
     (acceptingBlock selector + transactionIds) synchronously."""

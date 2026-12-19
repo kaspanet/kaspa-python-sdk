@@ -25,12 +25,13 @@ search:
 - The ZK script bindings are removed: `ZkScriptBuilder`, `FinalizedR0Script`, `R0SuccinctWitnessParts`, `prepare_r0_groth16_proof()`, `prepare_r0_succinct_witness()`, and the `ZkError` exception. rusty-kaspa removed its ZK SDK (see Changed). The `examples/zk` example and the ZK guide are removed with them.
 
 ### Fixed
+- `RpcClient.get_utxos_by_covenant_ids()` and `RpcClient.submit_block()` no longer panic on a `scriptPublicKey` dict whose `version` or `script` has the wrong type. The panic surfaced as a `pyo3_runtime.PanicException`, which `except Exception` does not catch. Both now raise `RuntimeError`.
 - The `RpcUtxoEntry` type stub now declares `scriptPublicKey` as a version-prefixed hex string, which is what RPC responses carry. It declared a `{version, script}` dict.
 
 ### Development
 *Internal SDK changes — not visible through the Python package API.*
 
-- Bumped the pinned `rusty-kaspa` dependency for the core `kaspa` module from `01b532e8` (v2.1.0) to `eb30fc43`.
+- Bumped the pinned `rusty-kaspa` dependency for the core `kaspa` module from `01b532e8` (v2.1.0) to `2607c462` (v2.3.0).
 - Bumped the pinned `silverscript-lang`, `silverscript-abi`, and `debugger-session` dependencies from `3ed9733` (SilverScript v1.0.0) to `7eb0463` (SilverScript v1.0.2). `debugger-session` is now named `silverscript-debugger-session` upstream.
 - `crates/silverscript` now takes `kaspa-consensus-core` (2.1.0) and `kaspa-txscript` (2.2.0) from crates.io, matching SilverScript's own dependencies, instead of pinning a rusty-kaspa git revision.
 - `crates/silverscript` is now its own Cargo workspace with its own `Cargo.lock`, so its rusty-kaspa dependencies (which follow SilverScript's) no longer share a lockfile with the core crate's.
