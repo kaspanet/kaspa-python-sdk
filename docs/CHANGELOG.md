@@ -19,7 +19,7 @@ search:
 - `update_transaction_mass()` writes the storage mass to `tx.mass` (it wrote the overall mass before). The standard-mass limit check is unchanged.
 - `calculate_transaction_fee()` prices the relay (compute and transient) mass at the minimum relay fee rate; storage mass no longer increases the result.
 - `Generator`, `create_transactions()`, and `estimate_transactions()` skip UTXOs bound to a covenant and reject covenant outputs with `WalletGeneratorPaymentOutputCovenantNotAllowedError`. Use `create_transaction(..., version=1, compute_budget=...)` for covenant transactions.
-- `kaspa.experimental.silverscript.compile()` now rejects contracts that call `r0.succinct.verify()` (or its `blake2b`, `poseidon2`, and `sha256` variants) with `SilverScriptError`, following RISC Zero advisory GHSA-g6qg-9j8p-7j87. Compiled contracts report compiler version `0.1.2` (was `0.1.0`).
+- `kaspa.experimental.silverscript.compile()` now rejects contracts that call the ZK builtins `g16.verify()`, `r0.g16.verify()`, and `r0.succinct.verify()` (or its `blake2b`, `poseidon2`, and `sha256` variants) with `SilverScriptError`. SilverScript removed its ZK support, following rusty-kaspa. Compiled contracts report compiler version `0.1.3` (was `0.1.0`).
 
 ### Breaking Changes
 - The ZK script bindings are removed: `ZkScriptBuilder`, `FinalizedR0Script`, `R0SuccinctWitnessParts`, `prepare_r0_groth16_proof()`, `prepare_r0_succinct_witness()`, and the `ZkError` exception. rusty-kaspa removed its ZK SDK (see Changed). The `examples/zk` example and the ZK guide are removed with them.
@@ -32,8 +32,8 @@ search:
 *Internal SDK changes — not visible through the Python package API.*
 
 - Bumped the pinned `rusty-kaspa` dependency for the core `kaspa` module from `01b532e8` (v2.1.0) to `2607c462` (v2.3.0).
-- Bumped the pinned `silverscript-lang`, `silverscript-abi`, and `debugger-session` dependencies from `3ed9733` (SilverScript v1.0.0) to `7eb0463` (SilverScript v1.0.2). `debugger-session` is now named `silverscript-debugger-session` upstream.
-- `crates/silverscript` now takes `kaspa-consensus-core` (2.1.0) and `kaspa-txscript` (2.2.0) from crates.io, matching SilverScript's own dependencies, instead of pinning a rusty-kaspa git revision.
+- Bumped the pinned `silverscript-lang`, `silverscript-abi`, and `debugger-session` dependencies from `3ed9733` (SilverScript v1.0.0) to `b510a7b` (SilverScript v1.0.3). `debugger-session` is now named `silverscript-debugger-session` upstream.
+- `crates/silverscript` now takes `kaspa-consensus-core` and `kaspa-txscript` (both 2.3.0) from crates.io, matching SilverScript's own dependencies, instead of pinning a rusty-kaspa git revision.
 - `crates/silverscript` is now its own Cargo workspace with its own `Cargo.lock`, so its rusty-kaspa dependencies (which follow SilverScript's) no longer share a lockfile with the core crate's.
 
 ## [2.1.0] - 2026-09-24
