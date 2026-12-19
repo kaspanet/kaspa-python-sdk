@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/kaspa.png">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -15448,12 +15448,13 @@
 </ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
+<li><code>RpcClient.get_utxos_by_covenant_ids()</code> and <code>RpcClient.submit_block()</code> no longer panic on a <code>scriptPublicKey</code> dict whose <code>version</code> or <code>script</code> has the wrong type. The panic surfaced as a <code>pyo3_runtime.PanicException</code>, which <code>except Exception</code> does not catch. Both now raise <code>RuntimeError</code>.</li>
 <li>The <code>RpcUtxoEntry</code> type stub now declares <code>scriptPublicKey</code> as a version-prefixed hex string, which is what RPC responses carry. It declared a <code>{version, script}</code> dict.</li>
 </ul>
 <h3 id="development">Development<a class="headerlink" href="#development" title="Permanent link">&para;</a></h3>
 <p><em>Internal SDK changes — not visible through the Python package API.</em></p>
 <ul>
-<li>Bumped the pinned <code>rusty-kaspa</code> dependency for the core <code>kaspa</code> module from <code>01b532e8</code> (v2.1.0) to <code>eb30fc43</code>.</li>
+<li>Bumped the pinned <code>rusty-kaspa</code> dependency for the core <code>kaspa</code> module from <code>01b532e8</code> (v2.1.0) to <code>2607c462</code> (v2.3.0).</li>
 <li>Bumped the pinned <code>silverscript-lang</code>, <code>silverscript-abi</code>, and <code>debugger-session</code> dependencies from <code>3ed9733</code> (SilverScript v1.0.0) to <code>7eb0463</code> (SilverScript v1.0.2). <code>debugger-session</code> is now named <code>silverscript-debugger-session</code> upstream.</li>
 <li><code>crates/silverscript</code> now takes <code>kaspa-consensus-core</code> (2.1.0) and <code>kaspa-txscript</code> (2.2.0) from crates.io, matching SilverScript's own dependencies, instead of pinning a rusty-kaspa git revision.</li>
 <li><code>crates/silverscript</code> is now its own Cargo workspace with its own <code>Cargo.lock</code>, so its rusty-kaspa dependencies (which follow SilverScript's) no longer share a lockfile with the core crate's.</li>
