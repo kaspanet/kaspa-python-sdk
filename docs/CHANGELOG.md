@@ -5,6 +5,8 @@ search:
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-19
+
 ### Added
 - `RpcClient.get_utxos_by_addresses_v2(request)` pages through UTXOs with an optional inclusive DAA-score range and a `nextCursor`. Requires a node started with `--utxoindex`.
 - `RpcClient.get_utxos_by_covenant_ids(request)` pages through the UTXOs bound to covenant ids, with optional DAA-score bounds and script public key filters. Requires a node started with `--utxoindex --covenant-index`.
