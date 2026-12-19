@@ -1520,11 +1520,11 @@ dependencies = [
 
 [[package]]
 name = "kaspa-python-sdk-core"
-version = "2.1.0"
+version = "2.3.0"
 
 [[package]]
 name = "kaspa-python-sdk-silverscript"
-version = "2.1.0"
+version = "2.3.0"
 dependencies = [
  "kaspa-consensus-core",
  "kaspa-python-sdk-core",
