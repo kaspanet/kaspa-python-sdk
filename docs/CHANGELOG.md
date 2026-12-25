@@ -5,6 +5,9 @@ search:
 
 ## [Unreleased]
 
+### Fixed
+- The type stub for `RpcClient.add_event_listener()` and `RpcClient.remove_event_listener()` now declares `event` as `NotificationEvent | str`. It declared `NotificationEvent` only, so type checkers rejected event names such as `"block-added"`.
+
 ## [2.3.0] - 2026-12-19
 
 ### Added
