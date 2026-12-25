@@ -14562,6 +14562,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="[Unreleased]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -14610,7 +14627,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -14671,7 +14688,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -14732,7 +14749,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -14865,7 +14882,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -15010,6 +15027,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="[Unreleased]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixed
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -15058,7 +15092,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed" class="md-nav__link">
+  <a href="#fixed_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -15119,7 +15153,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_1" class="md-nav__link">
+  <a href="#fixed_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -15180,7 +15214,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_2" class="md-nav__link">
+  <a href="#fixed_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -15313,7 +15347,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fixed_3" class="md-nav__link">
+  <a href="#fixed_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Fixed
@@ -15446,6 +15480,10 @@
   <h1>Changelog</h1>
 
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The type stub for <code>RpcClient.add_event_listener()</code> and <code>RpcClient.remove_event_listener()</code> now declares <code>event</code> as <code>NotificationEvent | str</code>. It declared <code>NotificationEvent</code> only, so type checkers rejected event names such as <code>"block-added"</code>.</li>
+</ul>
 <h2 id="230-2026-12-19">[2.3.0] - 2026-12-19<a class="headerlink" href="#230-2026-12-19" title="Permanent link">&para;</a></h2>
 <h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
 <ul>
@@ -15469,7 +15507,7 @@
 <ul>
 <li>The ZK script bindings are removed: <code>ZkScriptBuilder</code>, <code>FinalizedR0Script</code>, <code>R0SuccinctWitnessParts</code>, <code>prepare_r0_groth16_proof()</code>, <code>prepare_r0_succinct_witness()</code>, and the <code>ZkError</code> exception. rusty-kaspa removed its ZK SDK (see Changed). The <code>examples/zk</code> example and the ZK guide are removed with them.</li>
 </ul>
-<h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>RpcClient.get_utxos_by_covenant_ids()</code> and <code>RpcClient.submit_block()</code> no longer panic on a <code>scriptPublicKey</code> dict whose <code>version</code> or <code>script</code> has the wrong type. The panic surfaced as a <code>pyo3_runtime.PanicException</code>, which <code>except Exception</code> does not catch. Both now raise <code>RuntimeError</code>.</li>
 <li>The <code>RpcUtxoEntry</code> type stub now declares <code>scriptPublicKey</code> as a version-prefixed hex string, which is what RPC responses carry. It declared a <code>{version, script}</code> dict.</li>
@@ -15510,7 +15548,7 @@
 <ul>
 <li>The <code>covenants_enabled</code> argument of <code>ScriptBuilder()</code> and <code>ScriptBuilder.from_script()</code> is deprecated and ignored. The <code>ScriptBuilder.covenants_enabled</code> property is deprecated and always <code>True</code>. rusty-kaspa removed the flag now that Toccata is active on every network. Every builder now has the covenant opcodes, the explicit push opcodes, and the post-Toccata limits (1,000,000-byte scripts and elements, 1,000,000 ops), so a default <code>ScriptBuilder()</code> accepts pushes over 520 bytes. Using the argument or the property emits a <code>DeprecationWarning</code>. Both will be removed in a future major version. <code>ZkScriptBuilder.new_r0()</code> accepts the same deprecated argument.</li>
 </ul>
-<h3 id="fixed_1">Fixed<a class="headerlink" href="#fixed_1" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>Address(...)</code> and <code>Address.validate(...)</code> no longer panic on an address whose checksum is valid but whose payload has the wrong length for its version, or no payload at all. The panic surfaced as a <code>pyo3_runtime.PanicException</code>, which <code>except Exception</code> does not catch. <code>Address(...)</code> now raises <code>Exception</code> and <code>validate</code> returns <code>False</code>.</li>
 <li><code>SighashType.AllAnyOneCanPay</code> now maps to hashtype <code>0x81</code> (<code>All | AnyOneCanPay</code>). It mapped to the bare <code>AnyOneCanPay</code> bit (<code>0x80</code>), which is not a valid hashtype, so signatures made with it were rejected by the script engine. <code>NoneAnyOneCanPay</code> and <code>SingleAnyOneCanPay</code> were already correct.</li>
@@ -15538,7 +15576,7 @@
 <li><code>calculate_storage_mass</code> now clamps the mean of input amounts to a minimum of 1, matching rusty-kaspa v2.0.1's <code>calc_storage_mass</code>.</li>
 <li>Promoted from Beta to Production/Stable (PyPI <code>Development Status</code> classifier).</li>
 </ul>
-<h3 id="fixed_2">Fixed<a class="headerlink" href="#fixed_2" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>CovenantBinding</code> dicts now use the flat <code>{"authorizingInput": ..., "covenantId": ...}</code> shape on both <code>to_dict()</code> and <code>from_dict()</code>, matching the 2.0.0 docs. Previously those keys were nested inside and <code>inner</code> key (e.g. <code>{"inner": {...}}</code>).</li>
 <li>The <code>covenant</code> key is now optional when building a <code>PaymentOutput</code>/<code>TransactionOutput</code> from a dict, matching the docs and WASM SDK. Previously a missing key raised <code>KeyError</code>, so a plain <code>{"address": ..., "amount": ...}</code> output dict failed.</li>
@@ -15658,7 +15696,7 @@
 <li>Python 3.9 is no longer supported. Minimum supported version is now 3.10.</li>
 <li>Fix ScriptBuilder <code>add_op</code>/<code>add_ops</code> functions. <code>add_op</code> incorrectly allowed mulitple ops to be passed. <code>add_ops</code> incorrectly allowed a single op to be passed.</li>
 </ul>
-<h3 id="fixed_3">Fixed<a class="headerlink" href="#fixed_3" title="Permanent link">&para;</a></h3>
+<h3 id="fixed_4">Fixed<a class="headerlink" href="#fixed_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>kaspa.pyi</code>: add overloads for <code>UtxoProcessor.add_event_listener</code> / <code>remove_event_listener</code> (typing only).</li>
 </ul>

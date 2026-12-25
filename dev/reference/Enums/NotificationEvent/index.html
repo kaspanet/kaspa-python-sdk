@@ -15007,8 +15007,9 @@
 
 
         <p>Notification event types for RPC client subscriptions.</p>
-<p>Use with <code>RpcClient.subscribe()</code> and <code>RpcClient.unsubscribe()</code> to manage
-event subscriptions for real-time updates from a Kaspa node.</p>
+<p>Use with <code>RpcClient.add_event_listener()</code> and <code>RpcClient.remove_event_listener()</code>.
+Both also accept the kebab-case string of a variant, e.g. <code>"block-added"</code>
+for <code>NotificationEvent.BlockAdded</code>.</p>
 
 
 <details class="variants" open>

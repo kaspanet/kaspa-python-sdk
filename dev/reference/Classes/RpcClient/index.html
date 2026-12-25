@@ -16922,7 +16922,7 @@ encodings.</p>
 
 
 <a href="#kaspa.RpcClient.add_event_listener" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">add_event_listener</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NotificationEvent" href="../../Enums/NotificationEvent/#kaspa.NotificationEvent">NotificationEvent</a></span><span class="p">,</span> <span class="n">callback</span><span class="p">:</span> <span class="n"><span title="typing.Callable">Callable</span></span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">add_event_listener</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NotificationEvent" href="../../Enums/NotificationEvent/#kaspa.NotificationEvent">NotificationEvent</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">callback</span><span class="p">:</span> <span class="n"><span title="typing.Callable">Callable</span></span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -16944,12 +16944,12 @@ encodings.</p>
             </td>
             <td class="doc-param-details">
               <div class="doc-md-description">
-                <p>Event type as kebab string or NotificationEvent variant. See NotificationEvent for acceptable values.</p>
+                <p>Event type as a <code>NotificationEvent</code> variant or its kebab-case string (e.g. <code>"block-added"</code>). See <code>NotificationEvent</code> for acceptable values.</p>
               </div>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.NotificationEvent" href="../../Enums/NotificationEvent/#kaspa.NotificationEvent">NotificationEvent</a></code>
+                      <code><a class="autorefs autorefs-internal" title="kaspa.NotificationEvent" href="../../Enums/NotificationEvent/#kaspa.NotificationEvent">NotificationEvent</a> | <span title="str">str</span></code>
                   </span>
               </p>
             </td>
@@ -18104,7 +18104,7 @@ encodings.</p>
 
 
 <a href="#kaspa.RpcClient.remove_event_listener" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">remove_event_listener</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NotificationEvent" href="../../Enums/NotificationEvent/#kaspa.NotificationEvent">NotificationEvent</a></span><span class="p">,</span> <span class="n">callback</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n"><span title="typing.Callable">Callable</span></span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">remove_event_listener</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NotificationEvent" href="../../Enums/NotificationEvent/#kaspa.NotificationEvent">NotificationEvent</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">callback</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n"><span title="typing.Callable">Callable</span></span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -18126,12 +18126,12 @@ encodings.</p>
             </td>
             <td class="doc-param-details">
               <div class="doc-md-description">
-                <p>Event type as kebab string or NotificationEvent variant. See NotificationEvent for acceptable values.</p>
+                <p>Event type as a <code>NotificationEvent</code> variant or its kebab-case string (e.g. <code>"block-added"</code>). See <code>NotificationEvent</code> for acceptable values.</p>
               </div>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.NotificationEvent" href="../../Enums/NotificationEvent/#kaspa.NotificationEvent">NotificationEvent</a></code>
+                      <code><a class="autorefs autorefs-internal" title="kaspa.NotificationEvent" href="../../Enums/NotificationEvent/#kaspa.NotificationEvent">NotificationEvent</a> | <span title="str">str</span></code>
                   </span>
               </p>
             </td>
