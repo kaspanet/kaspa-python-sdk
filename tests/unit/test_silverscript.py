@@ -1152,6 +1152,20 @@ class TestErrors:
         assert exc.value.span is None
         assert "at bytes" not in str(exc.value)
 
+    def test_span_is_none_for_compiler_generated_code(self):
+        # The state value is not part of the source, so the compiler reports it
+        # with the placeholder span 0..0.
+        with pytest.raises(silverscript.SilverScriptError) as exc:
+            silverscript.debug_call(
+                "contract C(int a) { int f = a; entry m() { require(f == 1); } }",
+                "m",
+                [],
+                [1],
+                tx={"inputs": [{"utxo_value": 1000, "state": {"f": -(2**63)}}]},
+            )
+        assert exc.value.span is None
+        assert "failed to serialize int literal" in str(exc.value)
+
     def test_span_is_set_on_debug_call_errors(self):
         with pytest.raises(silverscript.SilverScriptError) as exc:
             silverscript.debug_call(

@@ -67,10 +67,16 @@ impl PySilverScriptError {
 
 pub(crate) fn map_err(err: CompilerError) -> PyErr {
     match err.span() {
-        Some(span) => PySilverScriptError::new_err_with_span(
-            format!("{err} (at bytes {}..{})", span.start, span.end),
-            (span.start, span.end),
-        ),
+        Some(span) => {
+            let message = format!("{err} (at bytes {}..{})", span.start, span.end);
+            if span.start < span.end {
+                PySilverScriptError::new_err_with_span(message, (span.start, span.end))
+            } else {
+                // Nodes the compiler generates itself have the empty span 0..0,
+                // which is not a location in the source.
+                PySilverScriptError::new_err(message)
+            }
+        }
         None => PySilverScriptError::new_err(err.to_string()),
     }
 }
