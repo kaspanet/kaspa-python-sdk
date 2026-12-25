@@ -69,7 +69,12 @@ impl PyFees {
     /// Returns:
     ///     Fees: A new Fees instance.
     #[new]
-    pub fn new(amount: u64, source: Option<PyFeeSource>) -> Self {
+    pub fn new(
+        amount: u64,
+        #[gen_stub(override_type(type_repr = "None | FeeSource | str"))] source: Option<
+            PyFeeSource,
+        >,
+    ) -> Self {
         Self { amount, source }
     }
 

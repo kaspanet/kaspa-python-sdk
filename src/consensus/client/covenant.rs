@@ -25,7 +25,10 @@ impl PyCovenantBinding {
     /// Returns:
     ///     CovenantBinding: A new CovenantBinding instance.
     #[new]
-    pub fn new(authorizing_input: u16, covenant_id: PyHash) -> Self {
+    pub fn new(
+        authorizing_input: u16,
+        #[gen_stub(override_type(type_repr = "Hash | str"))] covenant_id: PyHash,
+    ) -> Self {
         let inner = CovenantBinding::new(authorizing_input, covenant_id.into());
         Self(inner)
     }
@@ -56,7 +59,10 @@ impl PyCovenantBinding {
     /// Args:
     ///     value: The covenant id the output is bound to.
     #[setter]
-    pub fn set_covenant_id(&mut self, value: PyHash) {
+    pub fn set_covenant_id(
+        &mut self,
+        #[gen_stub(override_type(type_repr = "Hash | str"))] value: PyHash,
+    ) {
         self.0.set_covenant_id(value.into());
     }
 

@@ -81,7 +81,7 @@ impl PyScriptBuilder {
     #[pyo3(signature = (script, covenants_enabled=None, sigop_script_units=None))]
     pub fn from_script(
         py: Python<'_>,
-        script: PyBinary,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] script: PyBinary,
         covenants_enabled: Option<bool>,
         sigop_script_units: Option<u64>,
     ) -> PyResult<Self> {
@@ -179,7 +179,10 @@ impl PyScriptBuilder {
     ///
     /// Raises:
     ///     Exception: If the data cannot be added.
-    pub fn add_data(&self, data: PyBinary) -> PyResult<Self> {
+    pub fn add_data(
+        &self,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] data: PyBinary,
+    ) -> PyResult<Self> {
         let mut inner = self.inner();
         inner
             .add_data(data.as_ref())
@@ -253,7 +256,9 @@ impl PyScriptBuilder {
     /// Returns:
     ///     int: The size in bytes including push opcodes.
     #[staticmethod]
-    pub fn canonical_data_size(data: PyBinary) -> PyResult<u32> {
+    pub fn canonical_data_size(
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] data: PyBinary,
+    ) -> PyResult<u32> {
         let size = native::ScriptBuilder::canonical_data_size(data.as_ref()) as u32;
 
         Ok(size)
@@ -308,7 +313,10 @@ impl PyScriptBuilder {
     /// Raises:
     ///     Exception: If encoding fails.
     #[pyo3(name = "encode_pay_to_script_hash_signature_script")]
-    pub fn pay_to_script_hash_signature_script(&self, signature: PyBinary) -> PyResult<String> {
+    pub fn pay_to_script_hash_signature_script(
+        &self,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] signature: PyBinary,
+    ) -> PyResult<String> {
         let inner = self.inner();
         let script = inner.script();
         let flags = inner.flags();

@@ -26,7 +26,10 @@ impl PyScriptPublicKey {
     /// Returns:
     ///     ScriptPublicKey: A new ScriptPublicKey instance.
     #[new]
-    pub fn constructor(version: u16, script: PyBinary) -> PyResult<Self> {
+    pub fn constructor(
+        version: u16,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] script: PyBinary,
+    ) -> PyResult<Self> {
         let inner = ScriptPublicKey::new(version, script.data.into());
         Ok(Self(inner))
     }

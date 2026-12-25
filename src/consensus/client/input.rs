@@ -39,6 +39,7 @@ impl PyTransactionInput {
     #[pyo3(signature = (previous_outpoint, signature_script, sequence, sig_op_count, compute_budget=0, utxo=None))]
     pub fn constructor(
         previous_outpoint: PyTransactionOutpoint,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))]
         signature_script: PyBinary,
         sequence: u64,
         sig_op_count: u8,
@@ -87,7 +88,10 @@ impl PyTransactionInput {
     /// Args:
     ///     value: The signature script as bytes or hex string.
     #[setter]
-    pub fn set_signature_script(&mut self, value: PyBinary) -> PyResult<()> {
+    pub fn set_signature_script(
+        &mut self,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] value: PyBinary,
+    ) -> PyResult<()> {
         self.0.set_signature_script(value.into());
         Ok(())
     }

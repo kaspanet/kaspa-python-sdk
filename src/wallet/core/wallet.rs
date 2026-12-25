@@ -1345,6 +1345,7 @@ impl PyWallet {
         #[gen_stub(override_type(type_repr = "None | str | bytes | list[int]"))] payload: Option<
             PyBinary,
         >,
+        #[gen_stub(override_type(type_repr = "None | typing.Sequence[PaymentOutput | dict]"))]
         destination: Option<Vec<PyPaymentOutput>>,
     ) -> PyResult<Bound<'py, PyAny>> {
         let destination = match destination {
@@ -1404,6 +1405,7 @@ impl PyWallet {
         #[gen_stub(override_type(type_repr = "None | str | bytes | list[int]"))] payload: Option<
             PyBinary,
         >,
+        #[gen_stub(override_type(type_repr = "None | typing.Sequence[PaymentOutput | dict]"))]
         destination: Option<Vec<PyPaymentOutput>>,
     ) -> PyResult<Bound<'py, PyAny>> {
         let destination = match destination {
@@ -1631,7 +1633,9 @@ impl PyWallet {
         #[gen_stub(override_type(type_repr = "None | str | bytes | list[int]"))] payload: Option<
             PyBinary,
         >,
+        #[gen_stub(override_type(type_repr = "None | typing.Sequence[PaymentOutput | dict]"))]
         start_destination: Option<Vec<PyPaymentOutput>>,
+        #[gen_stub(override_type(type_repr = "None | typing.Sequence[PaymentOutput | dict]"))]
         end_destination: Option<Vec<PyPaymentOutput>>,
     ) -> PyResult<Bound<'py, PyAny>> {
         let start_destination = match start_destination {

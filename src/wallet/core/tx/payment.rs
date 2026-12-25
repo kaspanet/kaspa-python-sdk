@@ -27,7 +27,10 @@ impl PyPaymentOutput {
     ///     address: The address to send this output to.
     ///     amount: The amount, in sompi, to send on this output.
     #[new]
-    fn new(address: PyAddress, amount: u64) -> Self {
+    fn new(
+        #[gen_stub(override_type(type_repr = "Address | str"))] address: PyAddress,
+        amount: u64,
+    ) -> Self {
         Self(PaymentOutput::new(address.into(), amount))
     }
 
@@ -44,7 +47,7 @@ impl PyPaymentOutput {
     ///     PaymentOutput: A new PaymentOutput instance.
     #[staticmethod]
     fn with_covenant(
-        address: PyAddress,
+        #[gen_stub(override_type(type_repr = "Address | str"))] address: PyAddress,
         amount: u64,
         #[gen_stub(override_type(type_repr = "CovenantBinding | dict"))]
         covenant: PyCovenantBinding,

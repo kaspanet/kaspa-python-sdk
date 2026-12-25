@@ -19,7 +19,9 @@ use workflow_core::hex::ToHex;
 #[gen_stub_pyfunction]
 #[pyfunction]
 #[pyo3(name = "pay_to_address_script")]
-pub fn py_pay_to_address_script(address: PyAddress) -> PyResult<PyScriptPublicKey> {
+pub fn py_pay_to_address_script(
+    #[gen_stub(override_type(type_repr = "Address | str"))] address: PyAddress,
+) -> PyResult<PyScriptPublicKey> {
     Ok(standard::pay_to_address_script(&address.into()).into())
 }
 
@@ -33,7 +35,9 @@ pub fn py_pay_to_address_script(address: PyAddress) -> PyResult<PyScriptPublicKe
 #[gen_stub_pyfunction]
 #[pyfunction]
 #[pyo3(name = "pay_to_script_hash_script")]
-pub fn py_pay_to_script_hash_script(redeem_script: PyBinary) -> PyResult<PyScriptPublicKey> {
+pub fn py_pay_to_script_hash_script(
+    #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] redeem_script: PyBinary,
+) -> PyResult<PyScriptPublicKey> {
     Ok(standard::pay_to_script_hash_script(redeem_script.data.as_slice()).into())
 }
 
@@ -52,8 +56,8 @@ pub fn py_pay_to_script_hash_script(redeem_script: PyBinary) -> PyResult<PyScrip
 #[pyfunction]
 #[pyo3(name = "pay_to_script_hash_signature_script")]
 pub fn py_pay_to_script_hash_signature_script(
-    redeem_script: PyBinary,
-    signature: PyBinary,
+    #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] redeem_script: PyBinary,
+    #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] signature: PyBinary,
 ) -> PyResult<String> {
     let script = standard::pay_to_script_hash_signature_script(redeem_script.data, signature.data)
         .map_err(|err| PyException::new_err(err.to_string()))?;
@@ -97,7 +101,9 @@ pub fn py_address_from_script_public_key(
 #[gen_stub_pyfunction]
 #[pyfunction]
 #[pyo3(name = "is_script_pay_to_pubkey")]
-pub fn py_is_script_pay_to_pubkey(script: PyBinary) -> PyResult<bool> {
+pub fn py_is_script_pay_to_pubkey(
+    #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] script: PyBinary,
+) -> PyResult<bool> {
     Ok(ScriptClass::is_pay_to_pubkey(script.data.as_slice()))
 }
 
@@ -111,7 +117,9 @@ pub fn py_is_script_pay_to_pubkey(script: PyBinary) -> PyResult<bool> {
 #[gen_stub_pyfunction]
 #[pyfunction]
 #[pyo3(name = "is_script_pay_to_pubkey_ecdsa")]
-pub fn py_is_script_pay_to_pubkey_ecdsa(script: PyBinary) -> PyResult<bool> {
+pub fn py_is_script_pay_to_pubkey_ecdsa(
+    #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] script: PyBinary,
+) -> PyResult<bool> {
     Ok(ScriptClass::is_pay_to_pubkey_ecdsa(script.data.as_slice()))
 }
 
@@ -125,6 +133,8 @@ pub fn py_is_script_pay_to_pubkey_ecdsa(script: PyBinary) -> PyResult<bool> {
 #[gen_stub_pyfunction]
 #[pyfunction]
 #[pyo3(name = "is_script_pay_to_script_hash")]
-pub fn py_is_script_pay_to_script_hash(script: PyBinary) -> PyResult<bool> {
+pub fn py_is_script_pay_to_script_hash(
+    #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] script: PyBinary,
+) -> PyResult<bool> {
     Ok(ScriptClass::is_pay_to_script_hash(script.data.as_slice()))
 }

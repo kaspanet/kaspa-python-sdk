@@ -90,9 +90,9 @@ impl PyTransaction {
         inputs: Vec<PyTransactionInput>,
         outputs: Vec<PyTransactionOutput>,
         lock_time: u64,
-        subnetwork_id: PyBinary,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] subnetwork_id: PyBinary,
         gas: u64,
-        payload: PyBinary,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] payload: PyBinary,
         mass: u64,
     ) -> PyResult<Self> {
         let subnetwork_id: SubnetworkId =
@@ -270,7 +270,10 @@ impl PyTransaction {
     /// Args:
     ///     value: The payload as bytes or hex string.
     #[setter]
-    pub fn set_payload(&mut self, value: PyBinary) {
+    pub fn set_payload(
+        &mut self,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))] value: PyBinary,
+    ) {
         self.0.inner().payload = value.into();
     }
 

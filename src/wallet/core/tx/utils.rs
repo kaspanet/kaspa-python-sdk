@@ -34,10 +34,14 @@ use pyo3_stub_gen::derive::gen_stub_pyfunction;
 #[pyo3(name = "create_transaction")]
 #[pyo3(signature = (utxo_entry_source, outputs, priority_fee, payload=None, sig_op_count=None, compute_budget=None, version=None))]
 pub fn py_create_transaction(
+    #[gen_stub(override_type(type_repr = "typing.Sequence[UtxoEntryReference | dict]"))]
     utxo_entry_source: PyUtxoEntries,
+    #[gen_stub(override_type(type_repr = "typing.Sequence[PaymentOutput | dict]"))]
     outputs: PyOutputs,
     priority_fee: u64,
-    payload: Option<PyBinary>,
+    #[gen_stub(override_type(type_repr = "None | str | bytes | list[int]"))] payload: Option<
+        PyBinary,
+    >,
     sig_op_count: Option<u8>,
     compute_budget: Option<u16>,
     version: Option<u16>,
@@ -154,14 +158,21 @@ pub fn py_create_transaction(
 #[pyo3(signature = (entries, change_address, network_id=None, outputs=None, payload=None, fee_rate=None, priority_fee=None, priority_entries=None, sig_op_count=None, minimum_signatures=None))]
 pub fn py_create_transactions<'a>(
     py: Python<'a>,
-    #[gen_stub(override_type(type_repr = "typing.Sequence[UtxoEntryReference] | UtxoContext"))]
+    #[gen_stub(override_type(
+        type_repr = "typing.Sequence[UtxoEntryReference | dict] | UtxoContext"
+    ))]
     entries: Bound<'_, PyAny>,
-    change_address: PyAddress,
-    network_id: Option<PyNetworkId>,
-    outputs: Option<PyOutputs>,
-    payload: Option<PyBinary>,
+    #[gen_stub(override_type(type_repr = "Address | str"))] change_address: PyAddress,
+    #[gen_stub(override_type(type_repr = "None | NetworkId | str"))] network_id: Option<
+        PyNetworkId,
+    >,
+    #[gen_stub(override_type(type_repr = "None | typing.Sequence[PaymentOutput | dict]"))] outputs: Option<PyOutputs>,
+    #[gen_stub(override_type(type_repr = "None | str | bytes | list[int]"))] payload: Option<
+        PyBinary,
+    >,
     fee_rate: Option<f64>,
     priority_fee: Option<u64>,
+    #[gen_stub(override_type(type_repr = "None | typing.Sequence[UtxoEntryReference | dict]"))]
     priority_entries: Option<PyUtxoEntries>,
     sig_op_count: Option<u8>,
     minimum_signatures: Option<u16>,
@@ -215,14 +226,21 @@ pub fn py_create_transactions<'a>(
 #[pyo3(name = "estimate_transactions")]
 #[pyo3(signature = (entries, change_address, network_id=None, outputs=None, payload=None, fee_rate=None, priority_fee=None, priority_entries=None, sig_op_count=None, minimum_signatures=None))]
 pub fn py_estimate_transactions(
-    #[gen_stub(override_type(type_repr = "typing.Sequence[UtxoEntryReference] | UtxoContext"))]
+    #[gen_stub(override_type(
+        type_repr = "typing.Sequence[UtxoEntryReference | dict] | UtxoContext"
+    ))]
     entries: Bound<'_, PyAny>,
-    change_address: PyAddress,
-    network_id: Option<PyNetworkId>,
-    outputs: Option<PyOutputs>,
-    payload: Option<PyBinary>,
+    #[gen_stub(override_type(type_repr = "Address | str"))] change_address: PyAddress,
+    #[gen_stub(override_type(type_repr = "None | NetworkId | str"))] network_id: Option<
+        PyNetworkId,
+    >,
+    #[gen_stub(override_type(type_repr = "None | typing.Sequence[PaymentOutput | dict]"))] outputs: Option<PyOutputs>,
+    #[gen_stub(override_type(type_repr = "None | str | bytes | list[int]"))] payload: Option<
+        PyBinary,
+    >,
     fee_rate: Option<f64>,
     priority_fee: Option<u64>,
+    #[gen_stub(override_type(type_repr = "None | typing.Sequence[UtxoEntryReference | dict]"))]
     priority_entries: Option<PyUtxoEntries>,
     sig_op_count: Option<u8>,
     minimum_signatures: Option<u16>,

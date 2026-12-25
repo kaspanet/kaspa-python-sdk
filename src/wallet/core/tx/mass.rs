@@ -36,7 +36,7 @@ pub fn py_maximum_standard_transaction_mass() -> u64 {
 #[pyo3(name = "calculate_transaction_mass")]
 #[pyo3(signature = (network_id, tx, minimum_signatures=None))]
 pub fn py_calculate_unsigned_transaction_mass(
-    network_id: PyNetworkId,
+    #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
     tx: PyTransaction,
     minimum_signatures: Option<u16>,
 ) -> PyResult<u64> {
@@ -66,7 +66,7 @@ pub fn py_calculate_unsigned_transaction_mass(
 #[pyo3(name = "update_transaction_mass")]
 #[pyo3(signature = (network_id, tx, minimum_signatures=None))]
 pub fn py_update_unsigned_transaction_mass(
-    network_id: PyNetworkId,
+    #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
     tx: PyTransaction,
     minimum_signatures: Option<u16>,
 ) -> PyResult<bool> {
@@ -102,7 +102,7 @@ pub fn py_update_unsigned_transaction_mass(
 #[pyo3(name = "calculate_transaction_fee")]
 #[pyo3(signature = (network_id, tx, minimum_signatures=None))]
 pub fn py_calculate_unsigned_transaction_fee(
-    network_id: PyNetworkId,
+    #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
     tx: PyTransaction,
     minimum_signatures: Option<u16>,
 ) -> PyResult<Option<u64>> {
@@ -135,7 +135,7 @@ pub fn py_calculate_unsigned_transaction_fee(
 #[pyfunction]
 #[pyo3(name = "calculate_storage_mass")]
 pub fn py_calculate_storage_mass(
-    network_id: PyNetworkId,
+    #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
     input_values: Vec<u64>,
     output_values: Vec<u64>,
 ) -> PyResult<Option<u64>> {

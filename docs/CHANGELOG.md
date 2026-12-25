@@ -7,6 +7,7 @@ search:
 
 ### Fixed
 - The type stub for `RpcClient.add_event_listener()` and `RpcClient.remove_event_listener()` now declares `event` as `NotificationEvent | str`. It declared `NotificationEvent` only, so type checkers rejected event names such as `"block-added"`.
+- Type stubs now declare every form accepted at runtime for network, address, hash, encoding, fee source, binary, payment output, and UTXO entry parameters (e.g. `NetworkId | str`, `str | bytes | list[int]`, `typing.Sequence[PaymentOutput | dict]`). They declared only the class, so type checkers rejected valid calls such as `RpcClient(network_id="mainnet")`.
 
 ## [2.3.0] - 2026-12-19
 
