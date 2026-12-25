@@ -25,19 +25,28 @@ A compile failure — a syntax error, a type error, an incompatible
 `pragma` — raises
 [`SilverScriptError`](../../reference/SilverScript/Exceptions/SilverScriptError.md).
 Where the compiler records the location, the message ends with the byte span of
-the offending source:
+the offending source, and `span` holds the same `(start, end)` offsets:
 
 ```python
+source = "pragma silverscript ^9.9.9; contract B() {}"
 try:
-    silverscript.compile("pragma silverscript ^9.9.9; contract B() {}")
+    silverscript.compile(source)
 except silverscript.SilverScriptError as e:
     print(e)
+    if e.span is not None:
+        start, end = e.span
+        print(source.encode()[start:end].decode())
 # unsupported feature: SilverScript compiler cannot support pragmas that cover
 # future major versions ... (at bytes 20..26)
+# ^9.9.9
 ```
 
-Not every error carries one. A type error names the offending declaration
-instead, and a syntax error arrives as the parser's own caret diagram:
+The offsets count UTF-8 bytes, not characters, so slice `source.encode()` rather
+than `source`.
+
+Not every error carries one, and `span` is then `None`. A type error names the
+offending declaration instead, and a syntax error arrives as the parser's own
+caret diagram:
 
 ```python
 silverscript.compile("contract B() { entry m() { byte x = 256; } }")

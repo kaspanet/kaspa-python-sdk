@@ -4,6 +4,7 @@ Unit tests for the kaspa.experimental.silverscript module.
 
 import json
 import os
+import pickle
 import subprocess
 import sys
 import textwrap
@@ -1110,6 +1111,55 @@ class TestErrors:
             )
         assert "at bytes" in str(exc.value)
 
+    def test_span_matches_the_message_and_the_source(self):
+        source = (
+            "pragma silverscript ^99.0.0;\n"
+            "contract B() { entry m() { require(true); } }"
+        )
+        with pytest.raises(silverscript.SilverScriptError) as exc:
+            silverscript.compile(source)
+        assert exc.value.span == (20, 27)
+        assert source[20:27] == "^99.0.0"
+        assert str(exc.value).endswith("(at bytes 20..27)")
+        # The span is not a constructor argument, so `args` is the message alone.
+        assert exc.value.args == (str(exc.value),)
+
+    def test_span_counts_bytes_not_characters(self):
+        # The first line, newline included, is 7 characters but 13 bytes.
+        source = (
+            "// é✓😀\n"
+            "pragma silverscript ^99.0.0;\n"
+            "contract B() { entry m() { require(true); } }"
+        )
+        with pytest.raises(silverscript.SilverScriptError) as exc:
+            silverscript.compile(source)
+        start, end = exc.value.span
+        assert source.encode()[start:end] == b"^99.0.0"
+        assert source[start:end] != "^99.0.0"
+
+    @pytest.mark.parametrize(
+        "source",
+        [
+            # A syntax error: the parser reports line:col in its own diagram.
+            "contract Broken( {",
+            # A type error: names the declaration, records no location.
+            "contract B() { entry m() { byte x = 256; } }",
+        ],
+    )
+    def test_span_is_none_without_a_recorded_location(self, source):
+        with pytest.raises(silverscript.SilverScriptError) as exc:
+            silverscript.compile(source)
+        assert exc.value.span is None
+        assert "at bytes" not in str(exc.value)
+
+    def test_span_is_set_on_debug_call_errors(self):
+        with pytest.raises(silverscript.SilverScriptError) as exc:
+            silverscript.debug_call(
+                "pragma silverscript ^99.0.0;\n"
+                "contract B() { entry m() { require(true); } }"
+            )
+        assert exc.value.span == (20, 27)
+
     def test_parse_error_message_is_descriptive(self):
         # Malformed syntax still yields a located, human-readable diagnostic.
         with pytest.raises(silverscript.SilverScriptError) as exc:
@@ -1127,6 +1177,17 @@ class TestObjectSemantics:
 
     def test_error_message_round_trips(self):
         assert str(silverscript.SilverScriptError("boom")) == "boom"
+
+    def test_error_span_defaults_to_none(self):
+        assert silverscript.SilverScriptError("boom").span is None
+
+    def test_error_span_survives_pickling(self):
+        with pytest.raises(silverscript.SilverScriptError) as exc:
+            silverscript.compile("pragma silverscript ^99.0.0; contract B() {}")
+        restored = pickle.loads(pickle.dumps(exc.value))
+        assert type(restored) is silverscript.SilverScriptError
+        assert str(restored) == str(exc.value)
+        assert restored.span == exc.value.span == (20, 27)
 
     def test_compiled_contract_is_frozen(self):
         contract = silverscript.compile(GUARD, [100])
