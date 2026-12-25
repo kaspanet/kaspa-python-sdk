@@ -15460,7 +15460,7 @@ Defaults to the native engine default when omitted.</p>
 
 
 <a href="#kaspa.ScriptBuilder.add_data" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">add_data</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.Binary" href="../Binary/#kaspa.Binary">Binary</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.ScriptBuilder" href="#kaspa.ScriptBuilder">ScriptBuilder</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">add_data</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><span title="bytes">bytes</span></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.ScriptBuilder" href="#kaspa.ScriptBuilder">ScriptBuilder</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -15487,7 +15487,7 @@ Defaults to the native engine default when omitted.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.Binary" href="../Binary/#kaspa.Binary">Binary</a></code>
+                      <code><span title="str">str</span> | <span title="bytes">bytes</span> | <span title="list">list</span>[<span title="int">int</span>]</code>
                   </span>
               </p>
             </td>
@@ -16064,7 +16064,7 @@ Defaults to the native engine default when omitted.</p>
   </span>
 
 <a href="#kaspa.ScriptBuilder.canonical_data_size" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">canonical_data_size</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.Binary" href="../Binary/#kaspa.Binary">Binary</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="builtins.int">int</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">canonical_data_size</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><span title="bytes">bytes</span></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><span title="builtins.int">int</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -16091,7 +16091,7 @@ Defaults to the native engine default when omitted.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.Binary" href="../Binary/#kaspa.Binary">Binary</a></code>
+                      <code><span title="str">str</span> | <span title="bytes">bytes</span> | <span title="list">list</span>[<span title="int">int</span>]</code>
                   </span>
               </p>
             </td>
@@ -16236,7 +16236,7 @@ Defaults to the native engine default when omitted.</p>
 
 
 <a href="#kaspa.ScriptBuilder.encode_pay_to_script_hash_signature_script" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">encode_pay_to_script_hash_signature_script</span><span class="p">(</span><span class="n">signature</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.Binary" href="../Binary/#kaspa.Binary">Binary</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="builtins.str">str</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">encode_pay_to_script_hash_signature_script</span><span class="p">(</span><span class="n">signature</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><span title="bytes">bytes</span></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><span title="builtins.str">str</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -16263,7 +16263,7 @@ Defaults to the native engine default when omitted.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.Binary" href="../Binary/#kaspa.Binary">Binary</a></code>
+                      <code><span title="str">str</span> | <span title="bytes">bytes</span> | <span title="list">list</span>[<span title="int">int</span>]</code>
                   </span>
               </p>
             </td>
@@ -16340,7 +16340,7 @@ Defaults to the native engine default when omitted.</p>
   </span>
 
 <a href="#kaspa.ScriptBuilder.from_script" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">from_script</span><span class="p">(</span><span class="n">script</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.Binary" href="../Binary/#kaspa.Binary">Binary</a></span><span class="p">,</span> <span class="n">covenants_enabled</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="builtins.bool">bool</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigop_script_units</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="builtins.int">int</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.ScriptBuilder" href="#kaspa.ScriptBuilder">ScriptBuilder</a></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">from_script</span><span class="p">(</span><span class="n">script</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><span title="bytes">bytes</span></span> <span class="o">|</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="int">int</span></span><span class="p">],</span> <span class="n">covenants_enabled</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="builtins.bool">bool</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sigop_script_units</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><span title="builtins.int">int</span></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.ScriptBuilder" href="#kaspa.ScriptBuilder">ScriptBuilder</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -16367,7 +16367,7 @@ Defaults to the native engine default when omitted.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.Binary" href="../Binary/#kaspa.Binary">Binary</a></code>
+                      <code><span title="str">str</span> | <span title="bytes">bytes</span> | <span title="list">list</span>[<span title="int">int</span>]</code>
                   </span>
               </p>
             </td>

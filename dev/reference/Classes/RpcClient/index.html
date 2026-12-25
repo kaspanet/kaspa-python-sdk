@@ -16704,7 +16704,7 @@ encodings.</p>
   
       class-attribute
       instance-attribute
-   (kaspa.Encoding.Borsh)" href="../../Enums/Encoding/#kaspa.Encoding.Borsh">Borsh</a></span><span class="p">,</span> <span class="n">network_id</span><span class="p">:</span> <span class="n"><span title="typing.Optional">Optional</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="kaspa.NetworkId" href="../NetworkId/#kaspa.NetworkId">NetworkId</a></span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.RpcClient" href="#kaspa.RpcClient">RpcClient</a></span>
+   (kaspa.Encoding.Borsh)" href="../../Enums/Encoding/#kaspa.Encoding.Borsh">Borsh</a></span><span class="p">,</span> <span class="n">network_id</span><span class="p">:</span> <span class="kc">None</span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NetworkId" href="../NetworkId/#kaspa.NetworkId">NetworkId</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.RpcClient" href="#kaspa.RpcClient">RpcClient</a></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -16797,7 +16797,7 @@ encodings.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><span title="typing.Optional">Optional</span>[<a class="autorefs autorefs-internal" title="kaspa.NetworkId" href="../NetworkId/#kaspa.NetworkId">NetworkId</a>]</code>
+                      <code>None | <a class="autorefs autorefs-internal" title="kaspa.NetworkId" href="../NetworkId/#kaspa.NetworkId">NetworkId</a> | <span title="str">str</span></code>
                   </span>
                   <span class="doc-param-default">
                     <b>DEFAULT:</b>
@@ -17246,7 +17246,7 @@ encodings.</p>
   </span>
 
 <a href="#kaspa.RpcClient.default_port" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">default_port</span><span class="p">(</span><span class="n">encoding</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.Encoding" href="../../Enums/Encoding/#kaspa.Encoding">Encoding</a></span><span class="p">,</span> <span class="n">network</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NetworkType" href="../../Enums/NetworkType/#kaspa.NetworkType">NetworkType</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="builtins.int">int</span></span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">default_port</span><span class="p">(</span><span class="n">encoding</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.Encoding" href="../../Enums/Encoding/#kaspa.Encoding">Encoding</a></span><span class="p">,</span> <span class="n">network</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NetworkType" href="../../Enums/NetworkType/#kaspa.NetworkType">NetworkType</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="builtins.int">int</span></span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -17273,7 +17273,7 @@ encodings.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.Encoding" href="../../Enums/Encoding/#kaspa.Encoding">Encoding</a></code>
+                      <code><span title="str">str</span> | <a class="autorefs autorefs-internal" title="kaspa.Encoding" href="../../Enums/Encoding/#kaspa.Encoding">Encoding</a></code>
                   </span>
               </p>
             </td>
@@ -17289,7 +17289,7 @@ encodings.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.NetworkType" href="../../Enums/NetworkType/#kaspa.NetworkType">NetworkType</a></code>
+                      <code><span title="str">str</span> | <a class="autorefs autorefs-internal" title="kaspa.NetworkType" href="../../Enums/NetworkType/#kaspa.NetworkType">NetworkType</a></code>
                   </span>
               </p>
             </td>
@@ -18214,7 +18214,7 @@ encodings.</p>
 
 
 <a href="#kaspa.RpcClient.set_network_id" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">set_network_id</span><span class="p">(</span><span class="n">network_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NetworkId" href="../NetworkId/#kaspa.NetworkId">NetworkId</a></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">set_network_id</span><span class="p">(</span><span class="n">network_id</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="kaspa.NetworkId" href="../NetworkId/#kaspa.NetworkId">NetworkId</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -18241,7 +18241,7 @@ encodings.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="kaspa.NetworkId" href="../NetworkId/#kaspa.NetworkId">NetworkId</a></code>
+                      <code><a class="autorefs autorefs-internal" title="kaspa.NetworkId" href="../NetworkId/#kaspa.NetworkId">NetworkId</a> | <span title="str">str</span></code>
                   </span>
               </p>
             </td>
@@ -18602,7 +18602,7 @@ encodings.</p>
 
 
 <a href="#kaspa.RpcClient.subscribe_utxos_changed" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">subscribe_utxos_changed</span><span class="p">(</span><span class="n">addresses</span><span class="p">:</span> <span class="n"><span title="typing.Sequence">Sequence</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="kaspa.Address" href="../Address/#kaspa.Address">Address</a></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">subscribe_utxos_changed</span><span class="p">(</span><span class="n">addresses</span><span class="p">:</span> <span class="n"><span title="typing.Sequence">Sequence</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="kaspa.Address" href="../Address/#kaspa.Address">Address</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -18629,7 +18629,7 @@ encodings.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><span title="typing.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="kaspa.Address" href="../Address/#kaspa.Address">Address</a>]</code>
+                      <code><span title="typing.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="kaspa.Address" href="../Address/#kaspa.Address">Address</a> | <span title="str">str</span>]</code>
                   </span>
               </p>
             </td>
@@ -18913,7 +18913,7 @@ Can be used to test application reconnection logic.</p>
 
 
 <a href="#kaspa.RpcClient.unsubscribe_utxos_changed" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">unsubscribe_utxos_changed</span><span class="p">(</span><span class="n">addresses</span><span class="p">:</span> <span class="n"><span title="typing.Sequence">Sequence</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="kaspa.Address" href="../Address/#kaspa.Address">Address</a></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">unsubscribe_utxos_changed</span><span class="p">(</span><span class="n">addresses</span><span class="p">:</span> <span class="n"><span title="typing.Sequence">Sequence</span></span><span class="p">[</span><span class="n"><a class="autorefs autorefs-internal" title="kaspa.Address" href="../Address/#kaspa.Address">Address</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -18940,7 +18940,7 @@ Can be used to test application reconnection logic.</p>
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><span title="typing.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="kaspa.Address" href="../Address/#kaspa.Address">Address</a>]</code>
+                      <code><span title="typing.Sequence">Sequence</span>[<a class="autorefs autorefs-internal" title="kaspa.Address" href="../Address/#kaspa.Address">Address</a> | <span title="str">str</span>]</code>
                   </span>
               </p>
             </td>
