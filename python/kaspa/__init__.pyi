@@ -2009,12 +2009,12 @@ class RpcClient:
         This is intended for debug purposes only.
         Can be used to test application reconnection logic.
         """
-    def add_event_listener(self, event: NotificationEvent, callback: typing.Callable[..., None], *args: typing.Any, **kwargs: typing.Any) -> None:
+    def add_event_listener(self, event: NotificationEvent | str, callback: typing.Callable[..., None], *args: typing.Any, **kwargs: typing.Any) -> None:
         r"""
         Register a callback for RPC events.
         
         Args:
-            event: Event type as kebab string or NotificationEvent variant. See NotificationEvent for acceptable values.
+            event: Event type as a `NotificationEvent` variant or its kebab-case string (e.g. `"block-added"`). See `NotificationEvent` for acceptable values.
             callback: Function to call when event occurs.
             *args: Additional arguments to pass to callback.
             **kwargs: Additional keyword arguments to pass to callback.
@@ -2022,12 +2022,12 @@ class RpcClient:
         Raises:
             Exception: If the event type is invalid.
         """
-    def remove_event_listener(self, event: NotificationEvent, callback: None | typing.Callable[..., None] = None) -> None:
+    def remove_event_listener(self, event: NotificationEvent | str, callback: None | typing.Callable[..., None] = None) -> None:
         r"""
         Remove an event listener.
         
         Args:
-            event: Event type as kebab string or NotificationEvent variant. See NotificationEvent for acceptable values.
+            event: Event type as a `NotificationEvent` variant or its kebab-case string (e.g. `"block-added"`). See `NotificationEvent` for acceptable values.
             callback: Specific callback to remove, or None to remove all.
         
         Raises:
@@ -4294,8 +4294,9 @@ class NotificationEvent(enum.Enum):
     r"""
     Notification event types for RPC client subscriptions.
     
-    Use with `RpcClient.subscribe()` and `RpcClient.unsubscribe()` to manage
-    event subscriptions for real-time updates from a Kaspa node.
+    Use with `RpcClient.add_event_listener()` and `RpcClient.remove_event_listener()`.
+    Both also accept the kebab-case string of a variant, e.g. `"block-added"`
+    for `NotificationEvent.BlockAdded`.
     
     Variants:
         - All: Subscribe to all available notification events at once.

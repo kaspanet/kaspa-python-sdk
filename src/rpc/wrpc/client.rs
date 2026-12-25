@@ -43,8 +43,9 @@ use workflow_rpc::{client::Ctl, encoding::Encoding};
 
 /// Notification event types for RPC client subscriptions.
 ///
-/// Use with `RpcClient.subscribe()` and `RpcClient.unsubscribe()` to manage
-/// event subscriptions for real-time updates from a Kaspa node.
+/// Use with `RpcClient.add_event_listener()` and `RpcClient.remove_event_listener()`.
+/// Both also accept the kebab-case string of a variant, e.g. `"block-added"`
+/// for `NotificationEvent.BlockAdded`.
 ///
 /// Variants:
 ///     - All: Subscribe to all available notification events at once.
@@ -493,7 +494,7 @@ impl PyRpcClient {
     /// Register a callback for RPC events.
     ///
     /// Args:
-    ///     event: Event type as kebab string or NotificationEvent variant. See NotificationEvent for acceptable values.
+    ///     event: Event type as a `NotificationEvent` variant or its kebab-case string (e.g. `"block-added"`). See `NotificationEvent` for acceptable values.
     ///     callback: Function to call when event occurs.
     ///     *args: Additional arguments to pass to callback.
     ///     **kwargs: Additional keyword arguments to pass to callback.
@@ -504,6 +505,7 @@ impl PyRpcClient {
     fn add_event_listener(
         &self,
         py: Python,
+        #[gen_stub(override_type(type_repr = "NotificationEvent | str"))]
         event: PyNotificationEvent,
         #[gen_stub(override_type(type_repr = "typing.Callable[..., None]"))] callback: Py<PyAny>,
         args: &Bound<'_, PyTuple>,
@@ -533,7 +535,7 @@ impl PyRpcClient {
     /// Remove an event listener.
     ///
     /// Args:
-    ///     event: Event type as kebab string or NotificationEvent variant. See NotificationEvent for acceptable values.
+    ///     event: Event type as a `NotificationEvent` variant or its kebab-case string (e.g. `"block-added"`). See `NotificationEvent` for acceptable values.
     ///     callback: Specific callback to remove, or None to remove all.
     ///
     /// Raises:
@@ -542,6 +544,7 @@ impl PyRpcClient {
     #[pyo3(signature = (event, callback=None))]
     fn remove_event_listener(
         &self,
+        #[gen_stub(override_type(type_repr = "NotificationEvent | str"))]
         event: PyNotificationEvent,
         #[gen_stub(override_type(type_repr = "None | typing.Callable[..., None]"))]
         callback: Option<Py<PyAny>>,
