@@ -393,14 +393,14 @@ class CovenantBinding:
         The covenant id the output is bound to.
         """
     @covenant_id.setter
-    def covenant_id(self, value: Hash) -> None:
+    def covenant_id(self, value: Hash | str) -> None:
         r"""
         Set the covenant id.
         
         Args:
             value: The covenant id the output is bound to.
         """
-    def __new__(cls, authorizing_input: builtins.int, covenant_id: Hash) -> CovenantBinding:
+    def __new__(cls, authorizing_input: builtins.int, covenant_id: Hash | str) -> CovenantBinding:
         r"""
         Create a new CovenantBinding.
         
@@ -495,7 +495,7 @@ class Fees:
     Pairs an absolute fee amount in sompi with an optional FeeSource indicating
     which party (sender or receiver) bears the cost.
     """
-    def __new__(cls, amount: builtins.int, source: typing.Optional[FeeSource]) -> Fees:
+    def __new__(cls, amount: builtins.int, source: None | FeeSource | str) -> Fees:
         r"""
         Create a new Fees specification.
         
@@ -523,7 +523,7 @@ class Generator:
     Handles UTXO selection, fee calculation, change outputs, and transaction
     splitting for large transfers.
     """
-    def __new__(cls, entries: typing.Sequence[UtxoEntryReference] | UtxoContext, change_address: Address, network_id: typing.Optional[NetworkId] = None, outputs: typing.Optional[Outputs] = None, payload: typing.Optional[Binary] = None, fee_rate: typing.Optional[builtins.float] = None, priority_fee: typing.Optional[builtins.int] = None, priority_entries: typing.Optional[typing.Sequence[UtxoEntryReference]] = None, sig_op_count: typing.Optional[builtins.int] = None, minimum_signatures: typing.Optional[builtins.int] = None) -> Generator:
+    def __new__(cls, entries: typing.Sequence[UtxoEntryReference | dict] | UtxoContext, change_address: Address | str, network_id: None | NetworkId | str = None, outputs: None | typing.Sequence[PaymentOutput | dict] = None, payload: None | str | bytes | list[int] = None, fee_rate: typing.Optional[builtins.float] = None, priority_fee: typing.Optional[builtins.int] = None, priority_entries: None | typing.Sequence[UtxoEntryReference | dict] = None, sig_op_count: typing.Optional[builtins.int] = None, minimum_signatures: typing.Optional[builtins.int] = None) -> Generator:
         r"""
         Create a new transaction generator.
         
@@ -1098,7 +1098,7 @@ class PaymentOutput:
     Represents a single output in a transaction, specifying where funds
     should be sent and how much.
     """
-    def __new__(cls, address: Address, amount: builtins.int) -> PaymentOutput:
+    def __new__(cls, address: Address | str, amount: builtins.int) -> PaymentOutput:
         r"""
         Create a new Payment Output.
         
@@ -1107,7 +1107,7 @@ class PaymentOutput:
             amount: The amount, in sompi, to send on this output.
         """
     @staticmethod
-    def with_covenant(address: Address, amount: builtins.int, covenant: CovenantBinding | dict) -> PaymentOutput:
+    def with_covenant(address: Address | str, amount: builtins.int, covenant: CovenantBinding | dict) -> PaymentOutput:
         r"""
         Create a new Payment Output bound to a covenant.
         
@@ -1226,7 +1226,7 @@ class PendingTransaction:
         Raises:
             Exception: If signing fails.
         """
-    def fill_input(self, input_index: builtins.int, signature_script: Binary) -> None:
+    def fill_input(self, input_index: builtins.int, signature_script: str | bytes | list[int]) -> None:
         r"""
         Fill an input's signature script with a pre-computed signature.
         
@@ -1864,7 +1864,7 @@ class Resolver:
         Returns:
             list[str]: The resolver URL list.
         """
-    def get_node(self, encoding: str | Encoding, network_id: NetworkId) -> dict:
+    def get_node(self, encoding: str | Encoding, network_id: NetworkId | str) -> dict:
         r"""
         Get a node descriptor from the resolver (async).
         
@@ -1878,7 +1878,7 @@ class Resolver:
         Raises:
             Exception: If no node is available or resolution fails.
         """
-    def get_url(self, encoding: str | Encoding, network_id: NetworkId) -> str:
+    def get_url(self, encoding: str | Encoding, network_id: NetworkId | str) -> str:
         r"""
         Get a node URL from the resolver (async).
         
@@ -1934,7 +1934,7 @@ class RpcClient:
         r"""
         The unique identifier of the connected node, or None if not connected via resolver.
         """
-    def __new__(cls, resolver: typing.Optional[Resolver] = None, url: typing.Optional[builtins.str] = None, encoding: str | Encoding | None = Encoding.Borsh, network_id: typing.Optional[NetworkId] = None) -> RpcClient:
+    def __new__(cls, resolver: typing.Optional[Resolver] = None, url: typing.Optional[builtins.str] = None, encoding: str | Encoding | None = Encoding.Borsh, network_id: None | NetworkId | str = None) -> RpcClient:
         r"""
         Create a new RPC client.
         
@@ -1960,7 +1960,7 @@ class RpcClient:
         Raises:
             Exception: If setting the resolver fails.
         """
-    def set_network_id(self, network_id: NetworkId) -> None:
+    def set_network_id(self, network_id: NetworkId | str) -> None:
         r"""
         Set the network ID for the client.
         
@@ -2034,7 +2034,7 @@ class RpcClient:
             Exception: If the event type is invalid.
         """
     @staticmethod
-    def default_port(encoding: Encoding, network: NetworkType) -> builtins.int:
+    def default_port(encoding: str | Encoding, network: str | NetworkType) -> builtins.int:
         r"""
         Get the default RPC port for a given encoding and network type.
         
@@ -2056,7 +2056,7 @@ class RpcClient:
         Returns:
             str: The RpcClient as a repr string.
         """
-    def subscribe_utxos_changed(self, addresses: typing.Sequence[Address]) -> None:
+    def subscribe_utxos_changed(self, addresses: typing.Sequence[Address | str]) -> None:
         r"""
         Subscribe to UTXO changes for specific addresses (async).
         
@@ -2066,7 +2066,7 @@ class RpcClient:
         Raises:
             Exception: If not connected or subscription fails.
         """
-    def unsubscribe_utxos_changed(self, addresses: typing.Sequence[Address]) -> None:
+    def unsubscribe_utxos_changed(self, addresses: typing.Sequence[Address | str]) -> None:
         r"""
         Unsubscribe from UTXO changes for specific addresses (async).
         
@@ -2201,7 +2201,7 @@ class ScriptBuilder:
             ScriptBuilder: A new empty ScriptBuilder instance.
         """
     @staticmethod
-    def from_script(script: Binary, covenants_enabled: typing.Optional[builtins.bool] = None, sigop_script_units: typing.Optional[builtins.int] = None) -> ScriptBuilder:
+    def from_script(script: str | bytes | list[int], covenants_enabled: typing.Optional[builtins.bool] = None, sigop_script_units: typing.Optional[builtins.int] = None) -> ScriptBuilder:
         r"""
         Create a script builder from an existing script.
         
@@ -2243,7 +2243,7 @@ class ScriptBuilder:
         Raises:
             Exception: If any opcode is invalid.
         """
-    def add_data(self, data: Binary) -> ScriptBuilder:
+    def add_data(self, data: str | bytes | list[int]) -> ScriptBuilder:
         r"""
         Add data to the script with appropriate push opcodes.
         
@@ -2296,7 +2296,7 @@ class ScriptBuilder:
             Exception: If the sequence cannot be added.
         """
     @staticmethod
-    def canonical_data_size(data: Binary) -> builtins.int:
+    def canonical_data_size(data: str | bytes | list[int]) -> builtins.int:
         r"""
         Calculate the canonical size for data in a script.
         
@@ -2327,7 +2327,7 @@ class ScriptBuilder:
         Returns:
             ScriptPublicKey: The locking script for a P2SH address.
         """
-    def encode_pay_to_script_hash_signature_script(self, signature: Binary) -> builtins.str:
+    def encode_pay_to_script_hash_signature_script(self, signature: str | bytes | list[int]) -> builtins.str:
         r"""
         Encode a P2SH signature script for spending.
         
@@ -2377,7 +2377,7 @@ class ScriptPublicKey:
         The script bytes as a hex string.
         """
     def __eq__(self, other: builtins.object) -> builtins.bool: ...
-    def __new__(cls, version: builtins.int, script: Binary) -> ScriptPublicKey:
+    def __new__(cls, version: builtins.int, script: str | bytes | list[int]) -> ScriptPublicKey:
         r"""
         Create a new script public key.
         
@@ -2499,7 +2499,7 @@ class Transaction:
         The transaction payload data as a hex string.
         """
     @payload.setter
-    def payload(self, value: Binary) -> None:
+    def payload(self, value: str | bytes | list[int]) -> None:
         r"""
         Set the transaction payload data.
         
@@ -2562,7 +2562,7 @@ class Transaction:
         Returns:
             Hash: The computed transaction ID.
         """
-    def __new__(cls, version: builtins.int, inputs: typing.Sequence[TransactionInput], outputs: typing.Sequence[TransactionOutput], lock_time: builtins.int, subnetwork_id: Binary, gas: builtins.int, payload: Binary, mass: builtins.int) -> Transaction:
+    def __new__(cls, version: builtins.int, inputs: typing.Sequence[TransactionInput], outputs: typing.Sequence[TransactionOutput], lock_time: builtins.int, subnetwork_id: str | bytes | list[int], gas: builtins.int, payload: str | bytes | list[int], mass: builtins.int) -> Transaction:
         r"""
         Create a new transaction.
         
@@ -2723,14 +2723,14 @@ class TransactionInput:
         The UTXO entry reference for transaction signing, or None if not set.
         """
     @signature_script.setter
-    def signature_script(self, value: Binary) -> None:
+    def signature_script(self, value: str | bytes | list[int]) -> None:
         r"""
         Set the unlocking script (signature).
         
         Args:
             value: The signature script as bytes or hex string.
         """
-    def __new__(cls, previous_outpoint: TransactionOutpoint, signature_script: Binary, sequence: builtins.int, sig_op_count: builtins.int, compute_budget: builtins.int = 0, utxo: typing.Optional[UtxoEntryReference] = None) -> TransactionInput:
+    def __new__(cls, previous_outpoint: TransactionOutpoint, signature_script: str | bytes | list[int], sequence: builtins.int, sig_op_count: builtins.int, compute_budget: builtins.int = 0, utxo: typing.Optional[UtxoEntryReference] = None) -> TransactionInput:
         r"""
         Create a new transaction input.
         
@@ -2801,7 +2801,7 @@ class TransactionOutpoint:
         r"""
         The index of the output within the transaction.
         """
-    def __new__(cls, transaction_id: Hash, index: builtins.int) -> TransactionOutpoint:
+    def __new__(cls, transaction_id: Hash | str, index: builtins.int) -> TransactionOutpoint:
         r"""
         Create a new transaction outpoint.
         
@@ -3268,7 +3268,7 @@ class UtxoProcessor:
         r"""
         Whether the processor is connected and running.
         """
-    def __new__(cls, rpc: RpcClient, network_id: NetworkId) -> UtxoProcessor:
+    def __new__(cls, rpc: RpcClient, network_id: NetworkId | str) -> UtxoProcessor:
         r"""
         Create a new UtxoProcessor.
         
@@ -3284,17 +3284,17 @@ class UtxoProcessor:
         r"""
         Stop UTXO processing (async).
         """
-    def set_network_id(self, network_id: NetworkId) -> None:
+    def set_network_id(self, network_id: NetworkId | str) -> None:
         r"""
         Set the network id for the processor.
         """
     @staticmethod
-    def set_coinbase_transaction_maturity_daa(network_id: NetworkId, value: builtins.int) -> None:
+    def set_coinbase_transaction_maturity_daa(network_id: NetworkId | str, value: builtins.int) -> None:
         r"""
         Set the coinbase transaction maturity period DAA for a network.
         """
     @staticmethod
-    def set_user_transaction_maturity_daa(network_id: NetworkId, value: builtins.int) -> None:
+    def set_user_transaction_maturity_daa(network_id: NetworkId | str, value: builtins.int) -> None:
         r"""
         Set the user transaction maturity period DAA for a network.
         """
@@ -3756,7 +3756,7 @@ class Wallet:
         Returns:
             Address: The newly derived address.
         """
-    def accounts_estimate(self, account_id: AccountId | str, priority_fee_sompi: Fees | dict, fee_rate: typing.Optional[builtins.float] = None, payload: None | str | bytes | list[int] = None, destination: typing.Optional[typing.Sequence[PaymentOutput]] = None) -> GeneratorSummary:
+    def accounts_estimate(self, account_id: AccountId | str, priority_fee_sompi: Fees | dict, fee_rate: typing.Optional[builtins.float] = None, payload: None | str | bytes | list[int] = None, destination: None | typing.Sequence[PaymentOutput | dict] = None) -> GeneratorSummary:
         r"""
         Estimate the fees and structure of a prospective send without submitting.
         
@@ -3775,7 +3775,7 @@ class Wallet:
         Returns:
             GeneratorSummary: Summary of the estimated transaction(s).
         """
-    def accounts_send(self, wallet_secret: builtins.str, account_id: AccountId | str, priority_fee_sompi: Fees | dict, payment_secret: typing.Optional[builtins.str] = None, fee_rate: typing.Optional[builtins.float] = None, payload: None | str | bytes | list[int] = None, destination: typing.Optional[typing.Sequence[PaymentOutput]] = None) -> GeneratorSummary:
+    def accounts_send(self, wallet_secret: builtins.str, account_id: AccountId | str, priority_fee_sompi: Fees | dict, payment_secret: typing.Optional[builtins.str] = None, fee_rate: typing.Optional[builtins.float] = None, payload: None | str | bytes | list[int] = None, destination: None | typing.Sequence[PaymentOutput | dict] = None) -> GeneratorSummary:
         r"""
         Send funds from an account, signing and submitting the resulting transactions.
         
@@ -3846,7 +3846,7 @@ class Wallet:
         Returns:
             list[Hash]: Ids of the submitted commit and reveal transactions.
         """
-    def accounts_commit_reveal_manual(self, wallet_secret: builtins.str, account_id: AccountId | str, script_sig: str | bytes | list[int], reveal_fee_sompi: builtins.int, payment_secret: typing.Optional[builtins.str] = None, fee_rate: typing.Optional[builtins.float] = None, payload: None | str | bytes | list[int] = None, start_destination: typing.Optional[typing.Sequence[PaymentOutput]] = None, end_destination: typing.Optional[typing.Sequence[PaymentOutput]] = None) -> list[Hash]:
+    def accounts_commit_reveal_manual(self, wallet_secret: builtins.str, account_id: AccountId | str, script_sig: str | bytes | list[int], reveal_fee_sompi: builtins.int, payment_secret: typing.Optional[builtins.str] = None, fee_rate: typing.Optional[builtins.float] = None, payload: None | str | bytes | list[int] = None, start_destination: None | typing.Sequence[PaymentOutput | dict] = None, end_destination: None | typing.Sequence[PaymentOutput | dict] = None) -> list[Hash]:
         r"""
         Execute a commit-reveal transaction pair with explicit start and end destinations.
         
@@ -4035,7 +4035,7 @@ class XOnlyPublicKey:
             Address: The derived ECDSA address.
         """
     @staticmethod
-    def from_address(address: Address) -> XOnlyPublicKey:
+    def from_address(address: Address | str) -> XOnlyPublicKey:
         r"""
         Extract an x-only public key from an address.
         
@@ -4821,7 +4821,7 @@ def address_from_script_public_key(script_public_key: ScriptPublicKey, network: 
         Exception: If address extraction fails.
     """
 
-def calculate_storage_mass(network_id: NetworkId, input_values: typing.Sequence[builtins.int], output_values: typing.Sequence[builtins.int]) -> typing.Optional[builtins.int]:
+def calculate_storage_mass(network_id: NetworkId | str, input_values: typing.Sequence[builtins.int], output_values: typing.Sequence[builtins.int]) -> typing.Optional[builtins.int]:
     r"""
     Calculate the storage mass for a transaction.
     
@@ -4837,7 +4837,7 @@ def calculate_storage_mass(network_id: NetworkId, input_values: typing.Sequence[
         int | None: The storage mass, or None if not applicable.
     """
 
-def calculate_transaction_fee(network_id: NetworkId, tx: Transaction, minimum_signatures: typing.Optional[builtins.int] = None) -> typing.Optional[builtins.int]:
+def calculate_transaction_fee(network_id: NetworkId | str, tx: Transaction, minimum_signatures: typing.Optional[builtins.int] = None) -> typing.Optional[builtins.int]:
     r"""
     Calculate the minimum relay fee for an unsigned transaction.
     
@@ -4853,7 +4853,7 @@ def calculate_transaction_fee(network_id: NetworkId, tx: Transaction, minimum_si
         Exception: If mass calculation fails.
     """
 
-def calculate_transaction_mass(network_id: NetworkId, tx: Transaction, minimum_signatures: typing.Optional[builtins.int] = None) -> builtins.int:
+def calculate_transaction_mass(network_id: NetworkId | str, tx: Transaction, minimum_signatures: typing.Optional[builtins.int] = None) -> builtins.int:
     r"""
     Calculate the mass of an unsigned transaction.
     
@@ -4951,7 +4951,7 @@ def create_multisig_address(minimum_signatures: builtins.int, keys: typing.Seque
         Exception: If address creation fails.
     """
 
-def create_transaction(utxo_entry_source: typing.Sequence[UtxoEntryReference], outputs: Outputs, priority_fee: builtins.int, payload: typing.Optional[Binary] = None, sig_op_count: typing.Optional[builtins.int] = None, compute_budget: typing.Optional[builtins.int] = None, version: typing.Optional[builtins.int] = None) -> Transaction:
+def create_transaction(utxo_entry_source: typing.Sequence[UtxoEntryReference | dict], outputs: typing.Sequence[PaymentOutput | dict], priority_fee: builtins.int, payload: None | str | bytes | list[int] = None, sig_op_count: typing.Optional[builtins.int] = None, compute_budget: typing.Optional[builtins.int] = None, version: typing.Optional[builtins.int] = None) -> Transaction:
     r"""
     Create a single transaction from UTXOs.
     
@@ -4972,7 +4972,7 @@ def create_transaction(utxo_entry_source: typing.Sequence[UtxoEntryReference], o
             the commit arguments do not match the transaction version.
     """
 
-def create_transactions(entries: typing.Sequence[UtxoEntryReference] | UtxoContext, change_address: Address, network_id: typing.Optional[NetworkId] = None, outputs: typing.Optional[Outputs] = None, payload: typing.Optional[Binary] = None, fee_rate: typing.Optional[builtins.float] = None, priority_fee: typing.Optional[builtins.int] = None, priority_entries: typing.Optional[typing.Sequence[UtxoEntryReference]] = None, sig_op_count: typing.Optional[builtins.int] = None, minimum_signatures: typing.Optional[builtins.int] = None) -> dict:
+def create_transactions(entries: typing.Sequence[UtxoEntryReference | dict] | UtxoContext, change_address: Address | str, network_id: None | NetworkId | str = None, outputs: None | typing.Sequence[PaymentOutput | dict] = None, payload: None | str | bytes | list[int] = None, fee_rate: typing.Optional[builtins.float] = None, priority_fee: typing.Optional[builtins.int] = None, priority_entries: None | typing.Sequence[UtxoEntryReference | dict] = None, sig_op_count: typing.Optional[builtins.int] = None, minimum_signatures: typing.Optional[builtins.int] = None) -> dict:
     r"""
     Create one or more transactions with automatic UTXO selection and change handling.
     
@@ -4997,7 +4997,7 @@ def create_transactions(entries: typing.Sequence[UtxoEntryReference] | UtxoConte
         Exception: If transaction creation fails.
     """
 
-def estimate_transactions(entries: typing.Sequence[UtxoEntryReference] | UtxoContext, change_address: Address, network_id: typing.Optional[NetworkId] = None, outputs: typing.Optional[Outputs] = None, payload: typing.Optional[Binary] = None, fee_rate: typing.Optional[builtins.float] = None, priority_fee: typing.Optional[builtins.int] = None, priority_entries: typing.Optional[typing.Sequence[UtxoEntryReference]] = None, sig_op_count: typing.Optional[builtins.int] = None, minimum_signatures: typing.Optional[builtins.int] = None) -> GeneratorSummary:
+def estimate_transactions(entries: typing.Sequence[UtxoEntryReference | dict] | UtxoContext, change_address: Address | str, network_id: None | NetworkId | str = None, outputs: None | typing.Sequence[PaymentOutput | dict] = None, payload: None | str | bytes | list[int] = None, fee_rate: typing.Optional[builtins.float] = None, priority_fee: typing.Optional[builtins.int] = None, priority_entries: None | typing.Sequence[UtxoEntryReference | dict] = None, sig_op_count: typing.Optional[builtins.int] = None, minimum_signatures: typing.Optional[builtins.int] = None) -> GeneratorSummary:
     r"""
     Estimate transaction fees and count without creating transactions.
     
@@ -5020,7 +5020,7 @@ def estimate_transactions(entries: typing.Sequence[UtxoEntryReference] | UtxoCon
         Exception: If estimation fails.
     """
 
-def is_script_pay_to_pubkey(script: Binary) -> builtins.bool:
+def is_script_pay_to_pubkey(script: str | bytes | list[int]) -> builtins.bool:
     r"""
     Check if a script is a pay-to-pubkey (P2PK) script.
     
@@ -5031,7 +5031,7 @@ def is_script_pay_to_pubkey(script: Binary) -> builtins.bool:
         bool: True if the script is a P2PK script.
     """
 
-def is_script_pay_to_pubkey_ecdsa(script: Binary) -> builtins.bool:
+def is_script_pay_to_pubkey_ecdsa(script: str | bytes | list[int]) -> builtins.bool:
     r"""
     Check if a script is a pay-to-pubkey-ECDSA script.
     
@@ -5042,7 +5042,7 @@ def is_script_pay_to_pubkey_ecdsa(script: Binary) -> builtins.bool:
         bool: True if the script is a P2PK-ECDSA script.
     """
 
-def is_script_pay_to_script_hash(script: Binary) -> builtins.bool:
+def is_script_pay_to_script_hash(script: str | bytes | list[int]) -> builtins.bool:
     r"""
     Check if a script is a pay-to-script-hash (P2SH) script.
     
@@ -5072,7 +5072,7 @@ def maximum_standard_transaction_mass() -> builtins.int:
         int: The maximum standard transaction mass.
     """
 
-def pay_to_address_script(address: Address) -> ScriptPublicKey:
+def pay_to_address_script(address: Address | str) -> ScriptPublicKey:
     r"""
     Create a pay-to-address locking script.
     
@@ -5083,7 +5083,7 @@ def pay_to_address_script(address: Address) -> ScriptPublicKey:
         ScriptPublicKey: The locking script for the address.
     """
 
-def pay_to_script_hash_script(redeem_script: Binary) -> ScriptPublicKey:
+def pay_to_script_hash_script(redeem_script: str | bytes | list[int]) -> ScriptPublicKey:
     r"""
     Create a pay-to-script-hash (P2SH) locking script.
     
@@ -5094,7 +5094,7 @@ def pay_to_script_hash_script(redeem_script: Binary) -> ScriptPublicKey:
         ScriptPublicKey: The P2SH locking script.
     """
 
-def pay_to_script_hash_signature_script(redeem_script: Binary, signature: Binary) -> builtins.str:
+def pay_to_script_hash_signature_script(redeem_script: str | bytes | list[int], signature: str | bytes | list[int]) -> builtins.str:
     r"""
     Create a signature script for spending a P2SH output.
     
@@ -5179,7 +5179,7 @@ def sompi_to_kaspa_string_with_suffix(sompi: builtins.int, network: str | Networ
         str: Formatted string like "1.5 KAS" or "1.5 TKAS".
     """
 
-def update_transaction_mass(network_id: NetworkId, tx: Transaction, minimum_signatures: typing.Optional[builtins.int] = None) -> builtins.bool:
+def update_transaction_mass(network_id: NetworkId | str, tx: Transaction, minimum_signatures: typing.Optional[builtins.int] = None) -> builtins.bool:
     r"""
     Calculate and update the mass field of an unsigned transaction.
     

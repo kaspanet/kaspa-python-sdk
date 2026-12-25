@@ -310,7 +310,10 @@ impl PyUtxoProcessor {
     ///     rpc: The RPC client to use for network communication.
     ///     network_id: Network identifier for UTXO processing.
     #[new]
-    pub fn ctor(rpc: PyRpcClient, network_id: PyNetworkId) -> PyResult<Self> {
+    pub fn ctor(
+        rpc: PyRpcClient,
+        #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
+    ) -> PyResult<Self> {
         let rpc_api: Arc<DynRpcApi> = rpc.client().clone();
         let rpc_ctl = rpc.client().rpc_ctl().clone();
         let rpc_binding = Rpc::new(rpc_api, rpc_ctl);
@@ -374,20 +377,29 @@ impl PyUtxoProcessor {
     }
 
     /// Set the network id for the processor.
-    pub fn set_network_id(&self, network_id: PyNetworkId) {
+    pub fn set_network_id(
+        &self,
+        #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
+    ) {
         self.processor.set_network_id(&network_id.into());
     }
 
     /// Set the coinbase transaction maturity period DAA for a network.
     #[staticmethod]
-    pub fn set_coinbase_transaction_maturity_daa(network_id: PyNetworkId, value: u64) {
+    pub fn set_coinbase_transaction_maturity_daa(
+        #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
+        value: u64,
+    ) {
         let network_id = network_id.into();
         set_coinbase_transaction_maturity_period_daa(&network_id, value);
     }
 
     /// Set the user transaction maturity period DAA for a network.
     #[staticmethod]
-    pub fn set_user_transaction_maturity_daa(network_id: PyNetworkId, value: u64) {
+    pub fn set_user_transaction_maturity_daa(
+        #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
+        value: u64,
+    ) {
         let network_id = network_id.into();
         set_user_transaction_maturity_period_daa(&network_id, value);
     }

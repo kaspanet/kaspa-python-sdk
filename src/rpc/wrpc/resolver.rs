@@ -82,7 +82,7 @@ impl PyResolver {
         &self,
         py: Python<'py>,
         #[gen_stub(override_type(type_repr = "str | Encoding"))] encoding: PyEncoding,
-        network_id: PyNetworkId,
+        #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
     ) -> PyResult<Bound<'py, PyAny>> {
         let resolver = self.0.clone();
         pyo3_async_runtimes::tokio::future_into_py(py, async move {
@@ -110,7 +110,7 @@ impl PyResolver {
         &self,
         py: Python<'py>,
         #[gen_stub(override_type(type_repr = "str | Encoding"))] encoding: PyEncoding,
-        network_id: PyNetworkId,
+        #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
     ) -> PyResult<Bound<'py, PyAny>> {
         let resolver = self.0.clone();
         pyo3_async_runtimes::tokio::future_into_py(py, async move {

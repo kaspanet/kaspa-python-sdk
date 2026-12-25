@@ -27,7 +27,10 @@ impl PyTransactionOutpoint {
     /// Returns:
     ///     TransactionOutpoint: A new TransactionOutpoint instance.
     #[new]
-    pub fn ctor(transaction_id: PyHash, index: u32) -> Self {
+    pub fn ctor(
+        #[gen_stub(override_type(type_repr = "Hash | str"))] transaction_id: PyHash,
+        index: u32,
+    ) -> Self {
         let inner = TransactionOutpoint::new(transaction_id.into(), index);
         Self(inner)
     }

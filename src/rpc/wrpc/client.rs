@@ -295,7 +295,9 @@ impl PyRpcClient {
         url: Option<String>,
         #[gen_stub(override_type(type_repr = "str | Encoding | None = Encoding.Borsh"))]
         encoding: Option<PyEncoding>,
-        network_id: Option<PyNetworkId>,
+        #[gen_stub(override_type(type_repr = "None | NetworkId | str"))] network_id: Option<
+            PyNetworkId,
+        >,
     ) -> PyResult<PyRpcClient> {
         let network_id = match network_id {
             Some(id) => id,
@@ -344,7 +346,10 @@ impl PyRpcClient {
     ///
     /// Raises:
     ///     Exception: If setting the network ID fails.
-    fn set_network_id(&self, network_id: PyNetworkId) -> PyResult<()> {
+    fn set_network_id(
+        &self,
+        #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
+    ) -> PyResult<()> {
         self.0
             .client
             .set_network_id(&network_id.into())
@@ -589,7 +594,10 @@ impl PyRpcClient {
     /// Returns:
     ///     int: The default port number for the specified configuration.
     #[staticmethod]
-    fn default_port(encoding: PyEncoding, network: PyNetworkType) -> PyResult<u16> {
+    fn default_port(
+        #[gen_stub(override_type(type_repr = "str | Encoding"))] encoding: PyEncoding,
+        #[gen_stub(override_type(type_repr = "str | NetworkType"))] network: PyNetworkType,
+    ) -> PyResult<u16> {
         let network_type = NetworkType::from(network);
         match encoding {
             PyEncoding::Borsh => Ok(network_type.default_borsh_rpc_port()),
@@ -786,7 +794,9 @@ impl PyRpcClient {
     fn subscribe_utxos_changed<'py>(
         &self,
         py: Python<'py>,
-        addresses: Vec<PyAddress>,
+        #[gen_stub(override_type(type_repr = "typing.Sequence[Address | str]"))] addresses: Vec<
+            PyAddress,
+        >,
     ) -> PyResult<Bound<'py, PyAny>> {
         if let Some(listener_id) = self.listener_id() {
             let client = self.0.client.clone();
@@ -817,7 +827,9 @@ impl PyRpcClient {
     fn unsubscribe_utxos_changed<'py>(
         &self,
         py: Python<'py>,
-        addresses: Vec<PyAddress>,
+        #[gen_stub(override_type(type_repr = "typing.Sequence[Address | str]"))] addresses: Vec<
+            PyAddress,
+        >,
     ) -> PyResult<Bound<'py, PyAny>> {
         if let Some(listener_id) = self.listener_id() {
             let client = self.0.client.clone();

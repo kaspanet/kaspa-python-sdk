@@ -220,7 +220,9 @@ impl PyXOnlyPublicKey {
     ///     Exception: If extraction fails.
     #[pyo3(name = "from_address")]
     #[staticmethod]
-    pub fn from_address(address: PyAddress) -> PyResult<PyXOnlyPublicKey> {
+    pub fn from_address(
+        #[gen_stub(override_type(type_repr = "Address | str"))] address: PyAddress,
+    ) -> PyResult<PyXOnlyPublicKey> {
         let xonly_public_key = XOnlyPublicKey::from_address(&address.into())
             .map_err(|err| PyException::new_err(err.to_string()))?;
         // let xonly_public_key = secp256k1::XOnlyPublicKey::from_slice(&address.payload)

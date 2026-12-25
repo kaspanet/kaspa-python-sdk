@@ -149,7 +149,12 @@ impl PendingTransaction {
     ///
     /// Raises:
     ///     Exception: If filling fails.
-    fn fill_input(&self, input_index: u8, signature_script: PyBinary) -> PyResult<()> {
+    fn fill_input(
+        &self,
+        input_index: u8,
+        #[gen_stub(override_type(type_repr = "str | bytes | list[int]"))]
+        signature_script: PyBinary,
+    ) -> PyResult<()> {
         self.0
             .fill_input(input_index.into(), signature_script.into())
             .map_err(|err| PyException::new_err(err.to_string()))?;
