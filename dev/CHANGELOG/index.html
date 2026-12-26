@@ -14566,6 +14566,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -14594,7 +14605,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -14666,7 +14677,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_1" class="md-nav__link">
+  <a href="#added_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -14727,7 +14738,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_2" class="md-nav__link">
+  <a href="#added_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -14799,7 +14810,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added_3" class="md-nav__link">
+  <a href="#added_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -14860,7 +14871,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_4" class="md-nav__link">
+  <a href="#added_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -14921,7 +14932,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_5" class="md-nav__link">
+  <a href="#added_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -14960,7 +14971,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_6" class="md-nav__link">
+  <a href="#added_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -15031,6 +15042,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#added" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#fixed" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -15059,7 +15081,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added" class="md-nav__link">
+  <a href="#added_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -15131,7 +15153,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_1" class="md-nav__link">
+  <a href="#added_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -15192,7 +15214,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_2" class="md-nav__link">
+  <a href="#added_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -15264,7 +15286,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#added_3" class="md-nav__link">
+  <a href="#added_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -15325,7 +15347,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_4" class="md-nav__link">
+  <a href="#added_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -15386,7 +15408,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_5" class="md-nav__link">
+  <a href="#added_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -15425,7 +15447,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#added_6" class="md-nav__link">
+  <a href="#added_7" class="md-nav__link">
     <span class="md-ellipsis">
       
         Added
@@ -15480,13 +15502,17 @@
   <h1>Changelog</h1>
 
 <h2 id="unreleased">[Unreleased]<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>SilverScriptError.span</code> holds the <code>(start, end)</code> byte offsets of the offending source, or <code>None</code> when the compiler records no location. The message is unchanged.</li>
+</ul>
 <h3 id="fixed">Fixed<a class="headerlink" href="#fixed" title="Permanent link">&para;</a></h3>
 <ul>
 <li>The type stub for <code>RpcClient.add_event_listener()</code> and <code>RpcClient.remove_event_listener()</code> now declares <code>event</code> as <code>NotificationEvent | str</code>. It declared <code>NotificationEvent</code> only, so type checkers rejected event names such as <code>"block-added"</code>.</li>
 <li>Type stubs now declare every form accepted at runtime for network, address, hash, encoding, fee source, binary, payment output, and UTXO entry parameters (e.g. <code>NetworkId | str</code>, <code>str | bytes | list[int]</code>, <code>typing.Sequence[PaymentOutput | dict]</code>). They declared only the class, so type checkers rejected valid calls such as <code>RpcClient(network_id="mainnet")</code>.</li>
 </ul>
 <h2 id="230-2026-12-19">[2.3.0] - 2026-12-19<a class="headerlink" href="#230-2026-12-19" title="Permanent link">&para;</a></h2>
-<h3 id="added">Added<a class="headerlink" href="#added" title="Permanent link">&para;</a></h3>
+<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>RpcClient.get_utxos_by_addresses_v2(request)</code> pages through UTXOs with an optional inclusive DAA-score range and a <code>nextCursor</code>. Requires a node started with <code>--utxoindex</code>.</li>
 <li><code>RpcClient.get_utxos_by_covenant_ids(request)</code> pages through the UTXOs bound to covenant ids, with optional DAA-score bounds and script public key filters. Requires a node started with <code>--utxoindex --covenant-index</code>.</li>
@@ -15522,7 +15548,7 @@
 <li><code>crates/silverscript</code> is now its own Cargo workspace with its own <code>Cargo.lock</code>, so its rusty-kaspa dependencies (which follow SilverScript's) no longer share a lockfile with the core crate's.</li>
 </ul>
 <h2 id="210-2026-09-24">[2.1.0] - 2026-09-24<a class="headerlink" href="#210-2026-09-24" title="Permanent link">&para;</a></h2>
-<h3 id="added_1">Added<a class="headerlink" href="#added_1" title="Permanent link">&para;</a></h3>
+<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>SilverScript compiler bindings</strong> in the new <code>kaspa.experimental.silverscript</code> module. The module is experimental and its API may change between releases. See the <a href="../learn/silverscript/overview/">SilverScript guide</a>.<ul>
 <li><code>compile()</code> compiles <a href="https://github.com/kaspanet/silverscript">SilverScript</a> v1.0.0 contract source. It returns a <code>CompiledContract</code> with the locking script (<code>bytecode</code>), the ABI, the <code>state_span</code>, and the <code>template_hash</code>.</li>
@@ -15566,7 +15592,7 @@
 <li>Pinned <code>silverscript-lang</code>, <code>silverscript-abi</code>, and <code>debugger-session</code> at <code>3ed9733</code> (SilverScript v1.0.0).</li>
 </ul>
 <h2 id="201-2026-06-18">[2.0.1] - 2026-06-18<a class="headerlink" href="#201-2026-06-18" title="Permanent link">&para;</a></h2>
-<h3 id="added_2">Added<a class="headerlink" href="#added_2" title="Permanent link">&para;</a></h3>
+<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Wallet <code>sync-state</code> events now include an SMT-sync phase payload (<code>{processed, total}</code>), emitted during pruning-point SMT import in IBD.</li>
 <li><code>RpcClient.get_seq_commit_lane_proof(request)</code> — new RPC method added in rusty-kaspa 2.0.0.</li>
@@ -15595,7 +15621,7 @@
 <li>Covenant (KIP-17) support for the Toccata hardfork — <code>CovenantBinding</code>, covenant opcodes, and covenant-aware transactions, UTXOs, and RPC types.</li>
 <li>Review Breaking Changes below before upgrading.</li>
 </ul>
-<h3 id="added_3">Added<a class="headerlink" href="#added_3" title="Permanent link">&para;</a></h3>
+<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Class <code>Wallet</code> exposed to Python, providing the full rusty-kaspa wallet API: lifecycle (<code>start</code>, <code>stop</code>, <code>connect</code>, <code>disconnect</code>, <code>set_network_id</code>, <code>get_status</code>), wallet file operations (<code>wallet_enumerate</code>, <code>wallet_create</code>, <code>wallet_open</code>, <code>wallet_close</code>, <code>wallet_reload</code>, <code>wallet_rename</code>, <code>wallet_change_secret</code>, <code>wallet_export</code>, <code>wallet_import</code>), private key data (<code>prv_key_data_enumerate</code>, <code>prv_key_data_create</code>, <code>prv_key_data_remove</code>, <code>prv_key_data_get</code>), accounts (<code>accounts_enumerate</code>, <code>accounts_create_bip32</code>, <code>accounts_create_keypair</code>, <code>accounts_import_bip32</code>, <code>accounts_import_keypair</code>, <code>accounts_rename</code>, <code>accounts_discovery</code>, <code>accounts_ensure_default</code>, <code>accounts_activate</code>, <code>accounts_get</code>, <code>accounts_create_new_address</code>, <code>accounts_get_utxos</code>), spending (<code>accounts_estimate</code>, <code>accounts_send</code>, <code>accounts_transfer</code>, <code>accounts_commit_reveal</code>, <code>accounts_commit_reveal_manual</code>), transaction history (<code>transactions_data_get</code>, <code>transactions_replace_note</code>, <code>transactions_replace_metadata</code>), storage (<code>batch</code>, <code>flush</code>, <code>retain_context</code>, <code>address_book_enumerate</code>), fee rate (<code>fee_rate_estimate</code>, <code>fee_rate_poller_enable</code>, <code>fee_rate_poller_disable</code>), and event listeners (<code>add_event_listener</code>, <code>remove_event_listener</code>).</li>
 <li>Class <code>AccountDescriptor</code> exposed to Python. Contains account metadata including kind, ID, name, balance, and addresses, and account kind specific properties: <code>account_index</code>, <code>xpub_keys</code>, <code>ecdsa</code>, <code>receive_address_index</code>, and <code>change_address_index</code> (each <code>None</code> when the property is not applicable to the account kind).</li>
@@ -15664,7 +15690,7 @@
 <li>Integration tests now default to <code>mainnet</code> (overridable via <code>--network-id</code> / <code>--rpc-url</code>). Prior, <code>testnet-10</code> was hardcoded.</li>
 </ul>
 <h2 id="110-2026-03-04">[1.1.0] - 2026-03-04<a class="headerlink" href="#110-2026-03-04" title="Permanent link">&para;</a></h2>
-<h3 id="added_4">Added<a class="headerlink" href="#added_4" title="Permanent link">&para;</a></h3>
+<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Enum <code>PyAddressVersion</code> exposed to Python as <code>AddressVersion</code></li>
 <li>Enum <code>PyNetworkType</code> exposed to Python as <code>NetworkType</code></li>
@@ -15707,7 +15733,7 @@
 <li><code>Generator</code>, <code>create_transactions</code>, and <code>estimate_transactions</code> reordered parameters to keep required arguments first (entries, change_address, network_id optional). Positional callers must update.</li>
 </ul>
 <h2 id="101post2-2025-11-13">[1.0.1.post2] - 2025-11-13<a class="headerlink" href="#101post2-2025-11-13" title="Permanent link">&para;</a></h2>
-<h3 id="added_5">Added<a class="headerlink" href="#added_5" title="Permanent link">&para;</a></h3>
+<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Support for Python 3.14</li>
 </ul>
@@ -15721,7 +15747,7 @@
 <li>CI updates</li>
 </ul>
 <h2 id="101post1-2025-09-27">[1.0.1.post1] - 2025-09-27<a class="headerlink" href="#101post1-2025-09-27" title="Permanent link">&para;</a></h2>
-<h3 id="added_6">Added<a class="headerlink" href="#added_6" title="Permanent link">&para;</a></h3>
+<h3 id="added_7">Added<a class="headerlink" href="#added_7" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Added RPC method <code>submit_block</code>.</li>
 <li>RPC method <code>get_virtual_chain_from_block</code> support of <code>minConfirmationCount</code>.</li>
