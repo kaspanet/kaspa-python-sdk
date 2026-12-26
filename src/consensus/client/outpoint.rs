@@ -11,7 +11,7 @@ use pyo3_stub_gen::derive::{gen_stub_pyclass, gen_stub_pymethods};
 ///
 /// An outpoint uniquely identifies a UTXO by its transaction ID and output index.
 #[gen_stub_pyclass]
-#[pyclass(name = "TransactionOutpoint")]
+#[pyclass(name = "TransactionOutpoint", from_py_object)]
 #[derive(Clone)]
 pub struct PyTransactionOutpoint(TransactionOutpoint);
 

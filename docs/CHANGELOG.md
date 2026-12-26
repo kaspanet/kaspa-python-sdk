@@ -6,11 +6,22 @@ search:
 ## [Unreleased]
 
 ### Added
-- `SilverScriptError.span` holds the `(start, end)` byte offsets of the offending source, or `None` when the compiler records no location. The message is unchanged.
+- `SilverScriptError.span` holds the `(start, end)` byte offsets of the offending source, or `None` when the error has no byte span. Syntax errors are always `None`: their location is in the message.
+
+### Changed
+- When an argument has the wrong type, the error no longer names the argument in its message. The name is now in an exception note (`while processing 'inputs'`), which tracebacks display. Python 3.10 has no exception notes, so the name is not shown there.
+- Enum values returned by the SDK are now the same objects as the enum members, so `is` comparisons work (e.g. `network_id.network_type is NetworkType.Mainnet`).
+- Type stubs now define `__all__`. It omits the RPC TypedDicts, which do not exist at runtime, so type checkers no longer see them through `from kaspa import *`. Import them by name instead.
+- `SilverScriptError` messages no longer end with `(at bytes 0..0)` when the error is in code the compiler generated, which has no location in the source.
 
 ### Fixed
 - The type stub for `RpcClient.add_event_listener()` and `RpcClient.remove_event_listener()` now declares `event` as `NotificationEvent | str`. It declared `NotificationEvent` only, so type checkers rejected event names such as `"block-added"`.
 - Type stubs now declare every form accepted at runtime for network, address, hash, encoding, fee source, binary, payment output, and UTXO entry parameters (e.g. `NetworkId | str`, `str | bytes | list[int]`, `typing.Sequence[PaymentOutput | dict]`). They declared only the class, so type checkers rejected valid calls such as `RpcClient(network_id="mainnet")`.
+
+### Development
+*Internal SDK changes — not visible through the Python package API.*
+
+- Bumped `pyo3` from 0.27 to 0.30.1, `pyo3-async-runtimes` from 0.27 to 0.30, `pyo3-log` to 0.13.5, and `pyo3-stub-gen` from 0.17.2 to 0.23.3.
 
 ## [2.3.0] - 2026-12-19
 

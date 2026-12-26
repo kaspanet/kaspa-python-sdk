@@ -311,7 +311,7 @@ impl PyUtxoEntries {
 ///
 /// Provides access to UTXO data for transaction building and signing.
 #[gen_stub_pyclass]
-#[pyclass(name = "UtxoEntryReference", eq)]
+#[pyclass(name = "UtxoEntryReference", from_py_object, eq)]
 #[derive(Clone, PartialEq)]
 pub struct PyUtxoEntryReference(UtxoEntryReference);
 

@@ -14,7 +14,7 @@ use std::str::FromStr;
 
 /// UTXO context for tracking addresses and balances.
 #[gen_stub_pyclass]
-#[pyclass(name = "UtxoContext")]
+#[pyclass(name = "UtxoContext", from_py_object)]
 #[derive(Clone)]
 pub struct PyUtxoContext(UtxoContext);
 

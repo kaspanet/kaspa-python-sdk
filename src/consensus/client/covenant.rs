@@ -9,7 +9,7 @@ use pyo3_stub_gen::derive::{gen_stub_pyclass, gen_stub_pymethods};
 
 /// Binds a transaction output to the covenant and input authorizing its creation.
 #[gen_stub_pyclass]
-#[pyclass(name = "CovenantBinding", skip_from_py_object)]
+#[pyclass(name = "CovenantBinding")]
 #[derive(Clone)]
 pub struct PyCovenantBinding(CovenantBinding);
 
@@ -131,7 +131,7 @@ impl<'a, 'py> FromPyObject<'a, 'py> for PyCovenantBinding {
 /// authorizing input outpoint and the exact ordered output list. Used with
 /// `Transaction.populate_genesis_covenants`.
 #[gen_stub_pyclass]
-#[pyclass(name = "GenesisCovenantGroup", skip_from_py_object)]
+#[pyclass(name = "GenesisCovenantGroup")]
 #[derive(Clone)]
 pub struct PyGenesisCovenantGroup(GenesisCovenantGroup);
 

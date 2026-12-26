@@ -16,7 +16,7 @@ use crate::{
 /// Outputs specify an amount and a locking script (script_public_key)
 /// that defines the conditions for spending.
 #[gen_stub_pyclass]
-#[pyclass(name = "TransactionOutput")]
+#[pyclass(name = "TransactionOutput", from_py_object)]
 #[derive(Clone)]
 pub struct PyTransactionOutput(TransactionOutput);
 

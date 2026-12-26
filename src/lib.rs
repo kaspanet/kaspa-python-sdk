@@ -19,7 +19,7 @@ define_stub_info_gatherer!(stub_info);
 /// Top-level entry point that registers all Rust-backed classes and functions
 /// with Python. Also creates the `kaspa.exceptions` submodule for wallet
 /// error types.
-#[pymodule]
+#[pymodule(gil_used = true)]
 fn kaspa(py: Python, m: &Bound<'_, PyModule>) -> PyResult<()> {
     // Init logging bridge
     pyo3_log::init();

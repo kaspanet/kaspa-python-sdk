@@ -17,7 +17,7 @@ use pyo3_stub_gen::derive::{gen_stub_pyclass, gen_stub_pymethods};
 ///     - `keypair`: Simple keypair account
 ///     - `bip32watch`: Watch-only BIP-32 account
 #[gen_stub_pyclass]
-#[pyclass(name = "AccountKind", eq)]
+#[pyclass(name = "AccountKind", from_py_object, eq)]
 #[derive(Clone, PartialEq)]
 pub struct PyAccountKind(AccountKind);
 

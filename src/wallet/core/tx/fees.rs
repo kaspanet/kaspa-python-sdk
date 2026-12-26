@@ -49,7 +49,7 @@ impl<'py> FromPyObject<'_, 'py> for PyFeeSource {
 /// Pairs an absolute fee amount in sompi with an optional FeeSource indicating
 /// which party (sender or receiver) bears the cost.
 #[gen_stub_pyclass]
-#[pyclass(name = "Fees", skip_from_py_object)]
+#[pyclass(name = "Fees")]
 #[derive(Clone)]
 pub struct PyFees {
     pub amount: u64,

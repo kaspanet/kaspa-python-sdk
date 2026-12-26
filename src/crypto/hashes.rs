@@ -7,7 +7,7 @@ use std::str::FromStr;
 ///
 /// Used for transaction IDs, block hashes, and other cryptographic purposes.
 #[gen_stub_pyclass]
-#[pyclass(name = "Hash", skip_from_py_object, eq)]
+#[pyclass(name = "Hash", eq)]
 #[derive(Clone, PartialEq)]
 pub struct PyHash(Hash);
 

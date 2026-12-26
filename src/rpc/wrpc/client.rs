@@ -61,7 +61,7 @@ use workflow_rpc::{client::Ctl, encoding::Encoding};
 ///     - Connect: Triggered when the RPC client connects to a node.
 ///     - Disconnect: Triggered when the RPC client disconnects from a node.
 #[gen_stub_pyclass_enum]
-#[pyclass(name = "NotificationEvent", skip_from_py_object, eq)]
+#[pyclass(name = "NotificationEvent", eq)]
 #[derive(Clone, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum PyNotificationEvent {
@@ -225,7 +225,7 @@ impl Inner {
 /// and subscribing to real-time notifications. Supports both Borsh and JSON
 /// encodings.
 #[gen_stub_pyclass]
-#[pyclass(name = "RpcClient")]
+#[pyclass(name = "RpcClient", from_py_object)]
 #[derive(Clone)]
 pub struct PyRpcClient(Arc<Inner>);
 

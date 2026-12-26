@@ -16,7 +16,7 @@ use workflow_core::hex::ToHex;
 ///
 /// Inputs reference UTXOs (unspent transaction outputs) that are being spent.
 #[gen_stub_pyclass]
-#[pyclass(name = "TransactionInput")]
+#[pyclass(name = "TransactionInput", from_py_object)]
 #[derive(Clone)]
 pub struct PyTransactionInput(TransactionInput);
 

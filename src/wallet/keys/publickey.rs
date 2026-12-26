@@ -9,7 +9,7 @@ use pyo3_stub_gen::derive::{gen_stub_pyclass, gen_stub_pymethods};
 ///
 /// Can be created from a private key or parsed from a hex string.
 #[gen_stub_pyclass]
-#[pyclass(name = "PublicKey")]
+#[pyclass(name = "PublicKey", from_py_object)]
 #[derive(Clone)]
 pub struct PyPublicKey(pub PublicKey);
 

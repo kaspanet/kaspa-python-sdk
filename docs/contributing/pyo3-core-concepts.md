@@ -43,17 +43,17 @@ PyO3 provides:
 
 ### The `FromPyObject` Trait
 
-Understanding [PyO3's `FromPyObject` trait](https://pyo3.rs/v0.27.2/conversions/traits#extract-and-the-frompyobject-trait) is essential for working with this codebase.
+Understanding [PyO3's `FromPyObject` trait](https://pyo3.rs/v0.30.1/conversions/traits#extract-and-the-frompyobject-trait) is essential for working with this codebase.
 
-All types exposed to Python (primitives and custom) implement the `FromPyObject` trait. This trait provides the `extract()` method which is used to bridge Python heap data to Rust.
+Types taken by value from Python (primitives and custom) implement the `FromPyObject` trait. This trait provides the `extract()` method which is used to bridge Python heap data to Rust.
 
 Key points:
 
 - `FromPyObject` is implemented out of the box for primitive types
-- Automatically implemented for structs/enums decorated with `#[pyclass]` attribute
-- The standard implementation performs a **clone** under the hood, requiring `Clone` trait
+- Opt-in for structs/enums decorated with `#[pyclass]`: add `from_py_object`, e.g. `#[pyclass(from_py_object)]`
+- The `from_py_object` implementation performs a **clone** under the hood, requiring `Clone` trait
 - Results in cloning data from the Python heap into Rust-managed memory
-- Can be manually implemented to extend functionality and/or change default behavior
+- Can be manually implemented instead (omit `from_py_object`), e.g. to also accept `str` or `dict`
 
 ### Custom Type Function Parameters
 
@@ -70,7 +70,7 @@ fn process(value: MyType) -> PyResult<()>
 ```
 
 - An owned Rust value
-- Requires `Clone` trait on the `#[pyclass]` type
+- Requires a `FromPyObject` implementation: `#[pyclass(from_py_object)]` (needs `Clone`) or a manual one
 - Clones data from the Python heap into Rust-managed memory
 - Standard Rust ownership applies from there
 - The original object on the Python heap remains unchanged

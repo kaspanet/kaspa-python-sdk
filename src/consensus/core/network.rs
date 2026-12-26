@@ -76,7 +76,7 @@ impl From<&PyNetworkType> for NetworkType {
 /// Represents a specific Kaspa network, optionally with a numeric suffix
 /// for testnets (e.g., "testnet-10", "testnet-11").
 #[gen_stub_pyclass]
-#[pyclass(name = "NetworkId", skip_from_py_object, eq)]
+#[pyclass(name = "NetworkId", eq)]
 #[derive(Clone, PartialEq)]
 pub struct PyNetworkId(NetworkId);
 

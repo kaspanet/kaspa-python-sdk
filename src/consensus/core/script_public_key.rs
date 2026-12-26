@@ -10,7 +10,7 @@ use std::str::FromStr;
 /// Represents the locking conditions for an output. This script defines
 /// the conditions that must be met to spend the associated funds.
 #[gen_stub_pyclass]
-#[pyclass(name = "ScriptPublicKey", eq)]
+#[pyclass(name = "ScriptPublicKey", from_py_object, eq)]
 #[derive(Clone, PartialEq)]
 pub struct PyScriptPublicKey(ScriptPublicKey);
 

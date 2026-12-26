@@ -41,11 +41,13 @@ create_py_exception!(
 #[pymethods]
 impl PySilverScriptError {
     /// The `(start, end)` byte offsets of the offending source, end exclusive,
-    /// or None if the compiler recorded no span. The message ends with the same
-    /// offsets, as `(at bytes start..end)`.
+    /// or None if the error has no byte span. When set, the message ends with
+    /// the same offsets, as `(at bytes start..end)`.
     ///
     /// They index the UTF-8 encoded source, not the `str`: slice
     /// `source.encode()`, since the two differ after a non-ASCII character.
+    ///
+    /// Always None for a syntax error: the message shows its line and column.
     #[classattr]
     fn span() -> Option<(usize, usize)> {
         None
@@ -67,17 +69,13 @@ impl PySilverScriptError {
 
 pub(crate) fn map_err(err: CompilerError) -> PyErr {
     match err.span() {
-        Some(span) => {
-            let message = format!("{err} (at bytes {}..{})", span.start, span.end);
-            if span.start < span.end {
-                PySilverScriptError::new_err_with_span(message, (span.start, span.end))
-            } else {
-                // Nodes the compiler generates itself have the empty span 0..0,
-                // which is not a location in the source.
-                PySilverScriptError::new_err(message)
-            }
-        }
-        None => PySilverScriptError::new_err(err.to_string()),
+        // Nodes the compiler generates itself have the empty span 0..0, which is
+        // not a location in the source.
+        Some(span) if span.start < span.end => PySilverScriptError::new_err_with_span(
+            format!("{err} (at bytes {}..{})", span.start, span.end),
+            (span.start, span.end),
+        ),
+        _ => PySilverScriptError::new_err(err.to_string()),
     }
 }
 
@@ -885,7 +883,8 @@ pub fn py_compile(
 }
 
 /// The `kaspa.experimental.silverscript` extension module.
-#[pymodule]
+// PyO3 defaults to `gil_used = false`. Opt out until free-threaded Python is tested.
+#[pymodule(gil_used = true)]
 fn silverscript(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(py_compile, m)?)?;
     m.add_class::<PyCompiledContract>()?;

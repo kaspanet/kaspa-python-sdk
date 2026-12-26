@@ -28,7 +28,7 @@ use workflow_log::*;
 
 /// Event types for `UtxoProcessor` listeners.
 #[gen_stub_pyclass_enum]
-#[pyclass(name = "UtxoProcessorEvent", skip_from_py_object, eq)]
+#[pyclass(name = "UtxoProcessorEvent", eq)]
 #[derive(Clone, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum PyUtxoProcessorEvent {
@@ -125,7 +125,7 @@ impl From<PyUtxoProcessorEvent> for EventKind {
 
 /// UTXO processor coordinating address tracking and UTXO updates.
 #[gen_stub_pyclass]
-#[pyclass(name = "UtxoProcessor")]
+#[pyclass(name = "UtxoProcessor", from_py_object)]
 #[derive(Clone)]
 pub struct PyUtxoProcessor {
     processor: UtxoProcessor,
