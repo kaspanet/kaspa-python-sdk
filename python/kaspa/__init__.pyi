@@ -4504,14 +4504,6 @@ class NotificationEvent(enum.Enum):
     Connect = ...
     Disconnect = ...
 
-    def __repr__(self) -> builtins.str:
-        r"""
-        The detailed string representation.
-        
-        Returns:
-            str: The NotificationEvent as a repr string.
-        """
-
 @typing.final
 class Opcodes(enum.Enum):
     r"""
@@ -4847,14 +4839,6 @@ class UtxoProcessorEvent(enum.Enum):
     Discovery = ...
     Balance = ...
     Error = ...
-
-    def __repr__(self) -> builtins.str:
-        r"""
-        The detailed string representation.
-        
-        Returns:
-            str: The UtxoProcessorEvent as a repr string.
-        """
 
 @typing.final
 class WalletEventType(enum.Enum):

@@ -51,37 +51,6 @@ pub enum PyUtxoProcessorEvent {
     Error,
 }
 
-#[gen_stub_pymethods]
-#[pymethods]
-impl PyUtxoProcessorEvent {
-    /// The detailed string representation.
-    ///
-    /// Returns:
-    ///     str: The UtxoProcessorEvent as a repr string.
-    pub fn __repr__(&self) -> String {
-        let variant = match self {
-            PyUtxoProcessorEvent::All => "All",
-            PyUtxoProcessorEvent::Connect => "Connect",
-            PyUtxoProcessorEvent::Disconnect => "Disconnect",
-            PyUtxoProcessorEvent::UtxoIndexNotEnabled => "UtxoIndexNotEnabled",
-            PyUtxoProcessorEvent::SyncState => "SyncState",
-            PyUtxoProcessorEvent::ServerStatus => "ServerStatus",
-            PyUtxoProcessorEvent::UtxoProcStart => "UtxoProcStart",
-            PyUtxoProcessorEvent::UtxoProcStop => "UtxoProcStop",
-            PyUtxoProcessorEvent::UtxoProcError => "UtxoProcError",
-            PyUtxoProcessorEvent::DaaScoreChange => "DaaScoreChange",
-            PyUtxoProcessorEvent::Pending => "Pending",
-            PyUtxoProcessorEvent::Reorg => "Reorg",
-            PyUtxoProcessorEvent::Stasis => "Stasis",
-            PyUtxoProcessorEvent::Maturity => "Maturity",
-            PyUtxoProcessorEvent::Discovery => "Discovery",
-            PyUtxoProcessorEvent::Balance => "Balance",
-            PyUtxoProcessorEvent::Error => "Error",
-        };
-        format!("UtxoProcessorEvent.{}", variant)
-    }
-}
-
 impl<'py> FromPyObject<'_, 'py> for PyUtxoProcessorEvent {
     type Error = PyErr;
 

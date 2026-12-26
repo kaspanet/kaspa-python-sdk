@@ -6,6 +6,7 @@ search:
 ## [Unreleased]
 
 ### Added
+- Support for Python 3.15.
 - `SilverScriptError.span` holds the `(start, end)` byte offsets of the offending source, or `None` when the error has no byte span. Syntax errors are always `None`: their location is in the message.
 
 ### Changed

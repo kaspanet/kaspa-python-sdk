@@ -25,7 +25,7 @@ jobs:
             target: x86_64
           # - runner: windows-latest
           #   target: aarch64
-        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
 
     runs-on: ${{ matrix.platform.runner }}
     steps:
@@ -89,6 +89,8 @@ jobs:
   upload-to-release:
     name: Upload Wheels to GitHub Release
     needs: build-python-sdk
+    # Manual runs only build and smoke-test the wheels.
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     permissions:
       contents: write
