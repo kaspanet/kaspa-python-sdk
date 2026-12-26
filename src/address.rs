@@ -55,7 +55,7 @@ impl<'py> FromPyObject<'_, 'py> for PyAddressVersion {
 /// address string combined with a network type prefix. The `bech32` string encoding is
 /// comprised of a public key, the public key version and the resulting checksum.
 #[gen_stub_pyclass]
-#[pyclass(name = "Address", skip_from_py_object, eq)]
+#[pyclass(name = "Address", eq)]
 #[derive(Clone, Debug, PartialEq)]
 pub struct PyAddress(pub Address);
 

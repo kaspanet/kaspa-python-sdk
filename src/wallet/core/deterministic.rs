@@ -8,7 +8,7 @@ use pyo3_stub_gen::derive::{gen_stub_pyclass, gen_stub_pymethods};
 /// Wraps a hex-encoded account id. Can be constructed from a hex string
 /// or obtained from an AccountDescriptor.
 #[gen_stub_pyclass]
-#[pyclass(name = "AccountId", skip_from_py_object, eq)]
+#[pyclass(name = "AccountId", eq)]
 #[derive(Clone, PartialEq)]
 pub struct PyAccountId(AccountId);
 

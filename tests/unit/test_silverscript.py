@@ -1165,6 +1165,7 @@ class TestErrors:
             )
         assert exc.value.span is None
         assert "failed to serialize int literal" in str(exc.value)
+        assert "at bytes" not in str(exc.value)
 
     def test_span_is_set_on_debug_call_errors(self):
         with pytest.raises(silverscript.SilverScriptError) as exc:

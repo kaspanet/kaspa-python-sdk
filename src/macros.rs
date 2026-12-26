@@ -3,7 +3,7 @@ macro_rules! wrap_c_enum_for_py {
     ($(#[$meta:meta])* $name:ident, $py_name:literal, $source:ty, { $($variant:ident = $val:expr),* $(,)? }) => {
         $(#[$meta])*
         #[gen_stub_pyclass_enum]
-        #[pyclass(name = $py_name, eq, eq_int)]
+        #[pyclass(name = $py_name, from_py_object, eq, eq_int)]
         #[derive(Clone, PartialEq)]
         pub enum $name { $($variant = $val),* }
 
@@ -30,7 +30,7 @@ macro_rules! wrap_unit_enum_for_py {
     ($(#[$meta:meta])* $name:ident, $py_name:literal, $source:ty, { $($variant:ident),* $(,)? }) => {
         $(#[$meta])*
         #[gen_stub_pyclass_enum]
-        #[pyclass(name = $py_name, skip_from_py_object, eq, eq_int)]
+        #[pyclass(name = $py_name, eq, eq_int)]
         #[derive(Clone, PartialEq)]
         pub enum $name { $($variant),* }
 

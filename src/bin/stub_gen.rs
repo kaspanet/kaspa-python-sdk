@@ -16,14 +16,7 @@ fn main() -> Result<()> {
 
     post_process_stub_file("python/kaspa/__init__.pyi");
 
-    // Relocate exceptions stub into a package directory so kaspa.exceptions
-    // is a proper subpackage: python/kaspa/exceptions.pyi -> python/kaspa/exceptions/__init__.pyi
-    fs::create_dir_all("python/kaspa/exceptions").unwrap();
-    post_process_exceptions_stub_file(
-        "python/kaspa/exceptions.pyi",
-        "python/kaspa/exceptions/__init__.pyi",
-    );
-    fs::remove_file("python/kaspa/exceptions.pyi").unwrap();
+    post_process_exceptions_stub_file("python/kaspa/exceptions/__init__.pyi");
 
     Ok(())
 }
@@ -41,10 +34,10 @@ fn post_process_stub_file(path: &str) {
     fs::write(path, content).unwrap();
 }
 
-fn post_process_exceptions_stub_file(input_path: &str, output_path: &str) {
-    let content = fs::read_to_string(input_path).unwrap();
+fn post_process_exceptions_stub_file(path: &str) {
+    let content = fs::read_to_string(path).unwrap();
     let content = strip_py_prefix(content, "(builtins.Exception)");
-    fs::write(output_path, content).unwrap();
+    fs::write(path, content).unwrap();
 }
 
 /// Appends the contents of kaspa_rpc.pyi to the stub file.

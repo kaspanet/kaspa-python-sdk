@@ -16,7 +16,7 @@ use workflow_core::hex::ToHex;
 /// Allows hierarchical deterministic key derivation from a seed.
 /// All keys in an HD wallet can be derived from a single XPrv.
 #[gen_stub_pyclass]
-#[pyclass(name = "XPrv")]
+#[pyclass(name = "XPrv", from_py_object)]
 #[derive(Clone)]
 pub struct PyXPrv(ExtendedPrivateKey<SecretKey>);
 

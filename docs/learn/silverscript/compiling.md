@@ -24,7 +24,7 @@ no parameters.
 A compile failure — a syntax error, a type error, an incompatible
 `pragma` — raises
 [`SilverScriptError`](../../reference/SilverScript/Exceptions/SilverScriptError.md).
-Where the compiler records the location, the message ends with the byte span of
+Where the error has a byte span, the message ends with the span of
 the offending source, and `span` holds the same `(start, end)` offsets:
 
 ```python
@@ -46,7 +46,7 @@ than `source`.
 
 Not every error carries one, and `span` is then `None`. A type error names the
 offending declaration instead, and a syntax error arrives as the parser's own
-caret diagram:
+caret diagram, with the line and column in the message:
 
 ```python
 silverscript.compile("contract B() { entry m() { byte x = 256; } }")

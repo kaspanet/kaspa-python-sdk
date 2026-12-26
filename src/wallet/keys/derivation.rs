@@ -7,7 +7,7 @@ use std::str::FromStr;
 ///
 /// Represents a path like "m/44'/111111'/0'/0/0" for deriving keys.
 #[gen_stub_pyclass]
-#[pyclass(name = "DerivationPath", eq)]
+#[pyclass(name = "DerivationPath", from_py_object, eq)]
 #[derive(Clone, PartialEq)]
 pub struct PyDerivationPath(kaspa_bip32::DerivationPath);
 

@@ -28,7 +28,7 @@ use workflow_core::hex::ToHex;
 /// Represents a complete transaction with inputs, outputs, and metadata.
 /// Transactions are the fundamental unit of value transfer on the Kaspa network.
 #[gen_stub_pyclass]
-#[pyclass(name = "Transaction")]
+#[pyclass(name = "Transaction", from_py_object)]
 #[derive(Clone)]
 pub struct PyTransaction(Transaction);
 

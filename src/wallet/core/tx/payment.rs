@@ -14,7 +14,7 @@ use crate::{address::PyAddress, consensus::client::covenant::PyCovenantBinding};
 /// Represents a single output in a transaction, specifying where funds
 /// should be sent and how much.
 #[gen_stub_pyclass]
-#[pyclass(name = "PaymentOutput", skip_from_py_object)]
+#[pyclass(name = "PaymentOutput")]
 #[derive(Clone)]
 pub struct PyPaymentOutput(PaymentOutput);
 

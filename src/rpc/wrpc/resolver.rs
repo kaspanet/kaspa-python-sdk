@@ -10,7 +10,7 @@ use std::sync::Arc;
 /// a list of known resolver URLs. Useful for automatic node discovery
 /// and load balancing.
 #[gen_stub_pyclass]
-#[pyclass(name = "Resolver")]
+#[pyclass(name = "Resolver", from_py_object)]
 #[derive(Debug, Clone)]
 pub struct PyResolver(Resolver);
 

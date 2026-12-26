@@ -55,7 +55,7 @@ impl<'py> FromPyObject<'_, 'py> for PyPrvKeyDataVariantKind {
 /// Wraps a hex-encoded private key data id. Can be constructed from a hex
 /// string or obtained from a PrvKeyDataInfo.
 #[gen_stub_pyclass]
-#[pyclass(name = "PrvKeyDataId", skip_from_py_object, eq)]
+#[pyclass(name = "PrvKeyDataId", eq)]
 #[derive(Clone, PartialEq)]
 pub struct PyPrvKeyDataId(PrvKeyDataId);
 
