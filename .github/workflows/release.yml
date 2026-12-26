@@ -89,6 +89,8 @@ jobs:
   upload-to-release:
     name: Upload Wheels to GitHub Release
     needs: build-python-sdk
+    # Manual runs only build and smoke-test the wheels.
+    if: github.event_name == 'release'
     runs-on: ubuntu-latest
     permissions:
       contents: write
