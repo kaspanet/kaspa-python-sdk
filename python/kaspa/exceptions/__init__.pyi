@@ -4,6 +4,12 @@
 import builtins
 import typing
 __all__ = [
+    "ConsensusStorageClosedError",
+    "ConsensusStorageKeyNotFoundError",
+    "ConsensusStorageNotInitializedError",
+    "ConsensusStorageOpenError",
+    "ConsensusStorageStoreError",
+    "ConsensusStorageVersionMismatchError",
     "WalletAbortedError",
     "WalletAccountAddressDerivationCapsError",
     "WalletAccountAlreadyExistsError",
@@ -124,6 +130,30 @@ __all__ = [
     "WalletWorkflowWasmError",
     "WalletXPrvSupportError",
 ]
+
+@typing.final
+class ConsensusStorageClosedError(builtins.Exception):
+    ...
+
+@typing.final
+class ConsensusStorageKeyNotFoundError(builtins.Exception):
+    ...
+
+@typing.final
+class ConsensusStorageNotInitializedError(builtins.Exception):
+    ...
+
+@typing.final
+class ConsensusStorageOpenError(builtins.Exception):
+    ...
+
+@typing.final
+class ConsensusStorageStoreError(builtins.Exception):
+    ...
+
+@typing.final
+class ConsensusStorageVersionMismatchError(builtins.Exception):
+    ...
 
 @typing.final
 class WalletAbortedError(builtins.Exception):

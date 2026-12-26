@@ -20,6 +20,10 @@ crate-type = ["cdylib", "rlib"]
 name = "stub-gen"
 path = "src/bin/stub_gen.rs"
 
+[[bin]]
+name = "gen-test-datadir"
+path = "src/bin/gen_test_datadir.rs"
+
 [dependencies]
 ahash = "0.8.12"
 bincode = "1.3.3"
@@ -27,8 +31,10 @@ faster-hex = "0.9.0"
 futures = "0.3.31"
 kaspa-addresses = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
 kaspa-bip32 = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-consensus = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
 kaspa-consensus-client = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
 kaspa-consensus-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-database = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
 kaspa-hashes = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
 kaspa-notify = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
 kaspa-python-sdk-core = { path = "crates/core" }

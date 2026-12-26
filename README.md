@@ -17,6 +17,7 @@ A native extension module, `kaspa`, is built from these bindings using [PyO3](ht
 This SDK provides features across the following categories:
 
 - RPC Client — RPC API for the Kaspa node using WebSockets.
+- Node Database — Read-only access to the consensus database (RocksDB) of a local Rusty Kaspa node.
 - Wallet SDK — Bindings for wallet-related primitives such as key management, derivation, and transactions.
 - Managed Wallet — A fully managed interface for the Rusty Kaspa Wallet API bundled into one Python class.
 - SilverScript — Experimental SilverScript contract compilation, locking scripts, and unlocking scripts.

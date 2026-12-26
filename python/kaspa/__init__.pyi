@@ -3,6 +3,8 @@
 
 import builtins
 import enum
+import os
+import pathlib
 import typing
 from . import exceptions
 __all__ = [
@@ -16,7 +18,25 @@ __all__ = [
     "BalanceStrings",
     "Binary",
     "CommitRevealAddressKind",
+    "ConsensusStorage",
     "CovenantBinding",
+    "DbAcceptanceDataStore",
+    "DbBlockTransactionsStore",
+    "DbDaaStore",
+    "DbDepthStore",
+    "DbGhostdagStore",
+    "DbHeadersSelectedTipStore",
+    "DbHeadersStore",
+    "DbPastPruningPointsStore",
+    "DbPruningSamplesStore",
+    "DbPruningStore",
+    "DbRelationsStore",
+    "DbSelectedChainStore",
+    "DbStatusesStore",
+    "DbTipsStore",
+    "DbUtxoDiffsStore",
+    "DbUtxoSetStore",
+    "DbVirtualStateStore",
     "DerivationPath",
     "Encoding",
     "FeeSource",
@@ -39,6 +59,7 @@ __all__ = [
     "PendingTransaction",
     "PrivateKey",
     "PrivateKeyGenerator",
+    "PruningMetaStores",
     "PrvKeyDataId",
     "PrvKeyDataInfo",
     "PrvKeyDataVariantKind",
@@ -60,6 +81,7 @@ __all__ = [
     "UtxoEntryReference",
     "UtxoProcessor",
     "UtxoProcessorEvent",
+    "VirtualStores",
     "Wallet",
     "WalletDescriptor",
     "WalletEventType",
@@ -459,6 +481,202 @@ class Binary:
         """
 
 @typing.final
+class ConsensusStorage:
+    r"""
+    Read-only access to the consensus database of a kaspad (rusty-kaspa) node.
+    
+    Mirrors rusty-kaspa's `ConsensusStorage`: each attribute is one of the
+    node's consensus stores, exposing its read methods.
+    
+    The database is opened in RocksDB read-only mode, so it can be read
+    while the node is running. A read-only connection is a snapshot taken
+    when it is opened: data written by the node afterwards is not visible
+    until `reopen` is called. While the node is running, compaction and
+    pruning may delete files a long-lived connection still refers to, which
+    surfaces as `ConsensusStorageStoreError`. Prefer short-lived connections
+    against a running node.
+    
+    The database must have been written by a node whose database version
+    matches the rusty-kaspa revision this SDK release is built against.
+    
+    Can be used as a context manager, which closes the storage on exit.
+    """
+    @property
+    def is_closed(self) -> builtins.bool:
+        r"""
+        Whether the database has been closed.
+        """
+    @property
+    def consensus_db_dir(self) -> pathlib.Path:
+        r"""
+        The consensus database directory that is open (or was last open).
+        """
+    @property
+    def network_id(self) -> NetworkId:
+        r"""
+        The network of the database.
+        """
+    @property
+    def statuses_store(self) -> DbStatusesStore:
+        r"""
+        Block statuses.
+        """
+    @property
+    def relations_store(self) -> DbRelationsStore:
+        r"""
+        Level 0 block relations (parents and children).
+        """
+    @property
+    def pruning_point_store(self) -> DbPruningStore:
+        r"""
+        The pruning point and retention roots.
+        """
+    @property
+    def headers_selected_tip_store(self) -> DbHeadersSelectedTipStore:
+        r"""
+        The selected tip among headers.
+        """
+    @property
+    def body_tips_store(self) -> DbTipsStore:
+        r"""
+        The tips of the block DAG among blocks with a body.
+        """
+    @property
+    def pruning_meta_stores(self) -> PruningMetaStores:
+        r"""
+        The pruning point UTXO set and its metadata.
+        """
+    @property
+    def virtual_stores(self) -> VirtualStores:
+        r"""
+        The virtual state and virtual UTXO set.
+        """
+    @property
+    def selected_chain_store(self) -> DbSelectedChainStore:
+        r"""
+        The selected (virtual) chain, indexed by position.
+        """
+    @property
+    def ghostdag_store(self) -> DbGhostdagStore:
+        r"""
+        Level 0 GHOSTDAG data.
+        """
+    @property
+    def headers_store(self) -> DbHeadersStore:
+        r"""
+        Block headers.
+        """
+    @property
+    def block_transactions_store(self) -> DbBlockTransactionsStore:
+        r"""
+        Block transactions (block bodies).
+        """
+    @property
+    def past_pruning_points_store(self) -> DbPastPruningPointsStore:
+        r"""
+        Past pruning points, by index.
+        """
+    @property
+    def daa_excluded_store(self) -> DbDaaStore:
+        r"""
+        Mergeset blocks excluded from the DAA window, per block.
+        """
+    @property
+    def depth_store(self) -> DbDepthStore:
+        r"""
+        Merge depth roots and finality points, per block.
+        """
+    @property
+    def pruning_samples_store(self) -> DbPruningSamplesStore:
+        r"""
+        Pruning samples, per block.
+        """
+    @property
+    def utxo_diffs_store(self) -> DbUtxoDiffsStore:
+        r"""
+        UTXO diffs of chain blocks.
+        """
+    @property
+    def acceptance_data_store(self) -> DbAcceptanceDataStore:
+        r"""
+        Acceptance data of chain blocks.
+        """
+    def __new__(cls, datadir: builtins.str | os.PathLike | pathlib.Path, network_id: NetworkId | str, ram_scale: typing.Optional[builtins.float] = None, files_limit: typing.Optional[builtins.int] = None) -> ConsensusStorage:
+        r"""
+        Open the active consensus database of a kaspad data directory.
+        
+        Args:
+            datadir: The node's data directory, holding the `meta` and
+                `consensus` directories (by default
+                `~/.rusty-kaspa/kaspa-<network>/datadir`).
+            network_id: The network the node runs on.
+            ram_scale: Scale applied to the store cache budgets, which add up
+                to roughly 1GB at 1.0 (default: 0.1).
+            files_limit: Maximum number of files the database keeps open
+                (default: 128).
+        
+        Returns:
+            ConsensusStorage: A new ConsensusStorage instance.
+        
+        Raises:
+            ConsensusStorageOpenError: If the database cannot be opened.
+            ConsensusStorageVersionMismatchError: If the database version is
+                not the one supported by this SDK release.
+            ConsensusStorageNotInitializedError: If the data directory holds
+                no initialized consensus.
+        """
+    @staticmethod
+    def from_consensus_db_dir(consensus_db_dir: builtins.str | os.PathLike | pathlib.Path, network_id: NetworkId | str, ram_scale: typing.Optional[builtins.float] = None, files_limit: typing.Optional[builtins.int] = None) -> ConsensusStorage:
+        r"""
+        Open a consensus database directory directly.
+        
+        Skips the lookup of the active consensus (and the database version
+        check) done through the meta database. Useful for a copy or
+        checkpoint of a consensus database.
+        
+        Args:
+            consensus_db_dir: The consensus database directory (e.g.
+                `<datadir>/consensus/consensus-001`).
+            network_id: The network the node runs on.
+            ram_scale: Scale applied to the store cache budgets, which add up
+                to roughly 1GB at 1.0 (default: 0.1).
+            files_limit: Maximum number of files the database keeps open
+                (default: 128).
+        
+        Returns:
+            ConsensusStorage: A new ConsensusStorage instance.
+        
+        Raises:
+            ConsensusStorageOpenError: If the database cannot be opened.
+            ConsensusStorageNotInitializedError: If the directory is not an
+                initialized consensus database.
+        """
+    def reopen(self) -> None:
+        r"""
+        Reopen the database to see data written since it was opened.
+        
+        Stores previously obtained from this instance read from the reopened
+        database. When opened from a data directory, the active consensus is
+        resolved again.
+        
+        Raises:
+            ConsensusStorageOpenError: If the database cannot be opened.
+            ConsensusStorageVersionMismatchError: If the database version is
+                not the one supported by this SDK release.
+            ConsensusStorageNotInitializedError: If no initialized consensus
+                is found.
+        """
+    def close(self) -> None:
+        r"""
+        Close the database.
+        
+        Reads on this instance, and on stores obtained from it, raise
+        `ConsensusStorageClosedError` afterwards. Closing twice is a no-op.
+        """
+    def __enter__(self) -> ConsensusStorage: ...
+    def __exit__(self, _exc_type: typing.Optional[typing.Any] = None, _exc_value: typing.Optional[typing.Any] = None, _traceback: typing.Optional[typing.Any] = None) -> None: ...
+
+@typing.final
 class CovenantBinding:
     r"""
     Binds a transaction output to the covenant and input authorizing its creation.
@@ -506,6 +724,696 @@ class CovenantBinding:
         
         Returns:
             str: The CovenantBinding as a repr string.
+        """
+
+@typing.final
+class DbAcceptanceDataStore:
+    r"""
+    Read-only access to the acceptance data store.
+    
+    Acceptance data exists for chain blocks: it lists, per merged block, the
+    transactions the chain block accepted.
+    """
+    def get(self, hash: Hash | str) -> builtins.list[dict]:
+        r"""
+        Get the acceptance data of a chain block.
+        
+        Args:
+            hash: The chain block hash.
+        
+        Returns:
+            list[dict]: One entry per merged block, in merge order, with keys
+                `blockHash` and `acceptedTransactions` (a list of dicts
+                with keys `transactionId` and `indexWithinBlock`).
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbBlockTransactionsStore:
+    r"""
+    Read-only access to the block transactions (block bodies) store.
+    
+    Bodies are kept for blocks above the pruning point (or the retention
+    root, on nodes retaining more history).
+    """
+    def has(self, hash: Hash | str) -> builtins.bool:
+        r"""
+        Check if the transactions of a block exist.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            bool: True if the store holds the block's transactions.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get(self, hash: Hash | str) -> builtins.list[dict]:
+        r"""
+        Get the transactions of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            list[dict]: The block's transactions in block order, in the same
+                format as RPC transactions (without `verboseData`), each
+                with an additional `id` key holding the transaction ID.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbDaaStore:
+    r"""
+    Read-only access to the DAA excluded blocks store.
+    """
+    def get_mergeset_non_daa(self, hash: Hash | str) -> builtins.list[builtins.str]:
+        r"""
+        Get the mergeset blocks of a block that are excluded from its DAA
+        window.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            list[str]: The excluded block hashes, in no particular order.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbDepthStore:
+    r"""
+    Read-only access to the block depth store.
+    """
+    def merge_depth_root(self, hash: Hash | str) -> builtins.str:
+        r"""
+        Get the merge depth root of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            str: The merge depth root block hash.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def finality_point(self, hash: Hash | str) -> builtins.str:
+        r"""
+        Get the finality point of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            str: The finality point block hash.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbGhostdagStore:
+    r"""
+    Read-only access to the (level 0) GHOSTDAG data store.
+    """
+    def has(self, hash: Hash | str) -> builtins.bool:
+        r"""
+        Check if GHOSTDAG data exists for a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            bool: True if the store holds the block's GHOSTDAG data.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_data(self, hash: Hash | str) -> dict:
+        r"""
+        Get the full GHOSTDAG data of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            dict: A dict with keys `blueScore`, `blueWork`,
+                `selectedParent`, `mergesetBlues`, `mergesetReds` and
+                `bluesAnticoneSizes` (block hash to anticone size).
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_blue_score(self, hash: Hash | str) -> builtins.int:
+        r"""
+        Get the blue score of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            int: The blue score.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_blue_work(self, hash: Hash | str) -> str:
+        r"""
+        Get the blue work of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            str: The blue work as a hex string, as in RPC headers.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_selected_parent(self, hash: Hash | str) -> builtins.str:
+        r"""
+        Get the selected parent of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            str: The selected parent block hash.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_mergeset_blues(self, hash: Hash | str) -> builtins.list[builtins.str]:
+        r"""
+        Get the blue blocks in the mergeset of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            list[str]: The mergeset blues, the selected parent first.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_mergeset_reds(self, hash: Hash | str) -> builtins.list[builtins.str]:
+        r"""
+        Get the red blocks in the mergeset of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            list[str]: The mergeset reds.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_blues_anticone_sizes(self, hash: Hash | str) -> builtins.dict[builtins.str, builtins.int]:
+        r"""
+        Get the anticone sizes of the blues of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            dict[str, int]: Blue block hash to the size of its blue anticone.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbHeadersSelectedTipStore:
+    r"""
+    Read-only access to the headers selected tip store.
+    """
+    def get(self) -> dict:
+        r"""
+        Get the selected tip among headers.
+        
+        Returns:
+            dict: A dict with keys `hash` and `blueWork`.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbHeadersStore:
+    r"""
+    Read-only access to the block headers store.
+    
+    Headers are kept for all blocks above the pruning point, for the
+    pruning proof, and for past pruning points.
+    """
+    def has(self, hash: Hash | str) -> builtins.bool:
+        r"""
+        Check if a header exists for a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            bool: True if the store holds the block's header.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_header(self, hash: Hash | str) -> dict:
+        r"""
+        Get a block header.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            dict: The header, in the same format as RPC headers.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_compact_header_data(self, hash: Hash | str) -> dict:
+        r"""
+        Get the compact header data of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            dict: The `daaScore`, `timestamp`, `bits` and `blueScore` of
+                the header.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_daa_score(self, hash: Hash | str) -> builtins.int:
+        r"""
+        Get the DAA score of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            int: The DAA score.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_blue_score(self, hash: Hash | str) -> builtins.int:
+        r"""
+        Get the blue score of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            int: The blue score.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_timestamp(self, hash: Hash | str) -> builtins.int:
+        r"""
+        Get the timestamp of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            int: The timestamp in milliseconds.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_bits(self, hash: Hash | str) -> builtins.int:
+        r"""
+        Get the difficulty bits of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            int: The compact difficulty target.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbPastPruningPointsStore:
+    r"""
+    Read-only access to the past pruning points store.
+    """
+    def get(self, index: builtins.int) -> builtins.str:
+        r"""
+        Get a past pruning point.
+        
+        Args:
+            index: The pruning point index.
+        
+        Returns:
+            str: The block hash of the pruning point at the index.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such index.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbPruningSamplesStore:
+    r"""
+    Read-only access to the pruning samples store.
+    """
+    def pruning_sample_from_pov(self, hash: Hash | str) -> builtins.str:
+        r"""
+        Get the pruning sample from the point of view of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            str: The pruning sample block hash.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbPruningStore:
+    r"""
+    Read-only access to the pruning point store.
+    """
+    def pruning_point(self) -> builtins.str:
+        r"""
+        Get the current pruning point.
+        
+        Returns:
+            str: The pruning point block hash.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def pruning_point_index(self) -> builtins.int:
+        r"""
+        Get the index of the current pruning point.
+        
+        Returns:
+            int: The index of the pruning point among past pruning points.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def pruning_point_and_index(self) -> tuple[builtins.str, builtins.int]:
+        r"""
+        Get the current pruning point and its index.
+        
+        Returns:
+            tuple[str, int]: The pruning point block hash and its index.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def retention_period_root(self) -> builtins.str:
+        r"""
+        Get the retention period root.
+        
+        This is the point after which data is fully held: history is
+        consecutive from this block up to virtual.
+        
+        Returns:
+            str: The retention period root block hash.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def retention_checkpoint(self) -> builtins.str:
+        r"""
+        Get the retention checkpoint.
+        
+        Equals the retention period root unless a pruning cycle is in
+        progress (or was interrupted).
+        
+        Returns:
+            str: The retention checkpoint block hash.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbRelationsStore:
+    r"""
+    Read-only access to the (level 0) block relations store.
+    """
+    def has(self, hash: Hash | str) -> builtins.bool:
+        r"""
+        Check if relations exist for a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            bool: True if the store holds the block's relations.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_parents(self, hash: Hash | str) -> builtins.list[builtins.str]:
+        r"""
+        Get the parents of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            list[str]: The parent block hashes.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_children(self, hash: Hash | str) -> builtins.list[builtins.str]:
+        r"""
+        Get the children of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            list[str]: The child block hashes, in no particular order.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbSelectedChainStore:
+    r"""
+    Read-only access to the selected chain store.
+    
+    Indexes the selected (virtual) chain by position, from the pruning
+    point up to the sink.
+    """
+    def get_by_hash(self, hash: Hash | str) -> builtins.int:
+        r"""
+        Get the chain index of a chain block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            int: The index of the block in the selected chain.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the block is not a chain
+                block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_by_index(self, index: builtins.int) -> builtins.str:
+        r"""
+        Get the chain block at an index.
+        
+        Args:
+            index: The index in the selected chain.
+        
+        Returns:
+            str: The chain block hash.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the chain has no such index.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get_tip(self) -> tuple[builtins.int, builtins.str]:
+        r"""
+        Get the tip of the selected chain.
+        
+        Returns:
+            tuple[int, str]: The index and hash of the highest chain block.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbStatusesStore:
+    r"""
+    Read-only access to the block statuses store.
+    """
+    def has(self, hash: Hash | str) -> builtins.bool:
+        r"""
+        Check if a status exists for a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            bool: True if the store holds the block's status.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def get(self, hash: Hash | str) -> builtins.str:
+        r"""
+        Get the status of a block.
+        
+        Args:
+            hash: The block hash.
+        
+        Returns:
+            str: One of `StatusInvalid`, `StatusUTXOValid`,
+                `StatusUTXOPendingVerification`,
+                `StatusDisqualifiedFromChain` or `StatusHeaderOnly`.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbTipsStore:
+    r"""
+    Read-only access to a DAG tips store.
+    """
+    def get(self) -> builtins.list[builtins.str]:
+        r"""
+        Get the DAG tips.
+        
+        Returns:
+            list[str]: The tip block hashes, in no particular order.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbUtxoDiffsStore:
+    r"""
+    Read-only access to the UTXO diffs store.
+    
+    Holds, for chain blocks, the UTXO diff between the block's UTXO state
+    and that of its selected parent.
+    """
+    def get(self, hash: Hash | str) -> dict:
+        r"""
+        Get the UTXO diff of a chain block.
+        
+        Args:
+            hash: The chain block hash.
+        
+        Returns:
+            dict: A dict with keys `add` and `remove`, each a list of
+                dicts with keys `outpoint` and `utxoEntry`.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the store has no such block.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbUtxoSetStore:
+    r"""
+    Read-only access to a UTXO set store.
+    """
+    def get(self, outpoint: TransactionOutpoint) -> dict:
+        r"""
+        Get the UTXO entry of an outpoint.
+        
+        Args:
+            outpoint: The transaction outpoint.
+        
+        Returns:
+            dict: The UTXO entry, in the same format as RPC UTXO entries.
+        
+        Raises:
+            ConsensusStorageKeyNotFoundError: If the outpoint is not in the
+                UTXO set.
+            ConsensusStorageStoreError: If the database read fails.
+        """
+    def seek_iterator(self, from_outpoint: typing.Optional[TransactionOutpoint] = None, limit: builtins.int = 1000, skip_first: builtins.bool = False) -> builtins.list[dict]:
+        r"""
+        Read a page of the UTXO set, in store key order.
+        
+        To page through the whole set, pass the last outpoint of each page
+        as `from_outpoint` of the next call, with `skip_first=True`.
+        
+        Args:
+            from_outpoint: The outpoint to start from, or None to start from
+                the beginning.
+            limit: The maximum number of entries to return.
+            skip_first: Skip the first entry found (default: False).
+        
+        Returns:
+            list[dict]: Dicts with keys `outpoint` and `utxoEntry`. Empty
+                once the end of the set is reached.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
+        """
+
+@typing.final
+class DbVirtualStateStore:
+    r"""
+    Read-only access to the virtual state store.
+    """
+    def get(self) -> dict:
+        r"""
+        Get the virtual state.
+        
+        Returns:
+            dict: A dict with keys `parents`, `ghostdagData`,
+                `daaScore`, `bits`, `pastMedianTime`, `utxoDiff`,
+                `seqCommit`, `mergesetRewards` and `mergesetNonDaa`.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
         """
 
 @typing.final
@@ -1492,6 +2400,30 @@ class PrivateKeyGenerator:
         
         Raises:
             Exception: If derivation fails.
+        """
+
+@typing.final
+class PruningMetaStores:
+    r"""
+    The pruning point UTXO set and the metadata tracking its state.
+    """
+    @property
+    def utxo_set(self) -> DbUtxoSetStore:
+        r"""
+        The pruning point UTXO set, i.e. the UTXO set as of
+        `utxoset_position`.
+        """
+    def utxoset_position(self) -> builtins.str:
+        r"""
+        Get the block the pruning point UTXO set is positioned at.
+        
+        Equals the pruning point unless the UTXO set is being advanced.
+        
+        Returns:
+            str: The block hash.
+        
+        Raises:
+            ConsensusStorageStoreError: If the database read fails.
         """
 
 @typing.final
@@ -3436,6 +4368,22 @@ class UtxoProcessor:
         
         Returns:
             str: The UtxoProcessor as a repr string.
+        """
+
+@typing.final
+class VirtualStores:
+    r"""
+    The stores describing the virtual block: its state and UTXO set.
+    """
+    @property
+    def state(self) -> DbVirtualStateStore:
+        r"""
+        The virtual state.
+        """
+    @property
+    def utxo_set(self) -> DbUtxoSetStore:
+        r"""
+        The virtual UTXO set, i.e. the current UTXO set of the node.
         """
 
 @typing.final

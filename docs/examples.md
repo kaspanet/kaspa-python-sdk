@@ -15,6 +15,9 @@ script is self-contained and demonstrates one feature end-to-end.
 - **[`rpc/`](https://github.com/kaspanet/kaspa-python-sdk/tree/main/examples/rpc)**
   — connecting via the resolver, calling RPC methods, subscribing to
   notifications.
+- **[`consensus_storage/`](https://github.com/kaspanet/kaspa-python-sdk/tree/main/examples/consensus_storage)**
+  — reading chain blocks and accepted transactions directly from a
+  node's consensus database.
 - **[`wallet/`](https://github.com/kaspanet/kaspa-python-sdk/tree/main/examples/wallet)**
   — managed `Wallet` lifecycle: creating, opening, accounts, sending,
   export/import.

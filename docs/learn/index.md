@@ -9,6 +9,7 @@ The Learn section on this site is grouped into the following main categories:
 
 - **Fundamentals** — [Networks](networks.md), [Addresses](addresses.md).
 - **[RPC](rpc/overview.md)** — connect, call, subscribe.
+- **[Node Database](node-database/overview.md)** — read a node's consensus database directly.
 - **[Wallet](wallet/overview.md)** — managed high-level API.
 - **[Wallet SDK](wallet-sdk/overview.md)** — primitives the `Wallet` is built on.
 - **[Transactions](transactions/overview.md)** — on-chain primitives.

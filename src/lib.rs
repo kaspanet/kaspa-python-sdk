@@ -80,6 +80,27 @@ fn kaspa(py: Python, m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<consensus::core::script_public_key::PyScriptPublicKey>()?;
     m.add_class::<consensus::core::tx::TransactionId>()?;
 
+    m.add_class::<consensus::storage::PyConsensusStorage>()?;
+    m.add_class::<consensus::storage::stores::PyDbAcceptanceDataStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbBlockTransactionsStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbDaaStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbDepthStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbGhostdagStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbHeadersStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbHeadersSelectedTipStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbPastPruningPointsStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbPruningStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbPruningSamplesStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbRelationsStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbSelectedChainStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbStatusesStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbTipsStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbUtxoDiffsStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbUtxoSetStore>()?;
+    m.add_class::<consensus::storage::stores::PyDbVirtualStateStore>()?;
+    m.add_class::<consensus::storage::stores::PyPruningMetaStores>()?;
+    m.add_class::<consensus::storage::stores::PyVirtualStores>()?;
+
     m.add_class::<wallet::core::account::descriptor::PyAccountDescriptor>()?;
     m.add_class::<wallet::core::deterministic::PyAccountId>()?;
     m.add_class::<wallet::bip32::language::PyLanguage>()?;
@@ -205,6 +226,7 @@ fn kaspa(py: Python, m: &Bound<'_, PyModule>) -> PyResult<()> {
 
     // Registrations to exceptions submodule
     wallet::core::error::register_exceptions(&exceptions)?;
+    consensus::storage::error::register_exceptions(&exceptions)?;
 
     // Register in sys.modules
     // Required for `from kaspa.exceptions import ...` to work

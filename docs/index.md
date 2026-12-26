@@ -4,6 +4,7 @@ This Python package, `kaspa`, provides an SDK for interacting with the
 Kaspa network from Python. This SDK provides features in the following main categories:
 
 - [RPC Client](learn/rpc/overview.md) — RPC API for the Kaspa node using WebSockets.
+- [Node Database](learn/node-database/overview.md) — Read-only access to the consensus database (RocksDB) of a local Rusty Kaspa node.
 - [Wallet SDK](learn/wallet-sdk/overview.md) — Bindings for wallet-related primitives such as key management, derivation, and transactions.
 - [Managed Wallet](learn/wallet/overview.md) — A high-level, single Python class interface to the Rusty Kaspa Wallet API. This provides full wallet functionality in the single Python class: `Wallet`.
 - [SilverScript](learn/silverscript/overview.md) — Experimental SilverScript contract compilation, locking scripts, and unlocking scripts.
