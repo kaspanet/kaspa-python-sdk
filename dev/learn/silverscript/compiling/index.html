@@ -14847,7 +14847,7 @@ no parameters.</p>
 <p>A compile failure — a syntax error, a type error, an incompatible
 <code>pragma</code> — raises
 <a href="../../../reference/SilverScript/Exceptions/SilverScriptError/"><code>SilverScriptError</code></a>.
-Where the compiler records the location, the message ends with the byte span of
+Where the error has a byte span, the message ends with the span of
 the offending source, and <code>span</code> holds the same <code>(start, end)</code> offsets:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">source</span> <span class="o">=</span> <span class="s2">"pragma silverscript ^9.9.9; contract B() </span><span class="si">{}</span><span class="s2">"</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">try</span><span class="p">:</span>
@@ -14865,7 +14865,7 @@ the offending source, and <code>span</code> holds the same <code>(start, end)</c
 than <code>source</code>.</p>
 <p>Not every error carries one, and <code>span</code> is then <code>None</code>. A type error names the
 offending declaration instead, and a syntax error arrives as the parser's own
-caret diagram:</p>
+caret diagram, with the line and column in the message:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">silverscript</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="s2">"contract B() { entry m() { byte x = 256; } }"</span><span class="p">)</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1"># SilverScriptError: unsupported feature: variable 'x' expects byte</span>
 </span></code></pre></div>

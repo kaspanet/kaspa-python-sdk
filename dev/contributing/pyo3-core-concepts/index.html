@@ -15097,15 +15097,15 @@
 <li><strong>High-level abstractions</strong>: Safe abstractions that bridge the Rust and Python memory models, helping avoid common pitfalls</li>
 </ul>
 <h3 id="the-frompyobject-trait">The <code>FromPyObject</code> Trait<a class="headerlink" href="#the-frompyobject-trait" title="Permanent link">&para;</a></h3>
-<p>Understanding <a href="https://pyo3.rs/v0.27.2/conversions/traits#extract-and-the-frompyobject-trait">PyO3's <code>FromPyObject</code> trait</a> is essential for working with this codebase.</p>
-<p>All types exposed to Python (primitives and custom) implement the <code>FromPyObject</code> trait. This trait provides the <code>extract()</code> method which is used to bridge Python heap data to Rust.</p>
+<p>Understanding <a href="https://pyo3.rs/v0.30.1/conversions/traits#extract-and-the-frompyobject-trait">PyO3's <code>FromPyObject</code> trait</a> is essential for working with this codebase.</p>
+<p>Types taken by value from Python (primitives and custom) implement the <code>FromPyObject</code> trait. This trait provides the <code>extract()</code> method which is used to bridge Python heap data to Rust.</p>
 <p>Key points:</p>
 <ul>
 <li><code>FromPyObject</code> is implemented out of the box for primitive types</li>
-<li>Automatically implemented for structs/enums decorated with <code>#[pyclass]</code> attribute</li>
-<li>The standard implementation performs a <strong>clone</strong> under the hood, requiring <code>Clone</code> trait</li>
+<li>Opt-in for structs/enums decorated with <code>#[pyclass]</code>: add <code>from_py_object</code>, e.g. <code>#[pyclass(from_py_object)]</code></li>
+<li>The <code>from_py_object</code> implementation performs a <strong>clone</strong> under the hood, requiring <code>Clone</code> trait</li>
 <li>Results in cloning data from the Python heap into Rust-managed memory</li>
-<li>Can be manually implemented to extend functionality and/or change default behavior</li>
+<li>Can be manually implemented instead (omit <code>from_py_object</code>), e.g. to also accept <code>str</code> or <code>dict</code></li>
 </ul>
 <h3 id="custom-type-function-parameters">Custom Type Function Parameters<a class="headerlink" href="#custom-type-function-parameters" title="Permanent link">&para;</a></h3>
 <p>Custom types are structs or enums decorated with the <code>#[pyclass]</code> attribute.</p>
@@ -15116,7 +15116,7 @@
 </span></code></pre></div>
 <ul>
 <li>An owned Rust value</li>
-<li>Requires <code>Clone</code> trait on the <code>#[pyclass]</code> type</li>
+<li>Requires a <code>FromPyObject</code> implementation: <code>#[pyclass(from_py_object)]</code> (needs <code>Clone</code>) or a manual one</li>
 <li>Clones data from the Python heap into Rust-managed memory</li>
 <li>Standard Rust ownership applies from there</li>
 <li>The original object on the Python heap remains unchanged</li>

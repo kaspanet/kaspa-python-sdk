@@ -14809,10 +14809,11 @@
     <div class="doc doc-contents ">
 
         <p>The <code>(start, end)</code> byte offsets of the offending source, end exclusive,
-or None if the compiler recorded no span. The message ends with the same
-offsets, as <code>(at bytes start..end)</code>.</p>
+or None if the error has no byte span. When set, the message ends with
+the same offsets, as <code>(at bytes start..end)</code>.</p>
 <p>They index the UTF-8 encoded source, not the <code>str</code>: slice
 <code>source.encode()</code>, since the two differ after a non-ASCII character.</p>
+<p>Always None for a syntax error: the message shows its line and column.</p>
 
     </div>
 
