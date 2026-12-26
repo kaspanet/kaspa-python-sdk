@@ -100,32 +100,6 @@ impl<'py> FromPyObject<'_, 'py> for PyNotificationEvent {
     }
 }
 
-#[gen_stub_pymethods]
-#[pymethods]
-impl PyNotificationEvent {
-    /// The detailed string representation.
-    ///
-    /// Returns:
-    ///     str: The NotificationEvent as a repr string.
-    pub fn __repr__(&self) -> String {
-        let variant = match self {
-            PyNotificationEvent::All => "All",
-            PyNotificationEvent::BlockAdded => "BlockAdded",
-            PyNotificationEvent::VirtualChainChanged => "VirtualChainChanged",
-            PyNotificationEvent::FinalityConflict => "FinalityConflict",
-            PyNotificationEvent::FinalityConflictResolved => "FinalityConflictResolved",
-            PyNotificationEvent::UtxosChanged => "UtxosChanged",
-            PyNotificationEvent::SinkBlueScoreChanged => "SinkBlueScoreChanged",
-            PyNotificationEvent::VirtualDaaScoreChanged => "VirtualDaaScoreChanged",
-            PyNotificationEvent::PruningPointUtxoSetOverride => "PruningPointUtxoSetOverride",
-            PyNotificationEvent::NewBlockTemplate => "NewBlockTemplate",
-            PyNotificationEvent::Connect => "Connect",
-            PyNotificationEvent::Disconnect => "Disconnect",
-        };
-        format!("NotificationEvent.{}", variant)
-    }
-}
-
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
 enum NotificationEvent {
     All,

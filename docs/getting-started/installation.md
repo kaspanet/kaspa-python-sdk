@@ -13,7 +13,7 @@ This Python package can be [installed from PyPi](#installation-via-pypi) or [bui
 
 ## Requirements
 
-- Python versions 3.10 thru 3.14 are supported
+- Python versions 3.10 thru 3.15 are supported
 - pip package manager
 
 
