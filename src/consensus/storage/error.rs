@@ -21,6 +21,9 @@ pub enum NativeError {
     #[error("{0}")]
     Open(String),
 
+    #[error("{0}")]
+    OpenFdBudget(String),
+
     #[error(
         "database version {found} does not match version {expected} supported by this SDK release"
     )]
@@ -65,7 +68,7 @@ impl<T> IntoPyResult<T> for std::result::Result<T, StoreError> {
 crate::py_error_map! {
 NativeError::KeyNotFound(_) => PyConsensusStorageKeyNotFoundError, "ConsensusStorageKeyNotFoundError";
 NativeError::Store(_) => PyConsensusStorageStoreError, "ConsensusStorageStoreError";
-NativeError::Open(_) => PyConsensusStorageOpenError, "ConsensusStorageOpenError";
+(NativeError::Open(_) | NativeError::OpenFdBudget(_)) => PyConsensusStorageOpenError, "ConsensusStorageOpenError";
 NativeError::VersionMismatch { .. } => PyConsensusStorageVersionMismatchError, "ConsensusStorageVersionMismatchError";
 NativeError::NotInitialized(_) => PyConsensusStorageNotInitializedError, "ConsensusStorageNotInitializedError";
 NativeError::Closed => PyConsensusStorageClosedError, "ConsensusStorageClosedError";

@@ -53,7 +53,8 @@ storage = ConsensusStorage.from_consensus_db_dir("/backups/consensus-003", "test
 Two optional arguments tune resource usage:
 
 - `ram_scale` scales the store caches. The node's full-size caches add up
-  to roughly 1GB; the default of `0.1` keeps a reader small.
+  to roughly 1GB; the default of `0.1` keeps a reader small. The minimum
+  is `0.001`.
 - `files_limit` is the maximum number of files the database keeps open
   (default `128`).
 
@@ -73,10 +74,21 @@ node's data directory, and the node may be running while it is read.
     [`reopen()`](../../reference/Classes/ConsensusStorage.md#kaspa.ConsensusStorage.reopen)
     is called.
 
-    While the node is running, compaction and pruning may also delete files
-    a long-lived connection still refers to. Reads then raise
-    `ConsensusStorageStoreError`. Against a running node, prefer short-lived
-    connections, or reopen and retry.
+    While the node is running, compaction and pruning also delete files a
+    connection still refers to. Reads that need such a file then raise
+    `ConsensusStorageStoreError` ("No such file or directory"), and keep
+    doing so until the connection is reopened. On a synced node this starts
+    within a minute or two of opening. Against a running node, keep
+    connections short-lived, or call `reopen()` every few seconds during a
+    long job and retry a read that fails.
+
+    `reopen()` takes a fraction of a second, may be called while other
+    threads are reading, and keeps the current connection if it fails.
+
+!!! info "Network"
+    The database must belong to the network passed as `network_id`.
+    Opening the database of another network raises
+    `ConsensusStorageOpenError`.
 
 !!! info "Database version"
     The store layouts are those of the rusty-kaspa revision this SDK release

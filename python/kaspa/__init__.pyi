@@ -611,7 +611,7 @@ class ConsensusStorage:
                 `~/.rusty-kaspa/kaspa-<network>/datadir`).
             network_id: The network the node runs on.
             ram_scale: Scale applied to the store cache budgets, which add up
-                to roughly 1GB at 1.0 (default: 0.1).
+                to roughly 1GB at 1.0 (default: 0.1, minimum: 0.001).
             files_limit: Maximum number of files the database keeps open
                 (default: 128).
         
@@ -639,7 +639,7 @@ class ConsensusStorage:
                 `<datadir>/consensus/consensus-001`).
             network_id: The network the node runs on.
             ram_scale: Scale applied to the store cache budgets, which add up
-                to roughly 1GB at 1.0 (default: 0.1).
+                to roughly 1GB at 1.0 (default: 0.1, minimum: 0.001).
             files_limit: Maximum number of files the database keeps open
                 (default: 128).
         
@@ -657,7 +657,8 @@ class ConsensusStorage:
         
         Stores previously obtained from this instance read from the reopened
         database. When opened from a data directory, the active consensus is
-        resolved again.
+        resolved again. Safe to call while other threads are reading. If
+        reopening fails, the current connection is kept.
         
         Raises:
             ConsensusStorageOpenError: If the database cannot be opened.

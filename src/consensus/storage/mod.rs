@@ -18,24 +18,26 @@ use kaspa_consensus::{
     },
     model::stores::{
         DB,
+        past_pruning_points::PastPruningPointsStoreReader,
         reachability::{DbReachabilityStore, ReachabilityStoreReader},
         relations::{DbRelationsStore, RelationsStoreReader},
     },
 };
 use kaspa_consensus_core::{
     blockhash::ORIGIN,
-    config::ConfigBuilder,
+    config::{ConfigBuilder, params::Params},
     network::{NetworkId, NetworkType},
 };
 use kaspa_database::{
     prelude::{CachePolicy, ConnBuilder, StoreResult},
     registry::DatabaseStorePrefixes,
 };
+use kaspa_utils::fd_budget;
 use pyo3::prelude::*;
 use pyo3_stub_gen::derive::{gen_stub_pyclass, gen_stub_pymethods};
 use std::{
     path::{Path, PathBuf},
-    sync::{Arc, RwLock},
+    sync::{Arc, Mutex, RwLock},
 };
 use stores::*;
 
@@ -55,6 +57,10 @@ const DEFAULT_FILES_LIMIT: i32 = 128;
 /// caches add up to roughly 1GB, which a read-only client rarely needs.
 const DEFAULT_RAM_SCALE: f64 = 0.1;
 
+/// Smallest scale accepted for the store cache budgets. Below it some of
+/// the node's caches get a capacity of zero, which they panic on.
+const MIN_RAM_SCALE: f64 = 0.001;
+
 /// Where the consensus database is located.
 #[derive(Clone)]
 enum Source {
@@ -72,7 +78,15 @@ fn open_readonly_db(path: PathBuf, files_limit: i32) -> Result<Arc<DB>, NativeEr
         .with_db_path(path)
         .with_files_limit(files_limit)
         .build_readonly()
-        .map_err(|err| NativeError::Open(format!("failed to open database at {display}: {err}")))
+        .map_err(|err| {
+            let message = format!("failed to open database at {display}: {err}");
+            // Told apart so `reopen` can release the current connection and retry
+            if err.is::<fd_budget::Error>() {
+                NativeError::OpenFdBudget(message)
+            } else {
+                NativeError::Open(message)
+            }
+        })
 }
 
 /// Resolves the active consensus database directory of a kaspad data directory.
@@ -135,9 +149,15 @@ fn open_storage(
             "network {network_id} is not supported"
         )));
     }
-    if !ram_scale.is_finite() || ram_scale <= 0.0 {
+    if !ram_scale.is_finite() || ram_scale < MIN_RAM_SCALE {
+        return Err(NativeError::Open(format!(
+            "`ram_scale` must be a number of at least {MIN_RAM_SCALE}"
+        )));
+    }
+    // A negative limit means no limit to RocksDB
+    if files_limit < 1 {
         return Err(NativeError::Open(
-            "`ram_scale` must be a positive number".to_string(),
+            "`files_limit` must be at least 1".to_string(),
         ));
     }
 
@@ -154,15 +174,33 @@ fn open_storage(
         )));
     }
 
-    let config = ConfigBuilder::new(network_id.into())
+    let params = Params::from(network_id);
+    let genesis_hash = params.genesis.hash;
+    let config = ConfigBuilder::new(params)
         .adjust_perf_params_to_consensus_params()
         .apply_args(|config| config.ram_scale = ram_scale)
         .build();
+    let storage = ConsensusStorage::new(db, Arc::new(config));
 
-    Ok((
-        consensus_db_dir,
-        ConsensusStorage::new(db, Arc::new(config)),
-    ))
+    // The store layouts are the same on every network, so the database of
+    // another network reads without errors. The first past pruning point
+    // is always the genesis block, which identifies the network
+    match storage.past_pruning_points_store.get(0) {
+        Ok(hash) if hash != genesis_hash => {
+            return Err(NativeError::Open(format!(
+                "database at {} does not belong to network {network_id}: \
+                 its genesis block is {hash}, expected {genesis_hash}",
+                consensus_db_dir.display()
+            )));
+        }
+        Ok(_) => {}
+        Err(err) => match NativeError::from(err) {
+            NativeError::KeyNotFound(_) => {}
+            err => return Err(err),
+        },
+    }
+
+    Ok((consensus_db_dir, storage))
 }
 
 /// Shared handle to an open consensus storage.
@@ -228,7 +266,7 @@ pub struct PyConsensusStorage {
     network_id: NetworkId,
     ram_scale: f64,
     files_limit: i32,
-    consensus_db_dir: PathBuf,
+    consensus_db_dir: Mutex<PathBuf>,
 }
 
 impl PyConsensusStorage {
@@ -253,7 +291,7 @@ impl PyConsensusStorage {
             network_id,
             ram_scale,
             files_limit,
-            consensus_db_dir,
+            consensus_db_dir: Mutex::new(consensus_db_dir),
         })
     }
 }
@@ -269,7 +307,7 @@ impl PyConsensusStorage {
     ///         `~/.rusty-kaspa/kaspa-<network>/datadir`).
     ///     network_id: The network the node runs on.
     ///     ram_scale: Scale applied to the store cache budgets, which add up
-    ///         to roughly 1GB at 1.0 (default: 0.1).
+    ///         to roughly 1GB at 1.0 (default: 0.1, minimum: 0.001).
     ///     files_limit: Maximum number of files the database keeps open
     ///         (default: 128).
     ///
@@ -311,7 +349,7 @@ impl PyConsensusStorage {
     ///         `<datadir>/consensus/consensus-001`).
     ///     network_id: The network the node runs on.
     ///     ram_scale: Scale applied to the store cache budgets, which add up
-    ///         to roughly 1GB at 1.0 (default: 0.1).
+    ///         to roughly 1GB at 1.0 (default: 0.1, minimum: 0.001).
     ///     files_limit: Maximum number of files the database keeps open
     ///         (default: 128).
     ///
@@ -344,7 +382,8 @@ impl PyConsensusStorage {
     ///
     /// Stores previously obtained from this instance read from the reopened
     /// database. When opened from a data directory, the active consensus is
-    /// resolved again.
+    /// resolved again. Safe to call while other threads are reading. If
+    /// reopening fails, the current connection is kept.
     ///
     /// Raises:
     ///     ConsensusStorageOpenError: If the database cannot be opened.
@@ -352,21 +391,31 @@ impl PyConsensusStorage {
     ///         not the one supported by this SDK release.
     ///     ConsensusStorageNotInitializedError: If no initialized consensus
     ///         is found.
-    pub fn reopen(&mut self, py: Python<'_>) -> PyResult<()> {
+    pub fn reopen(&self, py: Python<'_>) -> PyResult<()> {
         let (source, network_id) = (self.source.clone(), self.network_id);
         let (ram_scale, files_limit) = (self.ram_scale, self.files_limit);
         let handle = self.handle.clone();
 
-        self.consensus_db_dir = py
+        let consensus_db_dir = py
             .detach(move || {
-                // Release the current connection (and its file descriptor
-                // budget) before opening the new one
-                drop(handle.replace(None));
-                let (dir, storage) = open_storage(&source, network_id, ram_scale, files_limit)?;
-                handle.replace(Some(storage));
+                let open = || open_storage(&source, network_id, ram_scale, files_limit);
+
+                // Open the new connection before releasing the current one,
+                // so that readers in other threads never see a closed
+                // storage. Release it first only when the file descriptor
+                // budget has no room for both
+                let (dir, storage) = match open() {
+                    Err(NativeError::OpenFdBudget(_)) if handle.get().is_some() => {
+                        drop(handle.replace(None));
+                        open()
+                    }
+                    result => result,
+                }?;
+                drop(handle.replace(Some(storage)));
                 Ok::<_, NativeError>(dir)
             })
             .into_py_result()?;
+        *self.consensus_db_dir.lock().unwrap() = consensus_db_dir;
         Ok(())
     }
 
@@ -388,7 +437,7 @@ impl PyConsensusStorage {
     /// The consensus database directory that is open (or was last open).
     #[getter]
     pub fn get_consensus_db_dir(&self) -> PathBuf {
-        self.consensus_db_dir.clone()
+        self.consensus_db_dir.lock().unwrap().clone()
     }
 
     /// The network of the database.
