@@ -501,7 +501,15 @@ class SilverScriptError(builtins.Exception):
     r"""
     Raised when SilverScript compilation or signature-script construction fails.
     """
-    ...
+    span: typing.Optional[tuple[builtins.int, builtins.int]]
+    r"""
+    The `(start, end)` byte offsets of the offending source, end exclusive,
+    or None if the compiler recorded no span. The message ends with the same
+    offsets, as `(at bytes start..end)`.
+    
+    They index the UTF-8 encoded source, not the `str`: slice
+    `source.encode()`, since the two differ after a non-ASCII character.
+    """
 
 @typing.final
 class TraceStep:

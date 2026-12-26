@@ -37,10 +37,45 @@ create_py_exception!(
     "kaspa.experimental.silverscript"
 );
 
+#[gen_stub_pymethods]
+#[pymethods]
+impl PySilverScriptError {
+    /// The `(start, end)` byte offsets of the offending source, end exclusive,
+    /// or None if the compiler recorded no span. The message ends with the same
+    /// offsets, as `(at bytes start..end)`.
+    ///
+    /// They index the UTF-8 encoded source, not the `str`: slice
+    /// `source.encode()`, since the two differ after a non-ASCII character.
+    #[classattr]
+    fn span() -> Option<(usize, usize)> {
+        None
+    }
+}
+
+impl PySilverScriptError {
+    /// `span` is set as an instance attribute over the class-level `None`, not
+    /// passed to the constructor: `args` stays `(message,)`, and pickling and
+    /// copying the exception keep it.
+    fn new_err_with_span(message: String, span: (usize, usize)) -> PyErr {
+        let err = Self::new_err(message);
+        Python::attach(|py| match err.value(py).setattr("span", span) {
+            Ok(()) => err,
+            Err(set_err) => set_err,
+        })
+    }
+}
+
 pub(crate) fn map_err(err: CompilerError) -> PyErr {
     match err.span() {
         Some(span) => {
-            PySilverScriptError::new_err(format!("{err} (at bytes {}..{})", span.start, span.end))
+            let message = format!("{err} (at bytes {}..{})", span.start, span.end);
+            if span.start < span.end {
+                PySilverScriptError::new_err_with_span(message, (span.start, span.end))
+            } else {
+                // Nodes the compiler generates itself have the empty span 0..0,
+                // which is not a location in the source.
+                PySilverScriptError::new_err(message)
+            }
         }
         None => PySilverScriptError::new_err(err.to_string()),
     }
