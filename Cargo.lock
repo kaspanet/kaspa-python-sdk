@@ -2750,6 +2750,7 @@ dependencies = [
  "pyo3-stub-gen",
  "rand 0.8.6",
  "regex",
+ "rocksdb",
  "secp256k1",
  "serde",
  "serde-pyobject",

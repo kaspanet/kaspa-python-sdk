@@ -25,16 +25,17 @@ use kaspa_consensus::{
 };
 use kaspa_consensus_core::{
     blockhash::ORIGIN,
-    config::{ConfigBuilder, params::Params},
+    config::{Config, ConfigBuilder, params::Params},
     network::{NetworkId, NetworkType},
 };
 use kaspa_database::{
-    prelude::{CachePolicy, ConnBuilder, StoreResult},
+    prelude::{CachePolicy, ConnBuilder, RocksDbPreset, StoreError, StoreResult},
     registry::DatabaseStorePrefixes,
 };
 use kaspa_utils::fd_budget;
 use pyo3::prelude::*;
 use pyo3_stub_gen::derive::{gen_stub_pyclass, gen_stub_pymethods};
+use rocksdb::{DBWithThreadMode, MultiThreaded};
 use std::{
     path::{Path, PathBuf},
     sync::{Arc, Mutex, RwLock},
@@ -56,6 +57,10 @@ const DEFAULT_FILES_LIMIT: i32 = 128;
 /// Default scale applied to the store cache budgets. The node's full-size
 /// caches add up to roughly 1GB, which a read-only client rarely needs.
 const DEFAULT_RAM_SCALE: f64 = 0.1;
+
+/// RocksDB memory budget of a secondary connection, as `ConnBuilder` sets
+/// for a read-only one.
+const SECONDARY_MEM_BUDGET: usize = 64 * 1024 * 1024;
 
 /// Smallest scale accepted for the store cache budgets. Below it some of
 /// the node's caches get a capacity of zero, which they panic on.
@@ -87,6 +92,50 @@ fn open_readonly_db(path: PathBuf, files_limit: i32) -> Result<Arc<DB>, NativeEr
                 NativeError::Open(message)
             }
         })
+}
+
+/// Opens the RocksDB instance at `path` as a secondary instance, keeping
+/// its own files in `secondary_dir`.
+fn open_secondary_db(path: PathBuf, secondary_dir: &Path) -> Result<Arc<DB>, NativeError> {
+    let open_error = |err: &dyn std::fmt::Display| {
+        NativeError::Open(format!(
+            "failed to open database at {} as secondary: {err}",
+            path.display()
+        ))
+    };
+
+    // RocksDB would report a missing database as a missing `CURRENT` file
+    if !path.exists() {
+        return Err(open_error(&"database path does not exist"));
+    }
+    std::fs::create_dir_all(secondary_dir).map_err(|err| {
+        NativeError::Open(format!(
+            "failed to create secondary directory {}: {err}",
+            secondary_dir.display()
+        ))
+    })?;
+
+    // `ConnBuilder` has no secondary mode, so build the options it builds
+    let mut opts = rocksdb::Options::default();
+    RocksDbPreset::Default.apply_to_options(&mut opts, 1, SECONDARY_MEM_BUDGET, None);
+    // A secondary instance must keep every file of the database open, so
+    // there is no limit to take from the file descriptor budget
+    opts.set_max_open_files(-1);
+    let guard = fd_budget::acquire_guard(0).map_err(|err| open_error(&err))?;
+
+    let db =
+        <DBWithThreadMode<MultiThreaded>>::open_as_secondary(&opts, path.as_path(), secondary_dir)
+            .map_err(|err| {
+                if err.as_ref().contains("Too many open files") {
+                    open_error(&format!(
+                        "{err}: a secondary connection keeps every file of the database \
+                         open, raise the open files limit of the process"
+                    ))
+                } else {
+                    open_error(&err)
+                }
+            })?;
+    Ok(Arc::new(DB::new(db, guard)))
 }
 
 /// Resolves the active consensus database directory of a kaspad data directory.
@@ -136,13 +185,24 @@ fn is_initialized(db: &Arc<DB>) -> StoreResult<bool> {
     Ok(reachability_store.has(ORIGIN)? && reachability_relations_store.has(ORIGIN)?)
 }
 
-/// Opens the consensus storage described by `source`.
+/// An open database and the consensus storage reading from it.
+#[derive(Clone)]
+struct Connection {
+    db: Arc<DB>,
+    config: Arc<Config>,
+    storage: Arc<ConsensusStorage>,
+    is_secondary: bool,
+}
+
+/// Opens the consensus storage described by `source`, as a secondary
+/// instance when `secondary_dir` is given.
 fn open_storage(
     source: &Source,
     network_id: NetworkId,
     ram_scale: f64,
     files_limit: i32,
-) -> Result<(PathBuf, Arc<ConsensusStorage>), NativeError> {
+    secondary_dir: Option<&Path>,
+) -> Result<(PathBuf, Connection), NativeError> {
     // `Params::from(NetworkId)` panics on these
     if network_id.network_type == NetworkType::Testnet && network_id.suffix != Some(10) {
         return Err(NativeError::Open(format!(
@@ -166,7 +226,10 @@ fn open_storage(
         Source::ConsensusDbDir(dir) => dir.clone(),
     };
 
-    let db = open_readonly_db(consensus_db_dir.clone(), files_limit)?;
+    let db = match secondary_dir {
+        Some(secondary_dir) => open_secondary_db(consensus_db_dir.clone(), secondary_dir)?,
+        None => open_readonly_db(consensus_db_dir.clone(), files_limit)?,
+    };
     if !is_initialized(&db)? {
         return Err(NativeError::NotInitialized(format!(
             "database at {} is not an initialized consensus database",
@@ -180,7 +243,8 @@ fn open_storage(
         .adjust_perf_params_to_consensus_params()
         .apply_args(|config| config.ram_scale = ram_scale)
         .build();
-    let storage = ConsensusStorage::new(db, Arc::new(config));
+    let config = Arc::new(config);
+    let storage = ConsensusStorage::new(db.clone(), config.clone());
 
     // The store layouts are the same on every network, so the database of
     // another network reads without errors. The first past pruning point
@@ -200,7 +264,13 @@ fn open_storage(
         },
     }
 
-    Ok((consensus_db_dir, storage))
+    let connection = Connection {
+        db,
+        config,
+        storage,
+        is_secondary: secondary_dir.is_some(),
+    };
+    Ok((consensus_db_dir, connection))
 }
 
 /// Shared handle to an open consensus storage.
@@ -208,26 +278,74 @@ fn open_storage(
 /// Every store class holds a clone, so closing or reopening the owning
 /// `ConsensusStorage` is seen by all stores obtained from it.
 #[derive(Clone)]
-pub struct StorageHandle(Arc<RwLock<Option<Arc<ConsensusStorage>>>>);
+pub struct StorageHandle {
+    connection: Arc<RwLock<Option<Connection>>>,
+    /// Held while catching up, as catch ups must not run concurrently.
+    catch_up_lock: Arc<Mutex<()>>,
+}
 
 impl StorageHandle {
-    fn new(storage: Arc<ConsensusStorage>) -> Self {
-        Self(Arc::new(RwLock::new(Some(storage))))
+    fn new(connection: Connection) -> Self {
+        Self {
+            connection: Arc::new(RwLock::new(Some(connection))),
+            catch_up_lock: Arc::new(Mutex::new(())),
+        }
     }
 
-    /// The open storage, if any.
-    fn get(&self) -> Option<Arc<ConsensusStorage>> {
-        self.0.read().unwrap().clone()
+    /// The open connection, if any.
+    fn get(&self) -> Option<Connection> {
+        self.connection.read().unwrap().clone()
     }
 
-    /// Replaces the open storage, returning the previous one.
-    fn replace(&self, storage: Option<Arc<ConsensusStorage>>) -> Option<Arc<ConsensusStorage>> {
-        std::mem::replace(&mut *self.0.write().unwrap(), storage)
+    /// Replaces the open connection, returning the previous one.
+    fn replace(&self, connection: Option<Connection>) -> Option<Connection> {
+        std::mem::replace(&mut *self.connection.write().unwrap(), connection)
+    }
+
+    /// Closes the open connection, then opens a new one with `open`.
+    /// Readers in other threads wait instead of seeing a closed storage.
+    fn replace_with<T>(
+        &self,
+        open: impl FnOnce() -> Result<(T, Connection), NativeError>,
+    ) -> Result<T, NativeError> {
+        let mut connection = self.connection.write().unwrap();
+        drop(connection.take());
+        let (value, new_connection) = open()?;
+        *connection = Some(new_connection);
+        Ok(value)
+    }
+
+    /// Catches a secondary connection up with the node.
+    fn catch_up(&self) -> Result<(), NativeError> {
+        let _guard = self.catch_up_lock.lock().unwrap();
+
+        let connection = self.get().ok_or(NativeError::Closed)?;
+        if !connection.is_secondary {
+            return Err(NativeError::NotSecondary);
+        }
+        connection
+            .db
+            .try_catch_up_with_primary()
+            .map_err(StoreError::from)?;
+
+        // The stores cache what they read and only writes through them
+        // update those caches, so stores built before the catch up keep
+        // returning what they cached. Build new ones over the same database
+        let storage = ConsensusStorage::new(connection.db.clone(), connection.config.clone());
+        if let Some(current) = self.connection.write().unwrap().as_mut()
+            && Arc::ptr_eq(&current.db, &connection.db)
+        {
+            current.storage = storage;
+        }
+        Ok(())
     }
 
     /// The open storage, or a `ConsensusStorageClosedError`.
     pub fn storage(&self) -> PyResult<Arc<ConsensusStorage>> {
-        self.get().ok_or(NativeError::Closed).into_py_result()
+        self.get()
+            .map(|connection| connection.storage)
+            .ok_or(NativeError::Closed)
+            .into_py_result()
     }
 
     /// Runs a store read with the GIL released.
@@ -254,6 +372,11 @@ impl StorageHandle {
 /// surfaces as `ConsensusStorageStoreError`. Prefer short-lived connections
 /// against a running node.
 ///
+/// To follow a running node, pass `secondary_dir`. The database is then
+/// opened as a RocksDB secondary instance, which keeps working while the
+/// node compacts and prunes, and sees the data the node has written each
+/// time `catch_up` is called.
+///
 /// The database must have been written by a node whose database version
 /// matches the rusty-kaspa revision this SDK release is built against.
 ///
@@ -266,6 +389,7 @@ pub struct PyConsensusStorage {
     network_id: NetworkId,
     ram_scale: f64,
     files_limit: i32,
+    secondary_dir: Option<PathBuf>,
     consensus_db_dir: Mutex<PathBuf>,
 }
 
@@ -276,21 +400,38 @@ impl PyConsensusStorage {
         network_id: PyNetworkId,
         ram_scale: Option<f64>,
         files_limit: Option<i32>,
+        secondary_dir: Option<PathBuf>,
     ) -> PyResult<Self> {
+        if secondary_dir.is_some() && files_limit.is_some() {
+            return Err(NativeError::Open(
+                "`files_limit` does not apply to a secondary connection".to_string(),
+            ))
+            .into_py_result();
+        }
+
         let network_id = NetworkId::from(network_id);
         let ram_scale = ram_scale.unwrap_or(DEFAULT_RAM_SCALE);
         let files_limit = files_limit.unwrap_or(DEFAULT_FILES_LIMIT);
 
-        let (consensus_db_dir, storage) = py
-            .detach(|| open_storage(&source, network_id, ram_scale, files_limit))
+        let (consensus_db_dir, connection) = py
+            .detach(|| {
+                open_storage(
+                    &source,
+                    network_id,
+                    ram_scale,
+                    files_limit,
+                    secondary_dir.as_deref(),
+                )
+            })
             .into_py_result()?;
 
         Ok(Self {
-            handle: StorageHandle::new(storage),
+            handle: StorageHandle::new(connection),
             source,
             network_id,
             ram_scale,
             files_limit,
+            secondary_dir,
             consensus_db_dir: Mutex::new(consensus_db_dir),
         })
     }
@@ -309,7 +450,11 @@ impl PyConsensusStorage {
     ///     ram_scale: Scale applied to the store cache budgets, which add up
     ///         to roughly 1GB at 1.0 (default: 0.1, minimum: 0.001).
     ///     files_limit: Maximum number of files the database keeps open
-    ///         (default: 128).
+    ///         (default: 128). Not accepted together with `secondary_dir`.
+    ///     secondary_dir: Open the database as a secondary instance, which
+    ///         can follow a running node with `catch_up`. A directory for
+    ///         the files of the secondary instance, created if missing. It
+    ///         must not be shared with another open connection.
     ///
     /// Returns:
     ///     ConsensusStorage: A new ConsensusStorage instance.
@@ -321,13 +466,14 @@ impl PyConsensusStorage {
     ///     ConsensusStorageNotInitializedError: If the data directory holds
     ///         no initialized consensus.
     #[new]
-    #[pyo3(signature = (datadir, network_id, ram_scale=None, files_limit=None))]
+    #[pyo3(signature = (datadir, network_id, ram_scale=None, files_limit=None, secondary_dir=None))]
     pub fn ctor(
         py: Python<'_>,
         datadir: PathBuf,
         #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
         ram_scale: Option<f64>,
         files_limit: Option<i32>,
+        secondary_dir: Option<PathBuf>,
     ) -> PyResult<Self> {
         Self::open(
             py,
@@ -335,6 +481,7 @@ impl PyConsensusStorage {
             network_id,
             ram_scale,
             files_limit,
+            secondary_dir,
         )
     }
 
@@ -351,7 +498,11 @@ impl PyConsensusStorage {
     ///     ram_scale: Scale applied to the store cache budgets, which add up
     ///         to roughly 1GB at 1.0 (default: 0.1, minimum: 0.001).
     ///     files_limit: Maximum number of files the database keeps open
-    ///         (default: 128).
+    ///         (default: 128). Not accepted together with `secondary_dir`.
+    ///     secondary_dir: Open the database as a secondary instance, which
+    ///         can follow a running node with `catch_up`. A directory for
+    ///         the files of the secondary instance, created if missing. It
+    ///         must not be shared with another open connection.
     ///
     /// Returns:
     ///     ConsensusStorage: A new ConsensusStorage instance.
@@ -361,13 +512,14 @@ impl PyConsensusStorage {
     ///     ConsensusStorageNotInitializedError: If the directory is not an
     ///         initialized consensus database.
     #[staticmethod]
-    #[pyo3(signature = (consensus_db_dir, network_id, ram_scale=None, files_limit=None))]
+    #[pyo3(signature = (consensus_db_dir, network_id, ram_scale=None, files_limit=None, secondary_dir=None))]
     pub fn from_consensus_db_dir(
         py: Python<'_>,
         consensus_db_dir: PathBuf,
         #[gen_stub(override_type(type_repr = "NetworkId | str"))] network_id: PyNetworkId,
         ram_scale: Option<f64>,
         files_limit: Option<i32>,
+        secondary_dir: Option<PathBuf>,
     ) -> PyResult<Self> {
         Self::open(
             py,
@@ -375,6 +527,7 @@ impl PyConsensusStorage {
             network_id,
             ram_scale,
             files_limit,
+            secondary_dir,
         )
     }
 
@@ -385,6 +538,10 @@ impl PyConsensusStorage {
     /// resolved again. Safe to call while other threads are reading. If
     /// reopening fails, the current connection is kept.
     ///
+    /// A secondary connection is closed before it is opened again, as two
+    /// connections cannot share its `secondary_dir`. It stays closed if
+    /// reopening fails. Use `catch_up` to see data written by the node.
+    ///
     /// Raises:
     ///     ConsensusStorageOpenError: If the database cannot be opened.
     ///     ConsensusStorageVersionMismatchError: If the database version is
@@ -394,29 +551,57 @@ impl PyConsensusStorage {
     pub fn reopen(&self, py: Python<'_>) -> PyResult<()> {
         let (source, network_id) = (self.source.clone(), self.network_id);
         let (ram_scale, files_limit) = (self.ram_scale, self.files_limit);
+        let secondary_dir = self.secondary_dir.clone();
         let handle = self.handle.clone();
 
         let consensus_db_dir = py
             .detach(move || {
-                let open = || open_storage(&source, network_id, ram_scale, files_limit);
+                let open = || {
+                    open_storage(
+                        &source,
+                        network_id,
+                        ram_scale,
+                        files_limit,
+                        secondary_dir.as_deref(),
+                    )
+                };
+                if secondary_dir.is_some() {
+                    return handle.replace_with(open);
+                }
 
                 // Open the new connection before releasing the current one,
                 // so that readers in other threads never see a closed
                 // storage. Release it first only when the file descriptor
                 // budget has no room for both
-                let (dir, storage) = match open() {
+                let (dir, connection) = match open() {
                     Err(NativeError::OpenFdBudget(_)) if handle.get().is_some() => {
                         drop(handle.replace(None));
                         open()
                     }
                     result => result,
                 }?;
-                drop(handle.replace(Some(storage)));
+                drop(handle.replace(Some(connection)));
                 Ok::<_, NativeError>(dir)
             })
             .into_py_result()?;
         *self.consensus_db_dir.lock().unwrap() = consensus_db_dir;
         Ok(())
+    }
+
+    /// Catch a secondary connection up with the node.
+    ///
+    /// Makes the data the node has written since the connection was opened,
+    /// or since the last call, visible to this instance and to stores
+    /// obtained from it. Safe to call while other threads are reading.
+    ///
+    /// Raises:
+    ///     ConsensusStorageNotSecondaryError: If the storage was opened
+    ///         without `secondary_dir`.
+    ///     ConsensusStorageClosedError: If the storage has been closed.
+    ///     ConsensusStorageStoreError: If catching up fails.
+    pub fn catch_up(&self, py: Python<'_>) -> PyResult<()> {
+        let handle = self.handle.clone();
+        py.detach(move || handle.catch_up()).into_py_result()
     }
 
     /// Close the database.
@@ -438,6 +623,18 @@ impl PyConsensusStorage {
     #[getter]
     pub fn get_consensus_db_dir(&self) -> PathBuf {
         self.consensus_db_dir.lock().unwrap().clone()
+    }
+
+    /// Whether the database is open as a secondary instance.
+    #[getter]
+    pub fn get_is_secondary(&self) -> bool {
+        self.secondary_dir.is_some()
+    }
+
+    /// The directory of the secondary instance, if any.
+    #[getter]
+    pub fn get_secondary_dir(&self) -> Option<PathBuf> {
+        self.secondary_dir.clone()
     }
 
     /// The network of the database.

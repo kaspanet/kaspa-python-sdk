@@ -34,6 +34,9 @@ pub enum NativeError {
 
     #[error("consensus storage is closed")]
     Closed,
+
+    #[error("consensus storage is not a secondary connection")]
+    NotSecondary,
 }
 
 impl From<StoreError> for NativeError {
@@ -72,4 +75,5 @@ NativeError::Store(_) => PyConsensusStorageStoreError, "ConsensusStorageStoreErr
 NativeError::VersionMismatch { .. } => PyConsensusStorageVersionMismatchError, "ConsensusStorageVersionMismatchError";
 NativeError::NotInitialized(_) => PyConsensusStorageNotInitializedError, "ConsensusStorageNotInitializedError";
 NativeError::Closed => PyConsensusStorageClosedError, "ConsensusStorageClosedError";
+NativeError::NotSecondary => PyConsensusStorageNotSecondaryError, "ConsensusStorageNotSecondaryError";
 }

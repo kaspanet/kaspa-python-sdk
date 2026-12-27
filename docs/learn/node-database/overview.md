@@ -85,6 +85,9 @@ node's data directory, and the node may be running while it is read.
     `reopen()` takes a fraction of a second, may be called while other
     threads are reading, and keeps the current connection if it fails.
 
+    To follow a running node for longer, open the database as a
+    [secondary instance](#following-a-running-node) instead.
+
 !!! info "Network"
     The database must belong to the network passed as `network_id`.
     Opening the database of another network raises
@@ -94,6 +97,49 @@ node's data directory, and the node may be running while it is read.
     The store layouts are those of the rusty-kaspa revision this SDK release
     is built against. Opening the data directory of a node with a different
     database version raises `ConsensusStorageVersionMismatchError`.
+
+## Following a running node
+
+Pass `secondary_dir` to open the database as a RocksDB secondary instance.
+A secondary connection keeps working while the node compacts and prunes, so
+it can stay open for as long as the node runs. Call
+[`catch_up()`](../../reference/Classes/ConsensusStorage.md#kaspa.ConsensusStorage.catch_up)
+to see the data the node has written since the last call:
+
+```python
+import time
+
+from kaspa import ConsensusStorage
+
+with ConsensusStorage(datadir, "mainnet", secondary_dir="/tmp/kaspa-secondary") as storage:
+    while True:
+        storage.catch_up()
+        index, tip = storage.selected_chain_store.get_tip()
+        print(f"chain tip {tip} (index {index})")
+        time.sleep(1)
+```
+
+`secondary_dir` is a directory of your own, created if missing, where the
+secondary instance keeps its log files. Nothing is written to the node's
+data directory. Do not share the directory between open connections.
+
+Between two calls to `catch_up()` the connection is a snapshot, as a
+read-only connection is. Reads made before and after a call may disagree:
+the selected chain can reorganize near its tip, and pruning removes old
+blocks. Call `catch_up()` between units of work, not in the middle of one.
+
+!!! warning "Open files"
+    A secondary connection keeps every file of the database open, which is
+    several thousand files on a synced node, so `files_limit` does not
+    apply. Opening fails with "Too many open files" under the common
+    default limit of 1024. Raise the limit of the process first:
+
+    ```python
+    import resource
+
+    _, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+    resource.setrlimit(resource.RLIMIT_NOFILE, (hard, hard))
+    ```
 
 ## Stores
 
@@ -198,6 +244,7 @@ Exceptions are in `kaspa.exceptions`:
 | `ConsensusStorageVersionMismatchError` | The database version is not supported by this SDK release |
 | `ConsensusStorageNotInitializedError` | The directory holds no initialized consensus |
 | `ConsensusStorageClosedError` | The storage has been closed |
+| `ConsensusStorageNotSecondaryError` | `catch_up()` is called on a storage opened without `secondary_dir` |
 
 ```python
 from kaspa.exceptions import ConsensusStorageKeyNotFoundError

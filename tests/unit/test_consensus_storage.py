@@ -23,6 +23,7 @@ from kaspa.exceptions import (
     ConsensusStorageClosedError,
     ConsensusStorageKeyNotFoundError,
     ConsensusStorageNotInitializedError,
+    ConsensusStorageNotSecondaryError,
     ConsensusStorageOpenError,
     ConsensusStorageVersionMismatchError,
 )
@@ -212,6 +213,101 @@ class TestConsensusStorageOpen:
         storage.reopen()
         assert storage.is_closed is False
         assert storage.headers_store.has(manifest["genesis"])
+        storage.close()
+
+
+class TestConsensusStorageSecondary:
+    """Tests for a ConsensusStorage opened as a secondary instance."""
+
+    def test_open_from_datadir(self, datadirs, manifest, tmp_path):
+        """Test opening a data directory as a secondary instance."""
+        secondary_dir = tmp_path / "secondary"
+        storage = ConsensusStorage(datadirs / "valid", NETWORK_ID, secondary_dir=secondary_dir)
+        assert storage.is_secondary is True
+        assert storage.secondary_dir == secondary_dir
+        assert secondary_dir.is_dir()
+        assert storage.headers_store.has(manifest["genesis"])
+        storage.close()
+
+    def test_open_from_consensus_db_dir(self, datadirs, manifest, tmp_path):
+        """Test opening a consensus database directory as a secondary instance."""
+        consensus_db_dir = datadirs / "valid" / "consensus" / "consensus-001"
+        storage = ConsensusStorage.from_consensus_db_dir(consensus_db_dir, NETWORK_ID, secondary_dir=tmp_path)
+        assert storage.is_secondary is True
+        assert storage.headers_store.has(manifest["genesis"])
+        storage.close()
+
+    def test_read_only_is_not_secondary(self, storage):
+        """Test that a storage opened without secondary_dir is not secondary."""
+        assert storage.is_secondary is False
+        assert storage.secondary_dir is None
+
+    def test_open_missing_path_raises(self, datadirs, tmp_path):
+        """Test that a missing consensus database directory raises."""
+        with pytest.raises(ConsensusStorageOpenError):
+            ConsensusStorage.from_consensus_db_dir(datadirs / "missing", NETWORK_ID, secondary_dir=tmp_path)
+
+    def test_open_with_files_limit_raises(self, datadirs, tmp_path):
+        """Test that files_limit is not accepted together with secondary_dir."""
+        with pytest.raises(ConsensusStorageOpenError):
+            ConsensusStorage(datadirs / "valid", NETWORK_ID, files_limit=16, secondary_dir=tmp_path)
+
+    def test_catch_up(self, datadirs, manifest, tmp_path):
+        """Test that stores keep working after a catch up."""
+        storage = ConsensusStorage(datadirs / "valid", NETWORK_ID, secondary_dir=tmp_path)
+        selected_chain_store = storage.selected_chain_store
+        tip = selected_chain_store.get_tip()
+        storage.catch_up()
+        assert selected_chain_store.get_tip() == tip
+        assert storage.headers_store.has(manifest["genesis"])
+        storage.close()
+
+    def test_catch_up_while_reading(self, datadirs, manifest, tmp_path):
+        """Test that readers in other threads are not disturbed by a catch up."""
+        storage = ConsensusStorage(datadirs / "valid", NETWORK_ID, secondary_dir=tmp_path)
+        errors = []
+        stop = threading.Event()
+
+        def read():
+            while not stop.is_set():
+                try:
+                    assert storage.headers_store.has(manifest["genesis"])
+                except Exception as err:
+                    errors.append(err)
+                    return
+
+        readers = [threading.Thread(target=read) for _ in range(4)]
+        for reader in readers:
+            reader.start()
+        for _ in range(50):
+            storage.catch_up()
+        stop.set()
+        for reader in readers:
+            reader.join()
+        storage.close()
+        assert errors == []
+
+    def test_catch_up_read_only_raises(self, storage):
+        """Test that a storage opened without secondary_dir cannot catch up."""
+        with pytest.raises(ConsensusStorageNotSecondaryError):
+            storage.catch_up()
+
+    def test_catch_up_after_close_raises(self, datadirs, tmp_path):
+        """Test that a closed storage cannot catch up."""
+        storage = ConsensusStorage(datadirs / "valid", NETWORK_ID, secondary_dir=tmp_path)
+        storage.close()
+        with pytest.raises(ConsensusStorageClosedError):
+            storage.catch_up()
+
+    def test_reopen(self, datadirs, manifest, tmp_path):
+        """Test that a secondary storage reopens as a secondary instance."""
+        storage = ConsensusStorage(datadirs / "valid", NETWORK_ID, secondary_dir=tmp_path)
+        headers_store = storage.headers_store
+        storage.reopen()
+        assert storage.is_closed is False
+        assert storage.is_secondary is True
+        storage.catch_up()
+        assert headers_store.has(manifest["genesis"])
         storage.close()
 
 

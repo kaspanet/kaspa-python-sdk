@@ -496,6 +496,11 @@ class ConsensusStorage:
     surfaces as `ConsensusStorageStoreError`. Prefer short-lived connections
     against a running node.
     
+    To follow a running node, pass `secondary_dir`. The database is then
+    opened as a RocksDB secondary instance, which keeps working while the
+    node compacts and prunes, and sees the data the node has written each
+    time `catch_up` is called.
+    
     The database must have been written by a node whose database version
     matches the rusty-kaspa revision this SDK release is built against.
     
@@ -510,6 +515,16 @@ class ConsensusStorage:
     def consensus_db_dir(self) -> pathlib.Path:
         r"""
         The consensus database directory that is open (or was last open).
+        """
+    @property
+    def is_secondary(self) -> builtins.bool:
+        r"""
+        Whether the database is open as a secondary instance.
+        """
+    @property
+    def secondary_dir(self) -> typing.Optional[pathlib.Path]:
+        r"""
+        The directory of the secondary instance, if any.
         """
     @property
     def network_id(self) -> NetworkId:
@@ -601,7 +616,7 @@ class ConsensusStorage:
         r"""
         Acceptance data of chain blocks.
         """
-    def __new__(cls, datadir: builtins.str | os.PathLike | pathlib.Path, network_id: NetworkId | str, ram_scale: typing.Optional[builtins.float] = None, files_limit: typing.Optional[builtins.int] = None) -> ConsensusStorage:
+    def __new__(cls, datadir: builtins.str | os.PathLike | pathlib.Path, network_id: NetworkId | str, ram_scale: typing.Optional[builtins.float] = None, files_limit: typing.Optional[builtins.int] = None, secondary_dir: typing.Optional[builtins.str | os.PathLike | pathlib.Path] = None) -> ConsensusStorage:
         r"""
         Open the active consensus database of a kaspad data directory.
         
@@ -613,7 +628,11 @@ class ConsensusStorage:
             ram_scale: Scale applied to the store cache budgets, which add up
                 to roughly 1GB at 1.0 (default: 0.1, minimum: 0.001).
             files_limit: Maximum number of files the database keeps open
-                (default: 128).
+                (default: 128). Not accepted together with `secondary_dir`.
+            secondary_dir: Open the database as a secondary instance, which
+                can follow a running node with `catch_up`. A directory for
+                the files of the secondary instance, created if missing. It
+                must not be shared with another open connection.
         
         Returns:
             ConsensusStorage: A new ConsensusStorage instance.
@@ -626,7 +645,7 @@ class ConsensusStorage:
                 no initialized consensus.
         """
     @staticmethod
-    def from_consensus_db_dir(consensus_db_dir: builtins.str | os.PathLike | pathlib.Path, network_id: NetworkId | str, ram_scale: typing.Optional[builtins.float] = None, files_limit: typing.Optional[builtins.int] = None) -> ConsensusStorage:
+    def from_consensus_db_dir(consensus_db_dir: builtins.str | os.PathLike | pathlib.Path, network_id: NetworkId | str, ram_scale: typing.Optional[builtins.float] = None, files_limit: typing.Optional[builtins.int] = None, secondary_dir: typing.Optional[builtins.str | os.PathLike | pathlib.Path] = None) -> ConsensusStorage:
         r"""
         Open a consensus database directory directly.
         
@@ -641,7 +660,11 @@ class ConsensusStorage:
             ram_scale: Scale applied to the store cache budgets, which add up
                 to roughly 1GB at 1.0 (default: 0.1, minimum: 0.001).
             files_limit: Maximum number of files the database keeps open
-                (default: 128).
+                (default: 128). Not accepted together with `secondary_dir`.
+            secondary_dir: Open the database as a secondary instance, which
+                can follow a running node with `catch_up`. A directory for
+                the files of the secondary instance, created if missing. It
+                must not be shared with another open connection.
         
         Returns:
             ConsensusStorage: A new ConsensusStorage instance.
@@ -660,12 +683,30 @@ class ConsensusStorage:
         resolved again. Safe to call while other threads are reading. If
         reopening fails, the current connection is kept.
         
+        A secondary connection is closed before it is opened again, as two
+        connections cannot share its `secondary_dir`. It stays closed if
+        reopening fails. Use `catch_up` to see data written by the node.
+        
         Raises:
             ConsensusStorageOpenError: If the database cannot be opened.
             ConsensusStorageVersionMismatchError: If the database version is
                 not the one supported by this SDK release.
             ConsensusStorageNotInitializedError: If no initialized consensus
                 is found.
+        """
+    def catch_up(self) -> None:
+        r"""
+        Catch a secondary connection up with the node.
+        
+        Makes the data the node has written since the connection was opened,
+        or since the last call, visible to this instance and to stores
+        obtained from it. Safe to call while other threads are reading.
+        
+        Raises:
+            ConsensusStorageNotSecondaryError: If the storage was opened
+                without `secondary_dir`.
+            ConsensusStorageClosedError: If the storage has been closed.
+            ConsensusStorageStoreError: If catching up fails.
         """
     def close(self) -> None:
         r"""

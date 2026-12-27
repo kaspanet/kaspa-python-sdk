@@ -7,6 +7,7 @@ __all__ = [
     "ConsensusStorageClosedError",
     "ConsensusStorageKeyNotFoundError",
     "ConsensusStorageNotInitializedError",
+    "ConsensusStorageNotSecondaryError",
     "ConsensusStorageOpenError",
     "ConsensusStorageStoreError",
     "ConsensusStorageVersionMismatchError",
@@ -141,6 +142,10 @@ class ConsensusStorageKeyNotFoundError(builtins.Exception):
 
 @typing.final
 class ConsensusStorageNotInitializedError(builtins.Exception):
+    ...
+
+@typing.final
+class ConsensusStorageNotSecondaryError(builtins.Exception):
     ...
 
 @typing.final
