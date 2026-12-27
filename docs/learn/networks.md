@@ -20,6 +20,10 @@ chain and address prefix.
 | Mainnet | `"mainnet"` | `kaspa:` |
 | Testnet 10 | `"testnet-10"` | `kaspatest:` |
 | Testnet 11 | `"testnet-11"` | `kaspatest:` |
+| Testnet 14 | `"testnet-14"` | `kaspatest:` |
+
+Testnet 14 is the post-quantum testnet. It is supported only by the `tn14` pre-releases of this
+SDK (`2.3.0.dev14NN`), which are built against the matching rusty-kaspa `v2.3.0-tn14.N` release.
 
 Operator-run **devnet** (`kaspadev:`) and **simnet**
 (`kaspasim:`) also exist for private chains and simulators.

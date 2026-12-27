@@ -3,6 +3,22 @@ search:
   boost: 0.2
 ---
 
+## [2.3.0.dev1401] - 2026-12-27
+
+*Testnet 14 pre-release, built against rusty-kaspa `v2.3.0-tn14.1`. Install with `pip install kaspa==2.3.0.dev1401`. Includes everything under [Unreleased] below.*
+
+### Added
+- Testnet 14 (`"testnet-14"`) is a supported network, with default P2P port 16811.
+- `Opcodes`: post-quantum signature opcodes `OpSphincs`, `OpSigHash` and `OpWotsC`, and the hash and field opcodes `OpBlake2s`, `OpFieldAdd`, `OpFieldSub`, `OpFieldMul`, `OpMerkleFold` and `OpFieldDefine`. These are active on Testnet 14 only.
+
+### Changed
+- `Opcodes` placeholder names `OpUnknown219`-`OpUnknown221` and `OpUnknown224`-`OpUnknown229` are replaced by their real opcode names (see Added).
+
+### Development
+*Internal SDK changes — not visible through the Python package API.*
+
+- Bumped rusty-kaspa to `e14645cb` (`v2.3.0-tn14.1`).
+
 ## [Unreleased]
 
 ### Added

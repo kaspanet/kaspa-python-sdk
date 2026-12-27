@@ -109,6 +109,26 @@ class TestScriptBuilderOperations:
         # Method should return self for chaining
         assert isinstance(result, ScriptBuilder)
 
+    @pytest.mark.parametrize(
+        "name, value",
+        [
+            ("OpSphincs", 0xDB),
+            ("OpSigHash", 0xDC),
+            ("OpWotsC", 0xDD),
+            ("OpBlake2s", 0xE0),
+            ("OpFieldAdd", 0xE1),
+            ("OpFieldSub", 0xE2),
+            ("OpFieldMul", 0xE3),
+            ("OpMerkleFold", 0xE4),
+            ("OpFieldDefine", 0xE5),
+        ],
+    )
+    def test_add_post_quantum_op(self, name, value):
+        """Test the Testnet 14 post-quantum and field opcodes and their byte values."""
+        opcode = getattr(Opcodes, name)
+        assert opcode.value == value
+        assert ScriptBuilder().add_op(opcode).to_string() == f"{value:02x}"
+
     @pytest.mark.parametrize("opcodes", [[Opcodes.OpTrue, Opcodes.OpVerify], [0x51, 0x69]])
     def test_add_ops(self, opcodes):
         """Test adding multiple opcodes as enums or integers."""

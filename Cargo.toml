@@ -4,7 +4,7 @@ exclude = ["crates/silverscript"]
 resolver = "3"
 
 [workspace.package]
-version = "2.3.0"
+version = "2.3.0-dev1401"
 edition = "2024"
 
 [package]
@@ -25,19 +25,19 @@ ahash = "0.8.12"
 bincode = "1.3.3"
 faster-hex = "0.9.0"
 futures = "0.3.31"
-kaspa-addresses = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-bip32 = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-consensus-client = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-consensus-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-hashes = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-notify = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-addresses = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-bip32 = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-consensus-client = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-consensus-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-hashes = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-notify = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
 kaspa-python-sdk-core = { path = "crates/core" }
-kaspa-rpc-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-txscript = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04", features = ["wasm32-sdk"]}
-kaspa-utils = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-wallet-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-wallet-keys = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
-kaspa-wrpc-client = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "2607c4629fe3eddad4e957247c6955358fc96e04" }
+kaspa-rpc-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-txscript = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff", features = ["wasm32-sdk"]}
+kaspa-utils = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-wallet-core = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-wallet-keys = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
+kaspa-wrpc-client = { git = "https://github.com/kaspanet/rusty-kaspa.git", rev = "e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff" }
 paste = "1.0"
 pyo3 = { version = "0.30.1", features = ['multiple-pymethods'] }
 pyo3-async-runtimes = { version = "0.30.0", features = ['tokio-runtime'] }

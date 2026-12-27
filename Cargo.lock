@@ -26,7 +26,7 @@ version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0"
 dependencies = [
- "crypto-common",
+ "crypto-common 0.1.7",
  "generic-array",
 ]
 
@@ -134,12 +134,12 @@ dependencies = [
  "blake2",
  "blake3",
  "derivative",
- "digest",
+ "digest 0.10.7",
  "fnv",
  "merlin",
  "num-bigint",
  "rayon",
- "sha2",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -185,7 +185,7 @@ dependencies = [
  "ark-ff-macros",
  "ark-serialize",
  "ark-std",
- "digest",
+ "digest 0.10.7",
  "educe",
  "num-bigint",
  "num-traits",
@@ -292,7 +292,7 @@ checksum = "a74dd304fd536fb95d0a328e72be759209cc496a9da094c5bc56e5fea4f9e86b"
 dependencies = [
  "ark-serialize-derive",
  "ark-std",
- "digest",
+ "digest 0.10.7",
  "num-bigint",
  "rayon",
  "serde_with",
@@ -446,7 +446,7 @@ version = "0.10.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe"
 dependencies = [
- "digest",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -490,6 +490,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "block-buffer"
+version = "0.12.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
+dependencies = [
+ "hybrid-array",
+]
+
+[[package]]
 name = "block2"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -528,7 +537,7 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bf88ba1141d185c399bee5288d850d63b8369520c1eafc32a0430b5b6c287bf4"
 dependencies = [
- "sha2",
+ "sha2 0.10.9",
  "tinyvec",
 ]
 
@@ -700,10 +709,16 @@ version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
 dependencies = [
- "crypto-common",
+ "crypto-common 0.1.7",
  "inout",
  "zeroize",
 ]
+
+[[package]]
+name = "cmov"
+version = "0.5.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
 name = "cobs"
@@ -751,6 +766,12 @@ name = "const-oid"
 version = "0.9.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
+
+[[package]]
+name = "const-oid"
+version = "0.10.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
 
 [[package]]
 name = "constant_time_eq"
@@ -895,6 +916,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "crypto-common"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+dependencies = [
+ "hybrid-array",
+]
+
+[[package]]
 name = "crypto_box"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -934,6 +964,15 @@ dependencies = [
  "dispatch2",
  "nix",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "ctutils"
+version = "0.4.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "46e5308b8efe0682b61acf9a49226e64aadfad52dfe9d6e21566550b0bc3ae13"
+dependencies = [
+ "cmov",
 ]
 
 [[package]]
@@ -1027,6 +1066,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.117",
+]
+
+[[package]]
+name = "der"
+version = "0.8.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6a996a108feb8b427a6e12fcf6af4aa83409b79d72c15337d7741368131ee004"
+dependencies = [
+ "const-oid 0.10.3",
 ]
 
 [[package]]
@@ -1134,10 +1182,21 @@ version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
- "block-buffer",
- "const-oid",
- "crypto-common",
+ "block-buffer 0.10.4",
+ "const-oid 0.9.6",
+ "crypto-common 0.1.7",
  "subtle",
+]
+
+[[package]]
+name = "digest"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+dependencies = [
+ "block-buffer 0.12.3",
+ "crypto-common 0.2.2",
+ "ctutils",
 ]
 
 [[package]]
@@ -1322,7 +1381,7 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dfb9671766b4540458f291944466ca7ce2be8f9c81e510b10b5064a8735998d9"
 dependencies = [
- "digest",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -1754,7 +1813,16 @@ version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
 dependencies = [
- "digest",
+ "digest 0.10.7",
+]
+
+[[package]]
+name = "hmac"
+version = "0.13.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
+dependencies = [
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -1810,6 +1878,15 @@ name = "humantime"
 version = "2.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "135b12329e5e3ce057a9f972339ea52bc954fe1e9358ef27f95e89716fbc5424"
+
+[[package]]
+name = "hybrid-array"
+version = "0.4.16"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
+dependencies = [
+ "typenum",
+]
 
 [[package]]
 name = "hyper"
@@ -2201,8 +2278,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-addresses"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "borsh",
  "js-sys",
@@ -2216,13 +2293,13 @@ dependencies = [
 
 [[package]]
 name = "kaspa-bip32"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "borsh",
  "bs58",
  "getrandom 0.2.17",
- "hmac",
+ "hmac 0.12.1",
  "js-sys",
  "kaspa-consensus-core",
  "kaspa-utils",
@@ -2233,7 +2310,7 @@ dependencies = [
  "ripemd",
  "secp256k1",
  "serde",
- "sha2",
+ "sha2 0.10.9",
  "subtle",
  "thiserror 2.0.18",
  "wasm-bindgen",
@@ -2243,8 +2320,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus-client"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "ahash",
  "borsh",
@@ -2274,8 +2351,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus-core"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "arc-swap",
  "async-trait",
@@ -2294,6 +2371,7 @@ dependencies = [
  "kaspa-math",
  "kaspa-merkle",
  "kaspa-muhash",
+ "kaspa-quhash",
  "kaspa-smt",
  "kaspa-txscript-errors",
  "kaspa-utils",
@@ -2311,8 +2389,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus-notify"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "async-channel",
  "cfg-if",
@@ -2331,8 +2409,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-consensus-wasm"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "cfg-if",
  "faster-hex 0.9.0",
@@ -2356,8 +2434,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-core"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "anyhow",
  "cfg-if",
@@ -2375,9 +2453,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "kaspa-field-tower"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
+dependencies = [
+ "ruint",
+]
+
+[[package]]
 name = "kaspa-hashes"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "blake2b_simd",
  "blake3",
@@ -2386,9 +2472,9 @@ dependencies = [
  "faster-hex 0.9.0",
  "js-sys",
  "kaspa-utils",
- "keccak",
+ "keccak 0.1.6",
  "serde",
- "sha2",
+ "sha2 0.10.9",
  "sha2-const-stable",
  "wasm-bindgen",
  "workflow-wasm",
@@ -2397,8 +2483,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-index-core"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "async-channel",
  "async-trait",
@@ -2417,8 +2503,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-math"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "borsh",
  "faster-hex 0.9.0",
@@ -2437,16 +2523,16 @@ dependencies = [
 
 [[package]]
 name = "kaspa-merkle"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "kaspa-hashes",
 ]
 
 [[package]]
 name = "kaspa-metrics-core"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "async-trait",
  "borsh",
@@ -2462,8 +2548,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-mining-errors"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "kaspa-consensus-core",
  "thiserror 2.0.18",
@@ -2471,8 +2557,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-muhash"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "kaspa-hashes",
  "kaspa-math",
@@ -2482,8 +2568,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-notify"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "async-channel",
  "async-trait",
@@ -2514,7 +2600,7 @@ dependencies = [
 
 [[package]]
 name = "kaspa-python-sdk"
-version = "2.3.0"
+version = "2.3.0-dev1401"
 dependencies = [
  "ahash",
  "bincode",
@@ -2553,7 +2639,18 @@ dependencies = [
 
 [[package]]
 name = "kaspa-python-sdk-core"
-version = "2.3.0"
+version = "2.3.0-dev1401"
+
+[[package]]
+name = "kaspa-quhash"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
+dependencies = [
+ "blake2b_simd",
+ "hashbrown 0.15.5",
+ "kaspa-hashes",
+ "zerocopy",
+]
 
 [[package]]
 name = "kaspa-r0-recursion-legacy"
@@ -2568,8 +2665,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-rpc-core"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "async-channel",
  "async-trait",
@@ -2610,8 +2707,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-rpc-macros"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "convert_case 0.6.0",
  "proc-macro-error",
@@ -2623,8 +2720,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-smt"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "blake3",
  "kaspa-hashes",
@@ -2634,8 +2731,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-txscript"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "ark-bn254",
  "ark-ec",
@@ -2643,6 +2740,7 @@ dependencies = [
  "ark-relations",
  "ark-serialize",
  "ark-snark",
+ "blake2",
  "blake2b_simd",
  "blake3",
  "borsh",
@@ -2655,6 +2753,7 @@ dependencies = [
  "js-sys",
  "kaspa-addresses",
  "kaspa-consensus-core",
+ "kaspa-field-tower",
  "kaspa-hashes",
  "kaspa-r0-recursion-legacy",
  "kaspa-txscript-errors",
@@ -2671,7 +2770,8 @@ dependencies = [
  "serde",
  "serde-wasm-bindgen",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
+ "slh-dsa",
  "smallvec",
  "thiserror 2.0.18",
  "wasm-bindgen",
@@ -2680,8 +2780,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-txscript-errors"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "borsh",
  "kaspa-hashes",
@@ -2690,8 +2790,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-utils"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "async-channel",
  "borsh",
@@ -2705,7 +2805,7 @@ dependencies = [
  "once_cell",
  "parking_lot",
  "serde",
- "sha2",
+ "sha2 0.10.9",
  "smallvec",
  "thiserror 2.0.18",
  "triggered",
@@ -2715,8 +2815,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wallet-core"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "aes",
  "ahash",
@@ -2739,7 +2839,7 @@ dependencies = [
  "futures",
  "getrandom 0.3.4",
  "heapless",
- "hmac",
+ "hmac 0.12.1",
  "home",
  "indexed_db_futures",
  "itertools 0.13.0",
@@ -2775,7 +2875,7 @@ dependencies = [
  "serde-wasm-bindgen",
  "serde_json",
  "sha1",
- "sha2",
+ "sha2 0.10.9",
  "slugify-rs",
  "sorted-insert",
  "thiserror 2.0.18",
@@ -2794,14 +2894,14 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wallet-keys"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "async-trait",
  "borsh",
  "downcast",
  "faster-hex 0.9.0",
- "hmac",
+ "hmac 0.12.1",
  "js-sys",
  "kaspa-addresses",
  "kaspa-bip32",
@@ -2816,7 +2916,7 @@ dependencies = [
  "serde",
  "serde-wasm-bindgen",
  "serde_json",
- "sha2",
+ "sha2 0.10.9",
  "thiserror 2.0.18",
  "wasm-bindgen",
  "wasm-bindgen-futures",
@@ -2827,8 +2927,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wallet-macros"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "convert_case 0.5.0",
  "proc-macro-error",
@@ -2841,8 +2941,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wallet-pskt"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "bincode",
  "derive_builder",
@@ -2870,8 +2970,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wasm-core"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "faster-hex 0.9.0",
  "hexplay",
@@ -2882,8 +2982,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wrpc-client"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "async-lock",
  "async-trait",
@@ -2919,8 +3019,8 @@ dependencies = [
 
 [[package]]
 name = "kaspa-wrpc-wasm"
-version = "2.3.0"
-source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=2607c4629fe3eddad4e957247c6955358fc96e04#2607c4629fe3eddad4e957247c6955358fc96e04"
+version = "2.3.0-tn14.1"
+source = "git+https://github.com/kaspanet/rusty-kaspa.git?rev=e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff#e14645cb9ff99d0d01ad10f3ac5833a7791ee2ff"
 dependencies = [
  "ahash",
  "async-lock",
@@ -2956,6 +3056,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cb26cec98cce3a3d96cbb7bced3c4b16e3d13f27ec56dbd62cbc8f39cfb9d653"
 dependencies = [
  "cpufeatures 0.2.17",
+]
+
+[[package]]
+name = "keccak"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.0",
 ]
 
 [[package]]
@@ -3181,7 +3291,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d89e7ee0cfbedfc4da3340218492196241d89eefb6dab27de5df917a6d2e78cf"
 dependencies = [
  "cfg-if",
- "digest",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -3197,7 +3307,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "58c38e2799fc0978b65dfff8023ec7843e2330bb462f19198840b34b6582397d"
 dependencies = [
  "byteorder",
- "keccak",
+ "keccak 0.1.6",
  "rand_core 0.6.4",
  "zeroize",
 ]
@@ -3597,8 +3707,8 @@ version = "0.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8ed6a7761f76e3b9f92dfb0a60a6a6477c61024b775147ff0973a02653abaf2"
 dependencies = [
- "digest",
- "hmac",
+ "digest 0.10.7",
+ "hmac 0.12.1",
 ]
 
 [[package]]
@@ -3650,6 +3760,16 @@ name = "pin-project-lite"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+
+[[package]]
+name = "pkcs8"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "451913da69c775a56034ea8d9003d27ee8948e12443eae7c038ba100a4f21cb7"
+dependencies = [
+ "der",
+ "spki",
+]
 
 [[package]]
 name = "pkg-config"
@@ -4199,7 +4319,7 @@ version = "0.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bd124222d17ad93a644ed9d011a40f4fb64aa54275c08cc216524a9ea82fb09f"
 dependencies = [
- "digest",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -4244,7 +4364,7 @@ dependencies = [
  "borsh",
  "bytemuck",
  "cfg-if",
- "digest",
+ "digest 0.10.7",
  "hex",
  "hex-literal",
  "metal",
@@ -4253,7 +4373,7 @@ dependencies = [
  "risc0-core",
  "risc0-zkvm-platform",
  "serde",
- "sha2",
+ "sha2 0.10.9",
  "stability",
  "tracing",
 ]
@@ -4281,12 +4401,13 @@ dependencies = [
 
 [[package]]
 name = "ruint"
-version = "1.18.0"
+version = "1.21.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0298da754d1395046b0afdc2f20ee76d29a8ae310cd30ffa84ed42acba9cb12a"
+checksum = "a0de3fa9b4dac39cc2bd65679bacf9f531899d933605e2963b40c2129cdb55f2"
 dependencies = [
  "borsh",
  "proptest",
+ "rand 0.10.1",
  "rand 0.8.6",
  "rand 0.9.4",
  "ruint-macro",
@@ -4745,7 +4866,7 @@ checksum = "e3bf829a2d51ab4a5ddf1352d8470c140cadc8301b2ae1789db023f01cedd6ba"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
- "digest",
+ "digest 0.10.7",
 ]
 
 [[package]]
@@ -4756,7 +4877,18 @@ checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.2.17",
- "digest",
+ "digest 0.10.7",
+]
+
+[[package]]
+name = "sha2"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.0",
+ "digest 0.11.3",
 ]
 
 [[package]]
@@ -4764,6 +4896,17 @@ name = "sha2-const-stable"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5f179d4e11094a893b82fff208f74d448a7512f99f5a0acbd5c679b705f83ed9"
+
+[[package]]
+name = "shake"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+dependencies = [
+ "digest 0.11.3",
+ "keccak 0.2.2",
+ "sponge-cursor",
+]
 
 [[package]]
 name = "sharded-slab"
@@ -4779,6 +4922,15 @@ name = "shlex"
 version = "1.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
+
+[[package]]
+name = "signature"
+version = "3.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "28d567dcbaf0049cb8ac2608a76cd95ff9e4412e1899d389ee400918ca7537f5"
+dependencies = [
+ "rand_core 0.10.1",
+]
 
 [[package]]
 name = "simd-adler32"
@@ -4813,6 +4965,25 @@ name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
+
+[[package]]
+name = "slh-dsa"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0dd7976c8380341ee0de5d3f492465e8dd7d4f8a8d77819676346de9143313a8"
+dependencies = [
+ "const-oid 0.10.3",
+ "digest 0.11.3",
+ "hmac 0.13.0",
+ "hybrid-array",
+ "pkcs8",
+ "rand_core 0.10.1",
+ "sha2 0.11.3",
+ "shake",
+ "signature",
+ "typenum",
+ "zerocopy",
+]
 
 [[package]]
 name = "slugify-rs"
@@ -4854,6 +5025,21 @@ name = "spin"
 version = "0.9.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6980e8d7511241f8acf4aebddbb1ff938df5eebe98691418c4468d0b72a96a67"
+
+[[package]]
+name = "spki"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
+dependencies = [
+ "der",
+]
+
+[[package]]
+name = "sponge-cursor"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
 
 [[package]]
 name = "stability"
@@ -5551,7 +5737,7 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea"
 dependencies = [
- "crypto-common",
+ "crypto-common 0.1.7",
  "subtle",
 ]
 
@@ -6192,7 +6378,7 @@ dependencies = [
  "proc-macro2",
  "quote",
  "regex",
- "sha2",
+ "sha2 0.10.9",
  "syn 2.0.117",
  "workflow-macro-tools",
 ]
@@ -6394,7 +6580,7 @@ dependencies = [
  "proc-macro-error3",
  "proc-macro2",
  "quote",
- "sha2",
+ "sha2 0.10.9",
  "syn 2.0.117",
  "workflow-macro-tools",
 ]

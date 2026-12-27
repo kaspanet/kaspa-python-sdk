@@ -8,7 +8,7 @@
 
 [workspace.package]
 # Keep in sync with the root Cargo.toml `[workspace.package]`.
-version = "2.3.0"
+version = "2.3.0-dev1401"
 edition = "2024"
 
 [package]

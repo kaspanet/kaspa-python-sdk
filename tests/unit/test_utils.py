@@ -15,6 +15,8 @@ from kaspa import (
     PublicKey,
     Hash,
     AccountKind,
+    NetworkId,
+    NetworkType,
     create_multisig_address,
 )
 
@@ -286,3 +288,18 @@ class TestMultisigAddress:
         )
 
         assert isinstance(multisig_address, Address)
+
+
+class TestTestnet14NetworkId:
+    """Tests for the Testnet 14 network identifier."""
+
+    def test_parse(self):
+        """Test parsing the Testnet 14 network identifier."""
+        network_id = NetworkId("testnet-14")
+        assert network_id.network_type is NetworkType.Testnet
+        assert network_id.suffix == 14
+        assert network_id == NetworkId.with_suffix("testnet", 14)
+
+    def test_default_p2p_port(self):
+        """Test that Testnet 14 has its own default P2P port."""
+        assert NetworkId("testnet-14").default_p2p_port == 16811

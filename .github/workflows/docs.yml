@@ -63,9 +63,13 @@ jobs:
           elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
             VERSION="${{ github.ref_name }}"
             VERSION="${VERSION#v}"
+            # Testnet 14 pre-releases (X.Y.Z.dev14NN) share one docs version, replaced on each release.
+            if [[ "$VERSION" =~ \.dev14[0-9]{2}$ ]]; then
+              VERSION="tn14"
+            fi
             echo "version=$VERSION" >> $GITHUB_OUTPUT
             # Only set 'latest' alias for stable releases (no dev/alpha/beta/rc)
-            if [[ ! "$VERSION" =~ (dev|a[0-9]|b[0-9]|rc[0-9]) ]]; then
+            if [[ ! "$VERSION" =~ (dev|tn[0-9]|a[0-9]|b[0-9]|rc[0-9]) ]]; then
               echo "alias=latest" >> $GITHUB_OUTPUT
             else
               echo "alias=" >> $GITHUB_OUTPUT
