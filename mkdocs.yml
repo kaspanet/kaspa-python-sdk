@@ -126,6 +126,8 @@ nav:
           - Resolver: learn/rpc/resolver.md
           - Calls: learn/rpc/calls.md
           - Subscriptions: learn/rpc/subscriptions.md
+      - Node Database:
+          - Overview: learn/node-database/overview.md
       - Wallet:
           - Overview: learn/wallet/overview.md
           - Architecture: learn/wallet/architecture.md

@@ -43,6 +43,14 @@ jobs:
           command: build
           args: --release --out dist
           sccache: 'true'
+          # clang provides libclang, which bindgen needs to build librocksdb-sys
+          before-script-linux: |
+            if command -v yum >/dev/null; then
+              yum install -y clang
+            fi
+            if command -v apt-get >/dev/null; then
+              apt-get update -y && apt-get install -y clang libclang-dev
+            fi
 
       - name: Install wheel and documentation dependencies
         run: |

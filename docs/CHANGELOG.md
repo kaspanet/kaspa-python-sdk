@@ -6,6 +6,9 @@ search:
 ## [Unreleased]
 
 ### Added
+- `ConsensusStorage` opens the consensus database (RocksDB) of a local rusty-kaspa node in read-only mode and exposes the node's consensus stores (`headers_store`, `block_transactions_store`, `acceptance_data_store`, `utxo_diffs_store`, `selected_chain_store`, `ghostdag_store`, `virtual_stores`, and others) for direct reads. The database must have been written by a node whose database version matches the rusty-kaspa revision the SDK is built against.
+- `ConsensusStorage` accepts `secondary_dir`, which opens the database as a RocksDB secondary instance. A secondary connection can stay open while the node runs, and `ConsensusStorage.catch_up()` makes the data the node has written since visible.
+- `ConsensusStorage*Error` exceptions in `kaspa.exceptions`.
 - Support for Python 3.15.
 - `SilverScriptError.span` holds the `(start, end)` byte offsets of the offending source, or `None` when the error has no byte span. Syntax errors are always `None`: their location is in the message.
 
@@ -22,6 +25,7 @@ search:
 ### Development
 *Internal SDK changes — not visible through the Python package API.*
 
+- Building from source now compiles RocksDB (`librocksdb-sys`), which requires a C++ compiler and libclang.
 - Bumped `pyo3` from 0.27 to 0.30.1, `pyo3-async-runtimes` from 0.27 to 0.30, `pyo3-log` to 0.13.5, and `pyo3-stub-gen` from 0.17.2 to 0.23.3.
 
 ## [2.3.0] - 2026-12-19
