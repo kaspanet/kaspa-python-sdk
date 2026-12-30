@@ -115,6 +115,7 @@ impl PyDebugVariable {
     /// The decoded value as a native Python object (`int`, `bool`, `bytes`,
     /// `str`, `list`, or `dict`). None if the value could not be decoded.
     #[getter]
+    #[gen_stub(override_return_type(type_repr = "None | int | bool | bytes | str | list | dict"))]
     pub fn value<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
         debug_value_to_py(py, &self.value)
     }
@@ -1875,9 +1876,11 @@ fn run_harness(
 pub fn py_debug_call(
     source: String,
     function_name: Option<String>,
-    args: Option<Bound<'_, PyAny>>,
-    constructor_args: Option<Bound<'_, PyAny>>,
-    tx: Option<Bound<'_, PyAny>>,
+    #[gen_stub(override_type(type_repr = "None | list | tuple"))] args: Option<Bound<'_, PyAny>>,
+    #[gen_stub(override_type(type_repr = "None | list | tuple"))] constructor_args: Option<
+        Bound<'_, PyAny>,
+    >,
+    #[gen_stub(override_type(type_repr = "None | dict"))] tx: Option<Bound<'_, PyAny>>,
     trace: bool,
 ) -> PyResult<PyDebugCallResult> {
     let call_args = collect_args(args.as_ref())?;

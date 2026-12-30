@@ -141,7 +141,9 @@ impl PyContractArtifact {
         &self,
         py: Python<'py>,
         function_name: &str,
-        args: Option<Bound<'py, PyAny>>,
+        #[gen_stub(override_type(type_repr = "None | list | tuple"))] args: Option<
+            Bound<'py, PyAny>,
+        >,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let args = collect_args(args.as_ref())?;
         let bytes = sig_script(
@@ -178,7 +180,9 @@ impl PyContractArtifact {
         &self,
         py: Python<'py>,
         function_name: &str,
-        args: Option<Bound<'py, PyAny>>,
+        #[gen_stub(override_type(type_repr = "None | list | tuple"))] args: Option<
+            Bound<'py, PyAny>,
+        >,
         is_leader: bool,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let args = collect_args(args.as_ref())?;

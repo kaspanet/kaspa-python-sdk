@@ -98,7 +98,7 @@ class CompiledContract:
         Raises:
             SilverScriptError: If the artifact cannot be serialized.
         """
-    def build_sig_script(self, function_name: builtins.str, args: typing.Optional[typing.Any] = None) -> bytes:
+    def build_sig_script(self, function_name: builtins.str, args: None | list | tuple = None) -> bytes:
         r"""
         Build the signature (unlocking) script for an entrypoint.
         
@@ -115,7 +115,7 @@ class CompiledContract:
             SilverScriptError: If the entrypoint is unknown or an argument is
                 invalid (wrong type, out of range, or too deeply nested).
         """
-    def build_sig_script_for_covenant_decl(self, function_name: builtins.str, args: typing.Optional[typing.Any] = None, *, is_leader: builtins.bool = False) -> bytes:
+    def build_sig_script_for_covenant_decl(self, function_name: builtins.str, args: None | list | tuple = None, *, is_leader: builtins.bool = False) -> bytes:
         r"""
         Build the signature (unlocking) script for a covenant declaration entrypoint.
         
@@ -214,7 +214,7 @@ class ContractArtifact:
                 message matches the one `build_sig_script` raises for the same
                 name.
         """
-    def build_sig_script(self, function_name: builtins.str, args: typing.Optional[typing.Any] = None) -> bytes:
+    def build_sig_script(self, function_name: builtins.str, args: None | list | tuple = None) -> bytes:
         r"""
         Build the signature (unlocking) script for an entrypoint.
         
@@ -234,7 +234,7 @@ class ContractArtifact:
             SilverScriptError: If the entrypoint is unknown or an argument is
                 invalid (wrong type, out of range, or too deeply nested).
         """
-    def build_sig_script_for_covenant_decl(self, function_name: builtins.str, args: typing.Optional[typing.Any] = None, *, is_leader: builtins.bool = False) -> bytes:
+    def build_sig_script_for_covenant_decl(self, function_name: builtins.str, args: None | list | tuple = None, *, is_leader: builtins.bool = False) -> bytes:
         r"""
         Build the signature (unlocking) script for a covenant declaration entrypoint.
         
@@ -378,7 +378,7 @@ class DebugVariable:
         hex-encoded, `State` values render as objects).
         """
     @property
-    def value(self) -> typing.Any:
+    def value(self) -> None | int | bool | bytes | str | list | dict:
         r"""
         The decoded value as a native Python object (`int`, `bool`, `bytes`,
         `str`, `list`, or `dict`). None if the value could not be decoded.
@@ -570,7 +570,7 @@ class TraceStep:
             str: The TraceStep as a repr string.
         """
 
-def compile(source: builtins.str, constructor_args: typing.Optional[typing.Any] = None, *, allow_entrypoint_return: builtins.bool = False, record_debug_infos: builtins.bool = False) -> CompiledContract:
+def compile(source: builtins.str, constructor_args: None | list | tuple = None, *, allow_entrypoint_return: builtins.bool = False, record_debug_infos: builtins.bool = False) -> CompiledContract:
     r"""
     Compile SilverScript `source` into a `CompiledContract`.
     
@@ -597,7 +597,7 @@ def compile(source: builtins.str, constructor_args: typing.Optional[typing.Any] 
         ways between releases.
     """
 
-def debug_call(source: builtins.str, function_name: typing.Optional[builtins.str] = None, args: typing.Optional[typing.Any] = None, constructor_args: typing.Optional[typing.Any] = None, tx: typing.Optional[typing.Any] = None, trace: builtins.bool = False) -> DebugCallResult:
+def debug_call(source: builtins.str, function_name: typing.Optional[builtins.str] = None, args: None | list | tuple = None, constructor_args: None | list | tuple = None, tx: None | dict = None, trace: builtins.bool = False) -> DebugCallResult:
     r"""
     Debug a SilverScript contract call by simulating the full spend locally.
     
