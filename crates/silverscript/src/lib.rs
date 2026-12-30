@@ -722,7 +722,9 @@ impl PyCompiledContract {
         &self,
         py: Python<'py>,
         function_name: &str,
-        args: Option<Bound<'py, PyAny>>,
+        #[gen_stub(override_type(type_repr = "None | list | tuple"))] args: Option<
+            Bound<'py, PyAny>,
+        >,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let args = collect_args(args.as_ref())?;
         let bytes = self.sig_script(function_name, args, None)?;
@@ -753,7 +755,9 @@ impl PyCompiledContract {
         &self,
         py: Python<'py>,
         function_name: &str,
-        args: Option<Bound<'py, PyAny>>,
+        #[gen_stub(override_type(type_repr = "None | list | tuple"))] args: Option<
+            Bound<'py, PyAny>,
+        >,
         is_leader: bool,
     ) -> PyResult<Bound<'py, PyBytes>> {
         let args = collect_args(args.as_ref())?;
@@ -836,7 +840,9 @@ pub(crate) fn abi_entries(contract: &SilContractArtifact) -> Vec<PyEntryAbi> {
 #[pyo3(signature = (source, constructor_args=None, *, allow_entrypoint_return=false, record_debug_infos=false))]
 pub fn py_compile(
     source: String,
-    constructor_args: Option<Bound<'_, PyAny>>,
+    #[gen_stub(override_type(type_repr = "None | list | tuple"))] constructor_args: Option<
+        Bound<'_, PyAny>,
+    >,
     allow_entrypoint_return: bool,
     record_debug_infos: bool,
 ) -> PyResult<PyCompiledContract> {
